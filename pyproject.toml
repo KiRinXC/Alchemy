@@ -20,9 +20,14 @@ dependencies = [
     "tqdm>=4.66,<5",
 ]
 
+[dependency-groups]
+# 在本地提取论文文字和渲染 PDF 页面。
+research = ["pypdfium2==5.15.2"]
+
 [tool.uv]
 # 只安装项目依赖，准备脚本和实验代码直接从工作目录运行。
 package = false
+default-groups = ["research"]
 required-version = "==0.13.7"
 environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
 build-constraint-dependencies = ["setuptools==80.9.0"]

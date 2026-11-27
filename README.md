@@ -59,6 +59,7 @@ Alchemy 研究在公共预训练模型和部分已知权重可用时，如何恢
 
 ## 资料
 
+- [公开论文检索、PDF 阅读与科研 Skills](docs/research-tools.md)
 - [TensorShield 官方仓库](https://github.com/suntong30/TensorShield)
 - [TensorShield 论文](docs/Sun%20等%20-%202025%20-%20TensorShield%20Safeguarding%20On-Device%20Inference%20by%20Shielding%20Critical%20DNN%20Tensors%20with%20TEE.pdf)
 - [Notion：Alchemy 科研项目](https://www.notion.so/40e8a5f3d37081c192f2e09b56bb89f8)
