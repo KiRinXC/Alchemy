@@ -44,6 +44,7 @@ Alchemy 研究在公共预训练模型和部分已知权重可用时，如何恢
 | [exp/02_rank/](exp/02_rank/README.md) | TensorShield 内部重要性、注意力迁移和完整排序 |
 | [exp/03_topk/](exp/03_topk/README.md) | Top-k 保护扫描、Freeze / Joint 训练及黑盒阈值对照 |
 | [lab/01_basecheck/](lab/01_basecheck/README.md) | 分类头、学习率与权重衰减的基线配置对照与[结果分析](results/lab/01_basecheck/resnet18/c100/a_seed_42/b_seed_42/README.md) |
+| [lab/02_buffer/](lab/02_buffer/README.md) | 已知参数与 BN 缓冲区的独立利用策略对照与[结果分析](results/lab/02_buffer/resnet18/c100/a_seed_42/b_seed_42/README.md) |
 | [run/models/download.py](run/models/download.py) | 下载并校验 ImageNet 预训练权重 |
 | [models/build.py](models/build.py) | 构造模型、加载预训练主体、按全局种子初始化分类头 |
 | [models/weights.py](models/weights.py) | 预训练权重的固定版本、存放位置与完整性校验 |

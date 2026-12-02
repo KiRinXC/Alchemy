@@ -1,0 +1,10 @@
+# 沿用正式 Exp03 的公共初始化、查询、优化器和评测。
+model = "resnet18"
+dataset = "c100"
+a_seed = 42
+b_seed = 42
+query_seed = 42
+k = [10, 11, 12, 13, 14, 15]
+
+parameter_policies = ["public_frozen", "public_train", "victim_frozen", "victim_train"]
+buffer_policies = ["public_frozen", "public_update", "victim_frozen", "victim_update"]

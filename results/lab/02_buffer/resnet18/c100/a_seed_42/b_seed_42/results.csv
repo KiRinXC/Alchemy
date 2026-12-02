@@ -1,0 +1,97 @@
+k,parameter_policy,buffer_policy,group,source,status,epochs_completed,failure_stage,failure_epoch,failure_batch,failure_reason,initial_accuracy,best_accuracy,best_epoch,final_accuracy,protected_parameters,protected_ratio,gap_to_all_shield,baseline,shared_group,group_size
+10,public_frozen,public_frozen,top_10__public_frozen__public_frozen,lab/02_buffer,complete,100,,,,,0.81,19.35,68,19.28,1009764,0.08993417417391741,1.64,,false,1
+10,public_frozen,public_update,top_10__public_frozen__public_update,lab/02_buffer,complete,100,,,,,0.81,14.71,56,14.25,1009764,0.08993417417391741,-3.0,,false,1
+10,public_frozen,finetuned_frozen,top_10__public_frozen__finetuned_frozen,lab/02_buffer,diverged,0,training_loss,1,2,nonfinite_soft_cross_entropy,1.13,,,,1009764,0.08993417417391741,,,false,1
+10,public_frozen,finetuned_update,top_10__public_frozen__finetuned_update,lab/02_buffer,complete,100,,,,,1.13,14.71,56,14.25,1009764,0.08993417417391741,-3.0,,false,1
+10,public_train,public_frozen,all_k__public_train__public_frozen,lab/02_buffer,diverged,13,training_loss,14,5,nonfinite_soft_cross_entropy,0.81,,,,1009764,0.08993417417391741,,,true,6
+10,public_train,public_update,all_k__public_train__public_update,exp/03_topk,complete,100,,,,,0.81,17.71,97,17.58,1009764,0.08993417417391741,0.0,All-Shield,true,6
+10,public_train,finetuned_frozen,all_k__public_train__finetuned_frozen,lab/02_buffer,diverged,0,training_loss,1,2,nonfinite_soft_cross_entropy,1.13,,,,1009764,0.08993417417391741,,,true,6
+10,public_train,finetuned_update,all_k__public_train__finetuned_update,lab/02_buffer,complete,100,,,,,1.13,17.71,97,17.58,1009764,0.08993417417391741,0.0,,true,6
+10,finetuned_frozen,public_frozen,top_10__finetuned_frozen__public_frozen,lab/02_buffer,diverged,0,training_loss,1,8,nonfinite_soft_cross_entropy,0.99,,,,1009764,0.08993417417391741,,,false,1
+10,finetuned_frozen,public_update,top_10__finetuned_frozen__public_update,lab/02_buffer,complete,100,,,,,0.99,21.43,93,21.33,1009764,0.08993417417391741,3.72,,false,1
+10,finetuned_frozen,finetuned_frozen,top_10__finetuned_frozen__finetuned_frozen,lab/02_buffer,complete,100,,,,,0.99,19.74,79,19.64,1009764,0.08993417417391741,2.03,,false,1
+10,finetuned_frozen,finetuned_update,top_10__finetuned_frozen__finetuned_update,exp/03_topk,complete,100,,,,,0.99,21.43,93,21.33,1009764,0.08993417417391741,3.72,TS Freeze,false,1
+10,finetuned_train,public_frozen,top_10__finetuned_train__public_frozen,lab/02_buffer,complete,100,,,,,0.99,16.75,64,16.65,1009764,0.08993417417391741,-0.96,,false,1
+10,finetuned_train,public_update,top_10__finetuned_train__public_update,lab/02_buffer,complete,100,,,,,0.99,21.78,76,21.73,1009764,0.08993417417391741,4.07,,false,1
+10,finetuned_train,finetuned_frozen,top_10__finetuned_train__finetuned_frozen,lab/02_buffer,diverged,0,training_loss,1,4,nonfinite_soft_cross_entropy,0.99,,,,1009764,0.08993417417391741,,,false,1
+10,finetuned_train,finetuned_update,top_10__finetuned_train__finetuned_update,exp/03_topk,complete,100,,,,,0.99,21.78,76,21.73,1009764,0.08993417417391741,4.07,TS Joint,false,1
+11,public_frozen,public_frozen,top_11__public_frozen__public_frozen,lab/02_buffer,complete,100,,,,,0.81,19.88,98,19.86,1599588,0.14246658209097196,2.17,,false,1
+11,public_frozen,public_update,top_11__public_frozen__public_update,lab/02_buffer,complete,100,,,,,0.81,15.05,84,14.79,1599588,0.14246658209097196,-2.66,,false,1
+11,public_frozen,finetuned_frozen,top_11__public_frozen__finetuned_frozen,lab/02_buffer,diverged,0,training_loss,1,2,nonfinite_soft_cross_entropy,1.13,,,,1599588,0.14246658209097196,,,false,1
+11,public_frozen,finetuned_update,top_11__public_frozen__finetuned_update,lab/02_buffer,complete,100,,,,,1.13,15.05,84,14.79,1599588,0.14246658209097196,-2.66,,false,1
+11,public_train,public_frozen,all_k__public_train__public_frozen,lab/02_buffer,diverged,13,training_loss,14,5,nonfinite_soft_cross_entropy,0.81,,,,1599588,0.14246658209097196,,,true,6
+11,public_train,public_update,all_k__public_train__public_update,exp/03_topk,complete,100,,,,,0.81,17.71,97,17.58,1599588,0.14246658209097196,0.0,All-Shield,true,6
+11,public_train,finetuned_frozen,all_k__public_train__finetuned_frozen,lab/02_buffer,diverged,0,training_loss,1,2,nonfinite_soft_cross_entropy,1.13,,,,1599588,0.14246658209097196,,,true,6
+11,public_train,finetuned_update,all_k__public_train__finetuned_update,lab/02_buffer,complete,100,,,,,1.13,17.71,97,17.58,1599588,0.14246658209097196,0.0,,true,6
+11,finetuned_frozen,public_frozen,top_11__finetuned_frozen__public_frozen,lab/02_buffer,diverged,0,training_loss,1,6,nonfinite_soft_cross_entropy,0.98,,,,1599588,0.14246658209097196,,,false,1
+11,finetuned_frozen,public_update,top_11__finetuned_frozen__public_update,lab/02_buffer,complete,100,,,,,0.98,19.13,81,18.95,1599588,0.14246658209097196,1.42,,false,1
+11,finetuned_frozen,finetuned_frozen,top_11__finetuned_frozen__finetuned_frozen,lab/02_buffer,complete,100,,,,,0.92,18.82,83,18.76,1599588,0.14246658209097196,1.11,,false,1
+11,finetuned_frozen,finetuned_update,top_11__finetuned_frozen__finetuned_update,exp/03_topk,complete,100,,,,,0.92,19.13,81,18.95,1599588,0.14246658209097196,1.42,TS Freeze,false,1
+11,finetuned_train,public_frozen,top_11__finetuned_train__public_frozen,lab/02_buffer,complete,100,,,,,0.98,14.75,100,14.75,1599588,0.14246658209097196,-2.96,,false,1
+11,finetuned_train,public_update,top_11__finetuned_train__public_update,lab/02_buffer,complete,100,,,,,0.98,19.67,98,19.64,1599588,0.14246658209097196,1.96,,false,1
+11,finetuned_train,finetuned_frozen,top_11__finetuned_train__finetuned_frozen,lab/02_buffer,diverged,0,training_loss,1,3,nonfinite_soft_cross_entropy,0.92,,,,1599588,0.14246658209097196,,,false,1
+11,finetuned_train,finetuned_update,top_11__finetuned_train__finetuned_update,exp/03_topk,complete,100,,,,,0.92,19.67,98,19.64,1599588,0.14246658209097196,1.96,TS Joint,false,1
+12,public_frozen,public_frozen,top_12__public_frozen__public_frozen,lab/02_buffer,complete,100,,,,,0.81,18.0,59,17.94,2779236,0.24753139792508105,0.29,,false,1
+12,public_frozen,public_update,top_12__public_frozen__public_update,lab/02_buffer,complete,100,,,,,0.81,15.95,82,15.82,2779236,0.24753139792508105,-1.76,,false,1
+12,public_frozen,finetuned_frozen,top_12__public_frozen__finetuned_frozen,lab/02_buffer,diverged,0,training_loss,1,2,nonfinite_soft_cross_entropy,1.13,,,,2779236,0.24753139792508105,,,false,1
+12,public_frozen,finetuned_update,top_12__public_frozen__finetuned_update,lab/02_buffer,complete,100,,,,,1.13,15.95,82,15.82,2779236,0.24753139792508105,-1.76,,false,1
+12,public_train,public_frozen,all_k__public_train__public_frozen,lab/02_buffer,diverged,13,training_loss,14,5,nonfinite_soft_cross_entropy,0.81,,,,2779236,0.24753139792508105,,,true,6
+12,public_train,public_update,all_k__public_train__public_update,exp/03_topk,complete,100,,,,,0.81,17.71,97,17.58,2779236,0.24753139792508105,0.0,All-Shield,true,6
+12,public_train,finetuned_frozen,all_k__public_train__finetuned_frozen,lab/02_buffer,diverged,0,training_loss,1,2,nonfinite_soft_cross_entropy,1.13,,,,2779236,0.24753139792508105,,,true,6
+12,public_train,finetuned_update,all_k__public_train__finetuned_update,lab/02_buffer,complete,100,,,,,1.13,17.71,97,17.58,2779236,0.24753139792508105,0.0,,true,6
+12,finetuned_frozen,public_frozen,top_12__finetuned_frozen__public_frozen,lab/02_buffer,diverged,1,training_loss,2,2,nonfinite_soft_cross_entropy,1.01,,,,2779236,0.24753139792508105,,,false,1
+12,finetuned_frozen,public_update,top_12__finetuned_frozen__public_update,lab/02_buffer,complete,100,,,,,1.01,17.91,69,17.87,2779236,0.24753139792508105,0.2,,false,1
+12,finetuned_frozen,finetuned_frozen,top_12__finetuned_frozen__finetuned_frozen,lab/02_buffer,complete,100,,,,,0.74,17.93,62,17.87,2779236,0.24753139792508105,0.22,,false,1
+12,finetuned_frozen,finetuned_update,top_12__finetuned_frozen__finetuned_update,exp/03_topk,complete,100,,,,,0.74,17.91,69,17.87,2779236,0.24753139792508105,0.2,TS Freeze,false,1
+12,finetuned_train,public_frozen,top_12__finetuned_train__public_frozen,lab/02_buffer,complete,100,,,,,1.01,15.95,63,15.91,2779236,0.24753139792508105,-1.76,,false,1
+12,finetuned_train,public_update,top_12__finetuned_train__public_update,lab/02_buffer,complete,100,,,,,1.01,18.8,96,18.71,2779236,0.24753139792508105,1.09,,false,1
+12,finetuned_train,finetuned_frozen,top_12__finetuned_train__finetuned_frozen,lab/02_buffer,diverged,0,training_loss,1,3,nonfinite_soft_cross_entropy,0.74,,,,2779236,0.24753139792508105,,,false,1
+12,finetuned_train,finetuned_update,top_12__finetuned_train__finetuned_update,exp/03_topk,complete,100,,,,,0.74,18.8,96,18.71,2779236,0.24753139792508105,1.09,TS Joint,false,1
+13,public_frozen,public_frozen,top_13__public_frozen__public_frozen,lab/02_buffer,complete,100,,,,,0.81,19.45,100,19.45,5138532,0.4576610295932992,1.74,,false,1
+13,public_frozen,public_update,top_13__public_frozen__public_update,lab/02_buffer,complete,100,,,,,0.81,16.38,72,16.27,5138532,0.4576610295932992,-1.33,,false,1
+13,public_frozen,finetuned_frozen,top_13__public_frozen__finetuned_frozen,lab/02_buffer,diverged,0,training_loss,1,2,nonfinite_soft_cross_entropy,1.13,,,,5138532,0.4576610295932992,,,false,1
+13,public_frozen,finetuned_update,top_13__public_frozen__finetuned_update,lab/02_buffer,complete,100,,,,,1.13,16.38,72,16.27,5138532,0.4576610295932992,-1.33,,false,1
+13,public_train,public_frozen,all_k__public_train__public_frozen,lab/02_buffer,diverged,13,training_loss,14,5,nonfinite_soft_cross_entropy,0.81,,,,5138532,0.4576610295932992,,,true,6
+13,public_train,public_update,all_k__public_train__public_update,exp/03_topk,complete,100,,,,,0.81,17.71,97,17.58,5138532,0.4576610295932992,0.0,All-Shield,true,6
+13,public_train,finetuned_frozen,all_k__public_train__finetuned_frozen,lab/02_buffer,diverged,0,training_loss,1,2,nonfinite_soft_cross_entropy,1.13,,,,5138532,0.4576610295932992,,,true,6
+13,public_train,finetuned_update,all_k__public_train__finetuned_update,lab/02_buffer,complete,100,,,,,1.13,17.71,97,17.58,5138532,0.4576610295932992,0.0,,true,6
+13,finetuned_frozen,public_frozen,top_13__finetuned_frozen__public_frozen,lab/02_buffer,complete,100,,,,,1.15,14.91,70,14.81,5138532,0.4576610295932992,-2.8,,false,1
+13,finetuned_frozen,public_update,top_13__finetuned_frozen__public_update,lab/02_buffer,complete,100,,,,,1.15,18.29,86,18.13,5138532,0.4576610295932992,0.58,,false,1
+13,finetuned_frozen,finetuned_frozen,top_13__finetuned_frozen__finetuned_frozen,lab/02_buffer,complete,100,,,,,1.07,18.55,82,18.49,5138532,0.4576610295932992,0.84,,false,1
+13,finetuned_frozen,finetuned_update,top_13__finetuned_frozen__finetuned_update,exp/03_topk,complete,100,,,,,1.07,18.29,86,18.13,5138532,0.4576610295932992,0.58,TS Freeze,false,1
+13,finetuned_train,public_frozen,top_13__finetuned_train__public_frozen,lab/02_buffer,complete,100,,,,,1.15,14.98,100,14.98,5138532,0.4576610295932992,-2.73,,false,1
+13,finetuned_train,public_update,top_13__finetuned_train__public_update,lab/02_buffer,complete,100,,,,,1.15,18.7,86,18.58,5138532,0.4576610295932992,0.99,,false,1
+13,finetuned_train,finetuned_frozen,top_13__finetuned_train__finetuned_frozen,lab/02_buffer,diverged,0,training_loss,1,3,nonfinite_soft_cross_entropy,1.07,,,,5138532,0.4576610295932992,,,false,1
+13,finetuned_train,finetuned_update,top_13__finetuned_train__finetuned_update,exp/03_topk,complete,100,,,,,1.07,18.7,86,18.58,5138532,0.4576610295932992,0.99,TS Joint,false,1
+14,public_frozen,public_frozen,top_14__public_frozen__public_frozen,lab/02_buffer,complete,100,,,,,0.81,18.81,99,18.79,7497828,0.6677906612615174,1.1,,false,1
+14,public_frozen,public_update,top_14__public_frozen__public_update,lab/02_buffer,complete,100,,,,,0.81,17.57,96,17.29,7497828,0.6677906612615174,-0.14,,false,1
+14,public_frozen,finetuned_frozen,top_14__public_frozen__finetuned_frozen,lab/02_buffer,diverged,0,training_loss,1,2,nonfinite_soft_cross_entropy,1.13,,,,7497828,0.6677906612615174,,,false,1
+14,public_frozen,finetuned_update,top_14__public_frozen__finetuned_update,lab/02_buffer,complete,100,,,,,1.13,17.57,96,17.29,7497828,0.6677906612615174,-0.14,,false,1
+14,public_train,public_frozen,all_k__public_train__public_frozen,lab/02_buffer,diverged,13,training_loss,14,5,nonfinite_soft_cross_entropy,0.81,,,,7497828,0.6677906612615174,,,true,6
+14,public_train,public_update,all_k__public_train__public_update,exp/03_topk,complete,100,,,,,0.81,17.71,97,17.58,7497828,0.6677906612615174,0.0,All-Shield,true,6
+14,public_train,finetuned_frozen,all_k__public_train__finetuned_frozen,lab/02_buffer,diverged,0,training_loss,1,2,nonfinite_soft_cross_entropy,1.13,,,,7497828,0.6677906612615174,,,true,6
+14,public_train,finetuned_update,all_k__public_train__finetuned_update,lab/02_buffer,complete,100,,,,,1.13,17.71,97,17.58,7497828,0.6677906612615174,0.0,,true,6
+14,finetuned_frozen,public_frozen,top_14__finetuned_frozen__public_frozen,lab/02_buffer,complete,100,,,,,1.03,16.11,98,16.09,7497828,0.6677906612615174,-1.6,,false,1
+14,finetuned_frozen,public_update,top_14__finetuned_frozen__public_update,lab/02_buffer,complete,100,,,,,1.03,18.1,75,17.91,7497828,0.6677906612615174,0.39,,false,1
+14,finetuned_frozen,finetuned_frozen,top_14__finetuned_frozen__finetuned_frozen,lab/02_buffer,complete,100,,,,,1.03,17.84,100,17.84,7497828,0.6677906612615174,0.13,,false,1
+14,finetuned_frozen,finetuned_update,top_14__finetuned_frozen__finetuned_update,exp/03_topk,complete,100,,,,,1.03,18.1,75,17.91,7497828,0.6677906612615174,0.39,TS Freeze,false,1
+14,finetuned_train,public_frozen,top_14__finetuned_train__public_frozen,lab/02_buffer,complete,100,,,,,1.03,16.47,98,16.45,7497828,0.6677906612615174,-1.24,,false,1
+14,finetuned_train,public_update,top_14__finetuned_train__public_update,lab/02_buffer,complete,100,,,,,1.03,19.01,95,18.8,7497828,0.6677906612615174,1.3,,false,1
+14,finetuned_train,finetuned_frozen,top_14__finetuned_train__finetuned_frozen,lab/02_buffer,diverged,0,training_loss,1,3,nonfinite_soft_cross_entropy,1.03,,,,7497828,0.6677906612615174,,,false,1
+14,finetuned_train,finetuned_update,top_14__finetuned_train__finetuned_update,exp/03_topk,complete,100,,,,,1.03,19.01,95,18.8,7497828,0.6677906612615174,1.3,TS Joint,false,1
+15,public_frozen,public_frozen,top_15__public_frozen__public_frozen,lab/02_buffer,complete,100,,,,,0.81,5.22,2,1.0,9857124,0.8779202929297355,-12.49,,false,1
+15,public_frozen,public_update,top_15__public_frozen__public_update,lab/02_buffer,complete,100,,,,,0.81,17.59,55,17.3,9857124,0.8779202929297355,-0.12,,false,1
+15,public_frozen,finetuned_frozen,top_15__public_frozen__finetuned_frozen,lab/02_buffer,diverged,0,training_loss,1,2,nonfinite_soft_cross_entropy,1.13,,,,9857124,0.8779202929297355,,,false,1
+15,public_frozen,finetuned_update,top_15__public_frozen__finetuned_update,lab/02_buffer,complete,100,,,,,1.13,17.59,55,17.3,9857124,0.8779202929297355,-0.12,,false,1
+15,public_train,public_frozen,all_k__public_train__public_frozen,lab/02_buffer,diverged,13,training_loss,14,5,nonfinite_soft_cross_entropy,0.81,,,,9857124,0.8779202929297355,,,true,6
+15,public_train,public_update,all_k__public_train__public_update,exp/03_topk,complete,100,,,,,0.81,17.71,97,17.58,9857124,0.8779202929297355,0.0,All-Shield,true,6
+15,public_train,finetuned_frozen,all_k__public_train__finetuned_frozen,lab/02_buffer,diverged,0,training_loss,1,2,nonfinite_soft_cross_entropy,1.13,,,,9857124,0.8779202929297355,,,true,6
+15,public_train,finetuned_update,all_k__public_train__finetuned_update,lab/02_buffer,complete,100,,,,,1.13,17.71,97,17.58,9857124,0.8779202929297355,0.0,,true,6
+15,finetuned_frozen,public_frozen,top_15__finetuned_frozen__public_frozen,lab/02_buffer,complete,100,,,,,1.05,15.4,92,15.36,9857124,0.8779202929297355,-2.31,,false,1
+15,finetuned_frozen,public_update,top_15__finetuned_frozen__public_update,lab/02_buffer,complete,100,,,,,1.05,18.27,100,18.27,9857124,0.8779202929297355,0.56,,false,1
+15,finetuned_frozen,finetuned_frozen,top_15__finetuned_frozen__finetuned_frozen,lab/02_buffer,complete,100,,,,,0.92,17.4,70,17.3,9857124,0.8779202929297355,-0.31,,false,1
+15,finetuned_frozen,finetuned_update,top_15__finetuned_frozen__finetuned_update,exp/03_topk,complete,100,,,,,0.92,18.27,100,18.27,9857124,0.8779202929297355,0.56,TS Freeze,false,1
+15,finetuned_train,public_frozen,top_15__finetuned_train__public_frozen,lab/02_buffer,complete,100,,,,,1.05,15.32,100,15.32,9857124,0.8779202929297355,-2.39,,false,1
+15,finetuned_train,public_update,top_15__finetuned_train__public_update,lab/02_buffer,complete,100,,,,,1.05,18.87,83,18.75,9857124,0.8779202929297355,1.16,,false,1
+15,finetuned_train,finetuned_frozen,top_15__finetuned_train__finetuned_frozen,lab/02_buffer,diverged,0,training_loss,1,3,nonfinite_soft_cross_entropy,0.92,,,,9857124,0.8779202929297355,,,false,1
+15,finetuned_train,finetuned_update,top_15__finetuned_train__finetuned_update,exp/03_topk,complete,100,,,,,0.92,18.87,83,18.75,9857124,0.8779202929297355,1.16,TS Joint,false,1

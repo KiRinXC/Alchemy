@@ -1,0 +1,408 @@
+{
+  "all_attempted": true,
+  "evaluation": "official_test_used_for_best_epoch_and_topk_selection",
+  "matrix_cells": 96,
+  "resolved_cells": 96,
+  "unique_groups": 76,
+  "completed_cells": 69,
+  "diverged_cells": 27,
+  "reused_groups": 13,
+  "new_groups_completed": 46,
+  "new_groups_diverged": 17,
+  "divergences": {
+    "top_10__public_frozen__victim_frozen": {
+      "stage": "training_loss",
+      "epoch": 1,
+      "batch": 2,
+      "reason": "nonfinite_soft_cross_entropy",
+      "epochs_completed": 0,
+      "initial_accuracy": 1.13,
+      "observed_best_accuracy": null,
+      "observed_best_epoch": null
+    },
+    "all_k__public_train__public_frozen": {
+      "stage": "training_loss",
+      "epoch": 14,
+      "batch": 5,
+      "reason": "nonfinite_soft_cross_entropy",
+      "epochs_completed": 13,
+      "initial_accuracy": 0.81,
+      "observed_best_accuracy": 5.11,
+      "observed_best_epoch": 4
+    },
+    "all_k__public_train__victim_frozen": {
+      "stage": "training_loss",
+      "epoch": 1,
+      "batch": 2,
+      "reason": "nonfinite_soft_cross_entropy",
+      "epochs_completed": 0,
+      "initial_accuracy": 1.13,
+      "observed_best_accuracy": null,
+      "observed_best_epoch": null
+    },
+    "top_10__victim_frozen__public_frozen": {
+      "stage": "training_loss",
+      "epoch": 1,
+      "batch": 8,
+      "reason": "nonfinite_soft_cross_entropy",
+      "epochs_completed": 0,
+      "initial_accuracy": 0.99,
+      "observed_best_accuracy": null,
+      "observed_best_epoch": null
+    },
+    "top_10__victim_train__victim_frozen": {
+      "stage": "training_loss",
+      "epoch": 1,
+      "batch": 4,
+      "reason": "nonfinite_soft_cross_entropy",
+      "epochs_completed": 0,
+      "initial_accuracy": 0.99,
+      "observed_best_accuracy": null,
+      "observed_best_epoch": null
+    },
+    "top_11__public_frozen__victim_frozen": {
+      "stage": "training_loss",
+      "epoch": 1,
+      "batch": 2,
+      "reason": "nonfinite_soft_cross_entropy",
+      "epochs_completed": 0,
+      "initial_accuracy": 1.13,
+      "observed_best_accuracy": null,
+      "observed_best_epoch": null
+    },
+    "top_11__victim_frozen__public_frozen": {
+      "stage": "training_loss",
+      "epoch": 1,
+      "batch": 6,
+      "reason": "nonfinite_soft_cross_entropy",
+      "epochs_completed": 0,
+      "initial_accuracy": 0.98,
+      "observed_best_accuracy": null,
+      "observed_best_epoch": null
+    },
+    "top_11__victim_train__victim_frozen": {
+      "stage": "training_loss",
+      "epoch": 1,
+      "batch": 3,
+      "reason": "nonfinite_soft_cross_entropy",
+      "epochs_completed": 0,
+      "initial_accuracy": 0.92,
+      "observed_best_accuracy": null,
+      "observed_best_epoch": null
+    },
+    "top_12__public_frozen__victim_frozen": {
+      "stage": "training_loss",
+      "epoch": 1,
+      "batch": 2,
+      "reason": "nonfinite_soft_cross_entropy",
+      "epochs_completed": 0,
+      "initial_accuracy": 1.13,
+      "observed_best_accuracy": null,
+      "observed_best_epoch": null
+    },
+    "top_12__victim_frozen__public_frozen": {
+      "stage": "training_loss",
+      "epoch": 2,
+      "batch": 2,
+      "reason": "nonfinite_soft_cross_entropy",
+      "epochs_completed": 1,
+      "initial_accuracy": 1.01,
+      "observed_best_accuracy": 1.0,
+      "observed_best_epoch": 1
+    },
+    "top_12__victim_train__victim_frozen": {
+      "stage": "training_loss",
+      "epoch": 1,
+      "batch": 3,
+      "reason": "nonfinite_soft_cross_entropy",
+      "epochs_completed": 0,
+      "initial_accuracy": 0.74,
+      "observed_best_accuracy": null,
+      "observed_best_epoch": null
+    },
+    "top_13__public_frozen__victim_frozen": {
+      "stage": "training_loss",
+      "epoch": 1,
+      "batch": 2,
+      "reason": "nonfinite_soft_cross_entropy",
+      "epochs_completed": 0,
+      "initial_accuracy": 1.13,
+      "observed_best_accuracy": null,
+      "observed_best_epoch": null
+    },
+    "top_13__victim_train__victim_frozen": {
+      "stage": "training_loss",
+      "epoch": 1,
+      "batch": 3,
+      "reason": "nonfinite_soft_cross_entropy",
+      "epochs_completed": 0,
+      "initial_accuracy": 1.07,
+      "observed_best_accuracy": null,
+      "observed_best_epoch": null
+    },
+    "top_14__public_frozen__victim_frozen": {
+      "stage": "training_loss",
+      "epoch": 1,
+      "batch": 2,
+      "reason": "nonfinite_soft_cross_entropy",
+      "epochs_completed": 0,
+      "initial_accuracy": 1.13,
+      "observed_best_accuracy": null,
+      "observed_best_epoch": null
+    },
+    "top_14__victim_train__victim_frozen": {
+      "stage": "training_loss",
+      "epoch": 1,
+      "batch": 3,
+      "reason": "nonfinite_soft_cross_entropy",
+      "epochs_completed": 0,
+      "initial_accuracy": 1.03,
+      "observed_best_accuracy": null,
+      "observed_best_epoch": null
+    },
+    "top_15__public_frozen__victim_frozen": {
+      "stage": "training_loss",
+      "epoch": 1,
+      "batch": 2,
+      "reason": "nonfinite_soft_cross_entropy",
+      "epochs_completed": 0,
+      "initial_accuracy": 1.13,
+      "observed_best_accuracy": null,
+      "observed_best_epoch": null
+    },
+    "top_15__victim_train__victim_frozen": {
+      "stage": "training_loss",
+      "epoch": 1,
+      "batch": 3,
+      "reason": "nonfinite_soft_cross_entropy",
+      "epochs_completed": 0,
+      "initial_accuracy": 0.92,
+      "observed_best_accuracy": null,
+      "observed_best_epoch": null
+    }
+  },
+  "inputs": {
+    "victim": {
+      "path": "weights/exp/01_train_base/resnet18/c100/seed_42/best.pth",
+      "sha256": "99f9d28e38d5769c016bdea5a1776b21e3d038fb270db41686712593c7388d14"
+    },
+    "rank": {
+      "path": "results/exp/02_rank/resnet18/c100/seed_42/rank.tsv",
+      "sha256": "b2a902cc6d13c4c15e87f72c9a9651c12bb8990066b7bb21247737a718ecf1a3"
+    },
+    "query_indices": {
+      "path": "dataset/splits/c100/seed_42/ratio_0.01/b_indices.txt",
+      "sha256": "9af7bebda1f827d4844c29ead5a0e2b581c5108bc359d9c53dacb4893cbc7f49"
+    },
+    "query_cache": {
+      "path": "dataset/queries/resnet18/c100/a_seed_42/query_seed_42/ratio_0.01/probabilities.pth",
+      "sha256": "eb74cf650e101ccb69b67a5633971222372a26d2368eeaabbf9820e15c5d0f59"
+    },
+    "public_init": {
+      "path": "weights/exp/03_topk/resnet18/c100/a_seed_42/b_seed_42/public_init.pth",
+      "sha256": "6c7bdb452ff062798d3568187f8fcfc3c347b50a1cb4c29f9dbaaa7ab544606c"
+    },
+    "official_test": {
+      "path": "dataset/raw/c100/cifar-100-python/test",
+      "sha256": "4b67687d9933c4db8f0831104447f15b93774f4f464bd0516f0f0f2ac83b7864"
+    }
+  },
+  "baseline_sources": {
+    "accuracy.tsv": {
+      "path": "results/exp/03_topk/resnet18/c100/a_seed_42/b_seed_42/accuracy.tsv",
+      "sha256": "31ea3c8d09da3f972528b83912c8be443aeb8a484c935bb70a6cc2cb1f63861b"
+    },
+    "history.csv": {
+      "path": "results/exp/03_topk/resnet18/c100/a_seed_42/b_seed_42/history.csv",
+      "sha256": "a694d95f4754ea996d619c90e8ba00f6197f8506652772328635bd30314964bd"
+    },
+    "protection.tsv": {
+      "path": "results/exp/03_topk/resnet18/c100/a_seed_42/b_seed_42/protection.tsv",
+      "sha256": "bfbd4f1f5d381e543bae2159b4bbd849743adb31896f2debdd5ebe24fec73c05"
+    },
+    "summary.json": {
+      "path": "results/exp/03_topk/resnet18/c100/a_seed_42/b_seed_42/summary.json",
+      "sha256": "a19c4a30d534dc5f370241de1a9f6a1c450b6438740b9619a648b4062edfbb06"
+    },
+    "progress.pth": {
+      "path": "weights/exp/03_topk/resnet18/c100/a_seed_42/b_seed_42/progress.pth",
+      "sha256": "08061dc2cc1171b6e88fd29dd85dee67d13f91036a36ab7c804113707f40c590"
+    },
+    "public_init.pth": {
+      "path": "weights/exp/03_topk/resnet18/c100/a_seed_42/b_seed_42/public_init.pth",
+      "sha256": "6c7bdb452ff062798d3568187f8fcfc3c347b50a1cb4c29f9dbaaa7ab544606c"
+    }
+  },
+  "baseline_checkpoints": [
+    "weights/exp/03_topk/resnet18/c100/a_seed_42/b_seed_42/all_shield.best.pth",
+    "weights/exp/03_topk/resnet18/c100/a_seed_42/b_seed_42/all_shield.last.pth",
+    "weights/exp/03_topk/resnet18/c100/a_seed_42/b_seed_42/freeze_top_12.best.pth",
+    "weights/exp/03_topk/resnet18/c100/a_seed_42/b_seed_42/freeze_top_12.last.pth",
+    "weights/exp/03_topk/resnet18/c100/a_seed_42/b_seed_42/freeze_top_13.best.pth",
+    "weights/exp/03_topk/resnet18/c100/a_seed_42/b_seed_42/freeze_top_13.last.pth",
+    "weights/exp/03_topk/resnet18/c100/a_seed_42/b_seed_42/joint_top_13.best.pth",
+    "weights/exp/03_topk/resnet18/c100/a_seed_42/b_seed_42/joint_top_13.last.pth"
+  ],
+  "environment_sha256": {
+    "source": "07a69bb2e1fbfc13159ca4cc5f3a4cbfa0cc1ad2d4e45d74aa2207557ee53c63",
+    "current": "19bd72b18a81067f5c6d8e611648ba8f6e4658a3d80c33099d8d7e3b27564814"
+  },
+  "baselines": [
+    {
+      "strategy": "all_shield",
+      "k": null,
+      "initial_accuracy": 0.81,
+      "best_accuracy": 17.71,
+      "best_epoch": 97,
+      "final_accuracy": 17.58,
+      "protected_parameters": 11227812,
+      "protected_ratio": 1.0,
+      "group": "all_k__public_train__public_update",
+      "source_group": "all_shield"
+    },
+    {
+      "strategy": "freeze",
+      "k": 10,
+      "initial_accuracy": 0.99,
+      "best_accuracy": 21.43,
+      "best_epoch": 93,
+      "final_accuracy": 21.33,
+      "protected_parameters": 1009764,
+      "protected_ratio": 0.08993417417391741,
+      "group": "top_10__victim_frozen__victim_update",
+      "source_group": "freeze_top_10"
+    },
+    {
+      "strategy": "joint",
+      "k": 10,
+      "initial_accuracy": 0.99,
+      "best_accuracy": 21.78,
+      "best_epoch": 76,
+      "final_accuracy": 21.73,
+      "protected_parameters": 1009764,
+      "protected_ratio": 0.08993417417391741,
+      "group": "top_10__victim_train__victim_update",
+      "source_group": "joint_top_10"
+    },
+    {
+      "strategy": "freeze",
+      "k": 11,
+      "initial_accuracy": 0.92,
+      "best_accuracy": 19.13,
+      "best_epoch": 81,
+      "final_accuracy": 18.95,
+      "protected_parameters": 1599588,
+      "protected_ratio": 0.14246658209097196,
+      "group": "top_11__victim_frozen__victim_update",
+      "source_group": "freeze_top_11"
+    },
+    {
+      "strategy": "joint",
+      "k": 11,
+      "initial_accuracy": 0.92,
+      "best_accuracy": 19.67,
+      "best_epoch": 98,
+      "final_accuracy": 19.64,
+      "protected_parameters": 1599588,
+      "protected_ratio": 0.14246658209097196,
+      "group": "top_11__victim_train__victim_update",
+      "source_group": "joint_top_11"
+    },
+    {
+      "strategy": "freeze",
+      "k": 12,
+      "initial_accuracy": 0.74,
+      "best_accuracy": 17.91,
+      "best_epoch": 69,
+      "final_accuracy": 17.87,
+      "protected_parameters": 2779236,
+      "protected_ratio": 0.24753139792508105,
+      "group": "top_12__victim_frozen__victim_update",
+      "source_group": "freeze_top_12"
+    },
+    {
+      "strategy": "joint",
+      "k": 12,
+      "initial_accuracy": 0.74,
+      "best_accuracy": 18.8,
+      "best_epoch": 96,
+      "final_accuracy": 18.71,
+      "protected_parameters": 2779236,
+      "protected_ratio": 0.24753139792508105,
+      "group": "top_12__victim_train__victim_update",
+      "source_group": "joint_top_12"
+    },
+    {
+      "strategy": "freeze",
+      "k": 13,
+      "initial_accuracy": 1.07,
+      "best_accuracy": 18.29,
+      "best_epoch": 86,
+      "final_accuracy": 18.13,
+      "protected_parameters": 5138532,
+      "protected_ratio": 0.4576610295932992,
+      "group": "top_13__victim_frozen__victim_update",
+      "source_group": "freeze_top_13"
+    },
+    {
+      "strategy": "joint",
+      "k": 13,
+      "initial_accuracy": 1.07,
+      "best_accuracy": 18.7,
+      "best_epoch": 86,
+      "final_accuracy": 18.58,
+      "protected_parameters": 5138532,
+      "protected_ratio": 0.4576610295932992,
+      "group": "top_13__victim_train__victim_update",
+      "source_group": "joint_top_13"
+    },
+    {
+      "strategy": "freeze",
+      "k": 14,
+      "initial_accuracy": 1.03,
+      "best_accuracy": 18.1,
+      "best_epoch": 75,
+      "final_accuracy": 17.91,
+      "protected_parameters": 7497828,
+      "protected_ratio": 0.6677906612615174,
+      "group": "top_14__victim_frozen__victim_update",
+      "source_group": "freeze_top_14"
+    },
+    {
+      "strategy": "joint",
+      "k": 14,
+      "initial_accuracy": 1.03,
+      "best_accuracy": 19.01,
+      "best_epoch": 95,
+      "final_accuracy": 18.8,
+      "protected_parameters": 7497828,
+      "protected_ratio": 0.6677906612615174,
+      "group": "top_14__victim_train__victim_update",
+      "source_group": "joint_top_14"
+    },
+    {
+      "strategy": "freeze",
+      "k": 15,
+      "initial_accuracy": 0.92,
+      "best_accuracy": 18.27,
+      "best_epoch": 100,
+      "final_accuracy": 18.27,
+      "protected_parameters": 9857124,
+      "protected_ratio": 0.8779202929297355,
+      "group": "top_15__victim_frozen__victim_update",
+      "source_group": "freeze_top_15"
+    },
+    {
+      "strategy": "joint",
+      "k": 15,
+      "initial_accuracy": 0.92,
+      "best_accuracy": 18.87,
+      "best_epoch": 83,
+      "final_accuracy": 18.75,
+      "protected_parameters": 9857124,
+      "protected_ratio": 0.8779202929297355,
+      "group": "top_15__victim_train__victim_update",
+      "source_group": "joint_top_15"
+    }
+  ]
+}

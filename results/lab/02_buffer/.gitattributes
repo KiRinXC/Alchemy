@@ -1,0 +1,2 @@
+# TSV 行末的制表符表示末列为空，保留原始字段结构。
+*.tsv whitespace=-blank-at-eol
