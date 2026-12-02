@@ -1,0 +1,34 @@
+# 本目录的临时下载、验证和缓存
+/.local/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# 权重与大型中间状态；小型正式结果继续跟踪
+**/weights/
+*.pt
+*.pth
+*.pth.tar
+*.ckpt
+*.safetensors
+*.onnx
+*.npy
+*.npz
+*.pkl
+*.pickle
+*.h5
+*.hdf5
+*.bin
+events.out.tfevents.*
+
+# 临时输出与本地凭据
+*.log
+*.tmp
+*.part
+*.swp
+*.swo
+*~
+.env
+.env.*
