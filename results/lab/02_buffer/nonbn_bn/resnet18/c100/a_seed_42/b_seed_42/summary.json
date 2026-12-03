@@ -1,0 +1,49 @@
+{
+  "all_attempted": true,
+  "evaluation": "official_test_used_for_best_epoch_and_topk_selection",
+  "matrix_cells": 96,
+  "resolved_cells": 96,
+  "unique_groups": 76,
+  "completed_cells": 95,
+  "diverged_cells": 1,
+  "completed_groups": 75,
+  "diverged_groups": 1,
+  "divergences": {
+    "top_15__finetuned_train__public_frozen": {
+      "stage": "test_logits",
+      "epoch": 27,
+      "batch": 1,
+      "reason": "nonfinite_evaluation_logits",
+      "epochs_completed": 26,
+      "observed_best_accuracy": 9.82,
+      "observed_best_epoch": 23
+    }
+  },
+  "inputs": {
+    "rank": {
+      "path": "results/exp/02_rank/resnet18/c100/seed_42/rank.tsv",
+      "sha256": "b2a902cc6d13c4c15e87f72c9a9651c12bb8990066b7bb21247737a718ecf1a3"
+    },
+    "query_indices": {
+      "path": "dataset/splits/c100/seed_42/ratio_0.01/b_indices.txt",
+      "sha256": "9af7bebda1f827d4844c29ead5a0e2b581c5108bc359d9c53dacb4893cbc7f49"
+    },
+    "query_cache": {
+      "path": "dataset/queries/resnet18/c100/a_seed_42/query_seed_42/ratio_0.01/probabilities.pth",
+      "sha256": "eb74cf650e101ccb69b67a5633971222372a26d2368eeaabbf9820e15c5d0f59"
+    },
+    "finetuned_checkpoint": {
+      "path": "weights/exp/01_train_base/resnet18/c100/seed_42/best.pth",
+      "sha256": "99f9d28e38d5769c016bdea5a1776b21e3d038fb270db41686712593c7388d14"
+    },
+    "pretrained": {
+      "path": "weights/pre_train/resnet18-5c106cde.pth",
+      "sha256": "5c106cde386e87d4033832f2996f5493238eda96ccf559d1d62760c4de0613f8"
+    },
+    "official_test": {
+      "path": "dataset/raw/c100/cifar-100-python/test",
+      "sha256": "4b67687d9933c4db8f0831104447f15b93774f4f464bd0516f0f0f2ac83b7864"
+    }
+  },
+  "all_shield_best_accuracy": 17.71
+}

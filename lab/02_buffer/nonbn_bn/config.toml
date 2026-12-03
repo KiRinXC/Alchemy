@@ -1,0 +1,27 @@
+model = "resnet18"
+dataset = "c100"
+a_seed = 42
+b_seed = 42
+query_seed = 42
+k = [10, 11, 12, 13, 14, 15]
+device = "cuda"
+num_workers = 0
+cpu_threads = 2
+policies = ["public_frozen", "public_train", "finetuned_frozen", "finetuned_train"]
+
+# 固定微调模型的检查点。
+[finetuned]
+epoch = 69
+test_accuracy = 61.72
+
+[training]
+epochs = 100
+batch_size = 64
+loss = "soft_cross_entropy"
+optimizer = "sgd"
+lr = 0.1
+momentum = 0.5
+weight_decay = 0.0005
+scheduler = "step"
+step_size = 60
+gamma = 0.1
