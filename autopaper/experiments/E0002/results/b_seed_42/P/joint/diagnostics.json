@@ -1,0 +1,85 @@
+{
+  "head_fits": [],
+  "head_residuals": [
+    {
+      "epoch": 1,
+      "before": {
+        "ce": 72.32129669189453,
+        "objective": 72.33808135986328,
+        "gradient_norm": 1.710465908050537,
+        "head_norm": 5.794422149658203
+      },
+      "after": {
+        "ce": 62.62199401855469,
+        "objective": 62.89171600341797,
+        "gradient_norm": 0.17950844764709473,
+        "head_norm": 23.22589683532715
+      },
+      "objective_drop": 9.446365356445312,
+      "head_change_norm": 22.7797908782959,
+      "closure_calls": 43,
+      "backbone_relative_change": 0.02561839111149311,
+      "seconds": 0.5255157240000017
+    },
+    {
+      "epoch": 20,
+      "before": {
+        "ce": 62.46782684326172,
+        "objective": 62.505775451660156,
+        "gradient_norm": 0.5553097128868103,
+        "head_norm": 8.711966514587402
+      },
+      "after": {
+        "ce": 61.57860565185547,
+        "objective": 61.67464828491211,
+        "gradient_norm": 0.1614697426557541,
+        "head_norm": 13.859390258789062
+      },
+      "objective_drop": 0.8311271667480469,
+      "head_change_norm": 10.578117370605469,
+      "closure_calls": 43,
+      "backbone_relative_change": 0.30052614212036133,
+      "seconds": 0.46021589099996163
+    },
+    {
+      "epoch": 60,
+      "before": {
+        "ce": 61.66029357910156,
+        "objective": 61.70878982543945,
+        "gradient_norm": 0.48784923553466797,
+        "head_norm": 9.84859848022461
+      },
+      "after": {
+        "ce": 61.346168518066406,
+        "objective": 61.41669845581055,
+        "gradient_norm": 0.10487383604049683,
+        "head_norm": 11.876886367797852
+      },
+      "objective_drop": 0.29209136962890625,
+      "head_change_norm": 6.3270039558410645,
+      "closure_calls": 44,
+      "backbone_relative_change": 0.4595862627029419,
+      "seconds": 0.44166861900009735
+    },
+    {
+      "epoch": 100,
+      "before": {
+        "ce": 61.572357177734375,
+        "objective": 61.62129211425781,
+        "gradient_norm": 0.2597905099391937,
+        "head_norm": 9.893075942993164
+      },
+      "after": {
+        "ce": 61.32714080810547,
+        "objective": 61.3964958190918,
+        "gradient_norm": 0.05217263847589493,
+        "head_norm": 11.777546882629395
+      },
+      "objective_drop": 0.22479629516601562,
+      "head_change_norm": 6.069189548492432,
+      "closure_calls": 43,
+      "backbone_relative_change": 0.4657774269580841,
+      "seconds": 0.4087154220000002
+    }
+  ]
+}

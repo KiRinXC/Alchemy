@@ -1,0 +1,15 @@
+{
+  "status": "complete",
+  "epochs_completed": 100,
+  "initial_accuracy": 0.74,
+  "best_accuracy": 27.82,
+  "best_epoch": 56,
+  "final_accuracy": 27.33,
+  "optimizer_steps": 800,
+  "reference_final_accuracy": 27.71,
+  "delta_to_sgd_pp": -0.38000000000000256,
+  "reference_loader_matches": true,
+  "temperature": 4.0,
+  "data_loss": "temperature_scaled_soft_cross_entropy",
+  "elapsed_seconds": 61.71330531500007
+}

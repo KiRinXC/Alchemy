@@ -7,7 +7,7 @@ Alchemy 的自主科研工作区。研究负责人 Agent 在一个会话中组�
 | [AGENTS.md](AGENTS.md) | 自主协作、写入范围和停止规则 |
 | [program.md](program.md) | 科研目标、B 的合法输入、实验比较口径 |
 | [state.md](state.md) | 当前状态、计算预算、下一步和恢复信息 |
-| [research.md](research.md) | 七轮历史、后续机制实验、新 Lab02 与原始来源 |
+| [research.md](research.md) | 历史证据、本轮方法判断、实际结果与原始来源 |
 | [src/](src/README.md) | 新方法及确需复用的实现 |
 | [experiments/](experiments/README.md) | 按实验编号保存协议、入口、结果与权重 |
 

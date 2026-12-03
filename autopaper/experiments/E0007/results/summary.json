@@ -1,0 +1,38 @@
+{
+  "status": "complete",
+  "seed": 42,
+  "split_count": 1000,
+  "queries_per_half": 250,
+  "classes_per_tail": 25,
+  "sources": {
+    "query_cache_sha256": "eb74cf650e101ccb69b67a5633971222372a26d2368eeaabbf9820e15c5d0f59",
+    "e0006_summary_sha256": "f572c3f15fafe89c20be370f86f6bd410d23d1e87d2fb5a642441519cd844f14"
+  },
+  "random_class_overlap_mean": 6.25,
+  "metrics": {
+    "low_overlap": {
+      "mean": 5.945,
+      "p5": 3.0,
+      "p50": 6.0,
+      "p95": 8.0
+    },
+    "high_overlap": {
+      "mean": 7.6,
+      "p5": 5.0,
+      "p50": 8.0,
+      "p95": 10.0
+    },
+    "selected_half_gap": {
+      "mean": 3.6789480817716913,
+      "p5": 3.492396346510844,
+      "p50": 3.6730198213245036,
+      "p95": 3.8849262510383302
+    },
+    "complementary_half_gap": {
+      "mean": 0.1864458665853436,
+      "p5": -0.3272726307131646,
+      "p50": 0.19736042097980921,
+      "p95": 0.6486321066978791
+    }
+  }
+}

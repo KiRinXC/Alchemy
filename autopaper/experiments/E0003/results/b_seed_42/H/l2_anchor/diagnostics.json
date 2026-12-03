@@ -1,0 +1,18 @@
+[
+  {
+    "epoch": 1,
+    "visible_relative_displacement": 0.024696234613656998
+  },
+  {
+    "epoch": 20,
+    "visible_relative_displacement": 0.083241306245327
+  },
+  {
+    "epoch": 60,
+    "visible_relative_displacement": 0.054614391177892685
+  },
+  {
+    "epoch": 100,
+    "visible_relative_displacement": 0.049243949353694916
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "status": "complete",
+  "epochs_completed": 100,
+  "initial_accuracy": 0.81,
+  "best_accuracy": 17.71,
+  "best_epoch": 97,
+  "final_accuracy": 17.58,
+  "exp03_reference": {
+    "initial_accuracy": 0.81,
+    "best_accuracy": 17.71,
+    "best_epoch": 97,
+    "final_accuracy": 17.58,
+    "max_epoch_accuracy_delta_pp": 0.0,
+    "max_epoch_loss_delta": 0.0,
+    "lr_matches": true
+  },
+  "elapsed_seconds": 73.19098502599809
+}

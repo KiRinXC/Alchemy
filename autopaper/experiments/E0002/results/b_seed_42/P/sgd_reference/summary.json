@@ -1,0 +1,12 @@
+{
+  "status": "complete",
+  "epochs_completed": 100,
+  "initial_accuracy": 0.81,
+  "best_accuracy": 20.93,
+  "best_epoch": 95,
+  "final_accuracy": 20.72,
+  "exp03_reference": null,
+  "temperature": 4.0,
+  "loss": "temperature_scaled_soft_cross_entropy",
+  "elapsed_seconds": 77.36216520300002
+}

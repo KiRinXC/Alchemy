@@ -1,0 +1,43 @@
+{
+  "scope": "analyst_only",
+  "status": "complete",
+  "ridge_lambda": 0.001,
+  "full_a_reference_accuracy": 61.72,
+  "full_a_reference_expected": 61.72,
+  "sources": {
+    "A": {
+      "query_logit_mse": 4.383445695675377e-05,
+      "query_soft_ce": 0.38166046298063866,
+      "query_teacher_argmax_agreement_pct": 99.8,
+      "head_weight_norm": 20.079586645594784,
+      "head_bias_norm": 0.6623942400355669,
+      "normal_equation_residual": 5.986094911417585e-14,
+      "fit_seconds": 0.6665124950000063,
+      "test_accuracy": 61.75,
+      "evaluation_seconds": 0.36716275500020856
+    },
+    "H": {
+      "query_logit_mse": 1.9612612019754947,
+      "query_soft_ce": 0.7822742681821303,
+      "query_teacher_argmax_agreement_pct": 85.6,
+      "head_weight_norm": 265.88731348035486,
+      "head_bias_norm": 78.89394260994673,
+      "normal_equation_residual": 5.599130529516398e-12,
+      "fit_seconds": 0.039759216000220476,
+      "test_accuracy": 14.54,
+      "evaluation_seconds": 0.36422313699995357
+    },
+    "P": {
+      "query_logit_mse": 0.28156313116131515,
+      "query_soft_ce": 0.40631633082490276,
+      "query_teacher_argmax_agreement_pct": 97.8,
+      "head_weight_norm": 163.2960055022021,
+      "head_bias_norm": 35.43983099542749,
+      "normal_equation_residual": 2.0375948094658868e-11,
+      "fit_seconds": 0.04033598699970753,
+      "test_accuracy": 11.92,
+      "evaluation_seconds": 0.3567476880002687
+    }
+  },
+  "elapsed_seconds": 4.326927554000122
+}

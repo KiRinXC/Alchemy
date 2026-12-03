@@ -2,6 +2,18 @@
 
 一个明确问题对应 `E0001/`、`E0002/` 等目录。编号在实际开展时分配，不预建大量实验或把旧 T 编号重新编号。诊断与正式训练都可进入本目录，但应注明各自用途与是否使用分析者特权。
 
+| 实验 | 问题与入口 |
+|---|---|
+| [E0001](E0001/protocol.md) | T1 原图条件下，持续求解分类头是否改善可见任务状态的利用；`run.py`、`method.py` |
+| [E0002](E0002/protocol.md) | 在 T4 的匹配强基线下检验相同学习规则；`run.py` |
+| [E0003](E0003/protocol.md) | 将合法可见参数作为持续先验，比较 L² 中心约束和逐坐标随机混合；`run.py`、`method.py` |
+| [E0004](E0004/protocol.md) | 可信 `analyst_only` 瓶颈诊断：给定冻结特征，用同 500 对查询拟合读出；不计为 B 成绩 |
+| [E0005](E0005/protocol.md) | 配对评估八个既有末态，测量 H 与 P 各自独对的图像数及其跨种子重叠；入口 `run.py` |
+| [E0006](E0006/protocol.md) | 以查询概率质量分档，测量低、中、高三档的来源净收益 |
+| [E0007](E0007/protocol.md) | 将固定查询随机平分，检查一半里的高低档能否在另一半重现 |
+| [ideas.md](ideas.md) | 原始文献与比较口径核查 |
+| `plot_results.py` | 从完整原始曲线生成每个实验的学习曲线图，打印末轮均值和样本标准差 |
+
 | 文件 | 用途 |
 |---|---|
 | `protocol.md` | 唯一协议：问题、机制假设、合法输入、方法、关键对照、指标、预算和解释规则 |
@@ -23,6 +35,18 @@
 
 ## 运行和结果
 
-从本目录工作时，使用 Alchemy 的 `.venv`。例如实际创建 `E0001/run.py` 后，若当前目录为 `autopaper/`，其解释器入口是 `../.venv/bin/python -B experiments/E0001/run.py`。**当前尚未创建这一训练入口，也没有实验结果；目录说明不是已执行记录。**
+从 `autopaper/` 使用 Alchemy 的 `.venv`。实际命令、已完成组和计算账本见 [state.md](../state.md)，不要重跑完成组。
 
-记录命令和需要的参数；正式产物由真实程序生成，失败如实保留。仅在诊断有决策价值时增加诊断表或图；临时验证脚本放到 `../.local/` 并按需清理。
+```bash
+../.venv/bin/python -B experiments/E0001/run.py --b-seed 42 --resume
+../.venv/bin/python -B experiments/E0002/run.py --b-seed 42 --resume
+../.venv/bin/python -B experiments/plot_results.py E0001 E0002 E0003
+```
+
+E0001–E0003 的结果按 `E000x/results/b_seed_N/H或P/学习规则/` 保存。H 使用合法可见任务状态；P 在任何构造前换为公共来源，两者共享相同任务概率。每组保存 `summary.json`、`history.csv`、必要的 `diagnostics.json` 和 `weights/`，独立审阅在各实验的 `review.md`。主指标为第 100 轮准确率，完整曲线使用已参与多轮选择的官方测试集。
+
+E0004 为一次性诊断，只在 `results/analyst_only/summary.json` 保存聚合指标，没有训练曲线或可交给 B 的权重。与合法候选结果分开解释。
+
+E0005–E0007 的评估入口均为各目录的 `run.py`，聚合指标在 `results/summary.json`，独立复核在 `review.md`。E0005 和 E0006 对既有末态做前向，E0007 只读取查询概率。
+
+正式产物由实际程序生成。临时验证放在 `../.local/`，验证完成后删除；原生初始化、Best/Last 和恢复权重保留且不进入 Git。

@@ -1,0 +1,10 @@
+{
+  "status": "complete",
+  "epochs_completed": 100,
+  "initial_accuracy": 0.81,
+  "best_accuracy": 14.12,
+  "best_epoch": 91,
+  "final_accuracy": 13.98,
+  "exp03_reference": null,
+  "elapsed_seconds": 82.12342788899696
+}
