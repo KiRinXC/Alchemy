@@ -15,7 +15,7 @@ from itertools import product
 from pathlib import Path
 
 sys.dont_write_bytecode = True
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 os.environ.setdefault("MPLCONFIGDIR", str(ROOT / ".cache/matplotlib"))
 
@@ -27,7 +27,7 @@ from matplotlib.colors import Normalize
 from matplotlib.lines import Line2D
 from matplotlib.patches import Rectangle
 
-train = importlib.import_module("lab.02_buffer.train")
+train = importlib.import_module("lab.02_buffer.parameter_buffer.train")
 KS = tuple(range(10, 16))
 PARAMETERS = ("Public & Frozen", "Public & Trainable", "Fine-tuned & Frozen", "Fine-tuned & Trainable")
 BUFFERS = ("Public & Frozen", "Public & Updated", "Fine-tuned & Frozen", "Fine-tuned & Updated")

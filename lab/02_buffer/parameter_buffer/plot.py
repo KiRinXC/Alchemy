@@ -5,10 +5,10 @@ import sys
 from pathlib import Path
 
 sys.dont_write_bytecode = True
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 
-report = importlib.import_module("lab.02_buffer.report")
+report = importlib.import_module("lab.02_buffer.parameter_buffer.report")
 
 
 def plot_results(folder: Path) -> list[Path]:

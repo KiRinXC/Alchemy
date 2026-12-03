@@ -1,6 +1,6 @@
-# Lab02 补充实验：Non-BN Parameters / BN
+# Lab02：Non-BN Parameters / BN
 
-**实验标识：** `nonbn_bn`。本实验将完整 BN 模块与已知非 BN 私有参数分开，研究两类状态的初始化及冻结、训练方式对玩家 B 分类准确率的影响。它与原 [Parameters / Buffers 实验](../protocol.md)独立，原实验在本文中称为 `parameter_buffer`，原目录与产物保持不变。
+**实验标识：** `lab02_buffer/nonbn_bn`。本实验将完整 BN 模块与已知非 BN 私有参数分开，研究两类状态的初始化及冻结、训练方式对玩家 B 分类准确率的影响。它与 [Parameters / Buffers 实验](../parameter_buffer/protocol.md)独立，两套实验按 `nonbn_bn` 与 `parameter_buffer` 并列组织，原始测量记录和权重保持不变。
 
 ## 1. 模型状态与实验矩阵
 
@@ -79,6 +79,8 @@ A 为第 69 轮的 checkpoint，官方测试准确率 61.72%。训练开始前�
 
 每组结束保存独立恢复进度，校验配置、源码和输入标识。`--resume` 跳过完成组和已记录发散组；未完成组从同一初值重新运行。完成组保留 Best/Last，发散组仅在存在完整有限评测时保留标记为 `incomplete_best_before_divergence` 的 Best。`all_attempted` 表示所有计划组已有完成或失败结局，不代表全部训练成功。
 
+目录调整后的历史兼容检查复用 `parameter_buffer/compat.py`：只接受明确列出的旧、新路径与源码校验值对应关系，其他配置、输入、环境和源码仍严格核对。旧权重和记录的元数据不重写，新运行保存当前完整源码指纹。全部组已处理时，`--resume` 只读核验后退出，不修改旧进度或结果，也不需要 GPU；重绘图表使用独立 `report.py` 入口。
+
 ## 6. 结果组织与图表
 
 结果与权重分别存于 `results/lab/02_buffer/nonbn_bn/resnet18/c100/a_seed_42/b_seed_42/` 和 `weights/lab/02_buffer/nonbn_bn/resnet18/c100/a_seed_42/b_seed_42/`。
@@ -111,4 +113,4 @@ A 为第 69 轮的 checkpoint，官方测试准确率 61.72%。训练开始前�
 
 ## 8. 执行边界
 
-不修改原 Lab02 的代码、配置、结果或权重，不修改 AutoPaper，不新建分支。正式运行前核对 GPU 与 AutoPaper 状态，训练任务串行使用 GPU；当前 AutoPaper 已由用户暂停，未启动其他研究队列。清理仅处理本次创建的临时文件，保留其他工作区改动及有效实验产物。提交仅包含本次补充实验相关文件。
+补充实验训练期间未修改 `parameter_buffer` 的代码、配置、结果或权重。之后经用户确认，将两套实验整理为并列目录，仅调整位置、导入路径、文档链接及旧进度兼容，不改变实验协议或测量数据。不修改 AutoPaper，不新建分支。正式训练前核对 GPU 与 AutoPaper 状态，训练任务串行使用 GPU；本次已完成的训练运行在 AutoPaper 暂停期间。清理仅处理本次创建的临时文件，保留其他工作区改动及有效实验产物。提交仅包含 Lab02 相关文件。

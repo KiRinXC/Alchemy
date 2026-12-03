@@ -28,7 +28,7 @@ from matplotlib.patches import Rectangle
 
 train = importlib.import_module("lab.02_buffer.nonbn_bn.train")
 # 借用原报告的无状态绘图工具，所有数据由本目录读取。
-shared = importlib.import_module("lab.02_buffer.report")
+shared = importlib.import_module("lab.02_buffer.parameter_buffer.report")
 save, draw_cell, colorbar = shared.save, shared.draw_cell, shared.colorbar
 maxima, format_accuracy = shared.maxima, shared.format_accuracy
 KS = tuple(range(10, 16))

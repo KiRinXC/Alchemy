@@ -112,6 +112,6 @@ Top-k 增大时，更多非 BN 参数从“已知参数策略”转为“公开�
 | [history.csv](history.csv)、[summary.json](summary.json) | 逐轮训练记录、输入标识及失败摘要 |
 | [protection.tsv](protection.tsv) | 保护集合及参数比例 |
 
-源码、配置与命令见 [实验目录](../../../../../../../../lab/02_buffer/nonbn_bn/README.md)，固定设置见 [protocol.md](../../../../../../../../lab/02_buffer/nonbn_bn/protocol.md)。跨实验对照只读使用 [原实验结果](../../../../../resnet18/c100/a_seed_42/b_seed_42/README.md)。图表由本次 `results.csv` 直接生成，仅保留指定的三张 300 DPI PNG 和一份矢量 PDF。
+源码、配置与命令见 [实验目录](../../../../../../../../lab/02_buffer/nonbn_bn/README.md)，固定设置见 [protocol.md](../../../../../../../../lab/02_buffer/nonbn_bn/protocol.md)。跨实验对照只读使用 [parameter_buffer 结果](../../../../../parameter_buffer/resnet18/c100/a_seed_42/b_seed_42/README.md)。图表由本次 `results.csv` 直接生成，仅保留指定的三张 300 DPI PNG 和一份矢量 PDF。
 
-最终核验覆盖 7,526 条历史、151 份组检查点及独立恢复进度、共享单元、选模规则、失败标记、均值与列最大值。临时验证文件已删除；原实验代码、配置、结果和权重保持不变，AutoPaper 未修改。
+最终核验覆盖 7,526 条历史、151 份组检查点及独立恢复进度、共享单元、选模规则、失败标记、均值与列最大值。临时验证文件已删除；补充实验训练期间未修改原实验产物，后续目录整理保留全部测量数据与权重，AutoPaper 未修改。

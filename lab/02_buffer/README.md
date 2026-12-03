@@ -1,26 +1,29 @@
-# Lab02 已知与未知私有参数条件下的 BN 缓冲区实验
+# Lab02：模型状态利用方式对照
 
-在 CIFAR-100 / ResNet18 上比较已知私有模型状态的初始化与训练方式，以分类准确率衡量任务能力。未知私有参数对应受保护位置，使用 B 的公共初始化并参与训练。已知私有参数包括其余参数和其中的 BN affine。BN 运行统计量单独处理。实验未测量未知参数与其真实值的距离。
+Lab02 包含两套并列实验，比较已知模型状态的初始化来源和后续处理方式。未知私有参数均使用公开初始化并训练，分类头沿用 B 的独立随机初始化协议。
 
-| 文件 | 用途 |
-|---|---|
-| [protocol.md](protocol.md) | 状态定义、固定输入、训练、失败处理与结果统计口径 |
-| [config.toml](config.toml) | 种子、保护范围与策略顺序 |
-| [train.py](train.py) | 原始实验与基线复用 |
-| [report.py](report.py) | 将已保存的测量整理为 CSV、总表与三张主图 |
-| [plot.py](plot.py) | 训练流程的绘图入口，调用同一报告生成逻辑 |
+| 实验 | 状态划分 | 结果 |
+|---|---|---|
+| [parameter_buffer](parameter_buffer/README.md) | Parameters / Buffers：BN affine 归入参数，运行统计单独处理 | [结果与分析](../../results/lab/02_buffer/parameter_buffer/resnet18/c100/a_seed_42/b_seed_42/README.md) |
+| [nonbn_bn](nonbn_bn/README.md) | Non-BN Parameters / BN：BN affine 与运行统计作为整体处理 | [结果与分析](../../results/lab/02_buffer/nonbn_bn/resnet18/c100/a_seed_42/b_seed_42/README.md) |
 
-[结果分析](../../results/lab/02_buffer/resnet18/c100/a_seed_42/b_seed_42/README.md)收录 96 个单元的测量结果、汇总图表和发散情况。[权重目录](../../weights/lab/02_buffer/resnet18/c100/a_seed_42/b_seed_42/)保存新增组的权重与运行进度。
+两套实验各自维护代码、配置、协议及运行入口。`nonbn_bn` 的训练结果全部独立运行，不复用 `parameter_buffer` 的成绩或训练权重。
 
-在项目根目录运行 `.venv/bin/python -B lab/02_buffer/report.py` 可从既有记录重新生成主报告。
+代码、结果和权重采用相同的目录划分：
 
-图表仅包含 `accuracy_heatmap.png`、`topk_accuracy.png`、`mean_accuracy_heatmap.png`，以及汇总热力图的矢量版 `accuracy_heatmap.pdf`。
+```text
+lab/02_buffer/                       # 各实验代码、配置和协议
+├── README.md
+├── parameter_buffer/
+└── nonbn_bn/
 
-训练入口如下；本次全部 76 个唯一组均已处理，报告直接复用已有记录。
+results/lab/02_buffer/               # 各实验记录、图表和分析
+├── parameter_buffer/
+└── nonbn_bn/
 
-```bash
-.venv/bin/python -B lab/02_buffer/train.py --dry-run
-.venv/bin/python -B lab/02_buffer/train.py
+weights/lab/02_buffer/               # 各实验权重和恢复进度
+├── parameter_buffer/
+└── nonbn_bn/
 ```
 
-中断后使用 `.venv/bin/python -B lab/02_buffer/train.py --resume`。恢复会跳过已完成或已记录发散的组；未完成组从原初始化重新运行。
+每套实验的结果和权重子目录下均按模型、数据集、A 种子、B 种子继续组织。复现与报告生成命令见各自 README，具体训练和统计规则见各自 `protocol.md`。

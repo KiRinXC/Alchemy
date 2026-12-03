@@ -17,7 +17,7 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[1]
+ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT))
 
 import tomli
@@ -31,7 +31,8 @@ from randomness import seed_everything, seed_worker, torch_generator
 exp03 = importlib.import_module("exp.03_topk.train")
 lab01 = importlib.import_module("lab.01_basecheck.train")
 base = exp03.base
-LAB = Path("lab/02_buffer")
+LAB = Path("lab/02_buffer/parameter_buffer")
+compat = importlib.import_module("lab.02_buffer.parameter_buffer.compat")
 PARAMETERS = ("public_frozen", "public_train", "victim_frozen", "victim_train")
 BUFFERS = ("public_frozen", "public_update", "victim_frozen", "victim_update")
 BASELINE = {"all_shield": ("public_train", "public_update"),
@@ -447,13 +448,12 @@ def run_experiment(args, settings, training, b_config, public, victim, protected
                       "code_sha256": {name: base.digest(ROOT / name) for name in (
                           "config.py", "randomness.py", "models/build.py", "models/weights.py",
                           "exp/01_train_base/train.py", "exp/03_topk/train.py", "lab/01_basecheck/train.py",
-                          "lab/02_buffer/train.py", "lab/02_buffer/config.toml", settings["training_config"],
+                          str(LAB / "train.py"), str(LAB / "config.toml"), compat.PATH, settings["training_config"],
                       )}}
         progress_path = weights / "progress.pth"
         state = (torch.load(progress_path, map_location="cpu", weights_only=True) if progress_path.exists() else
                  {"configuration": run_config, "completed": {}})
-        if state["configuration"] != run_config:
-            raise ValueError("配置、实现或输入与已有进度不一致。")
+        compat.check_configuration(state["configuration"], run_config)
         jobs = [group for group, source in groups.items() if source is None]
         progress = state["completed"]
         if list(progress) != [group_name(group) for group in jobs[:len(progress)]]:
@@ -464,7 +464,13 @@ def run_experiment(args, settings, training, b_config, public, victim, protected
             for kind in kinds:
                 if not (weights / f"{label}.{kind}.pth").is_file():
                     raise FileNotFoundError(f"已完成组缺少 {kind} 权重：{label}")
-        base.save_checkpoint(progress_path, state)
+        if len(progress) == len(jobs):
+            print(f"已核验全部 {len(jobs)} 个训练组的进度与权重。", flush=True)
+            return
+        if torch.device(settings["device"]).type == "cuda" and not torch.cuda.is_available():
+            raise RuntimeError("没有可用 CUDA 设备。")
+        if not progress_path.exists():
+            base.save_checkpoint(progress_path, state)
         parameters = dict(public.named_parameters())
 
         def publish():
@@ -472,28 +478,28 @@ def run_experiment(args, settings, training, b_config, public, victim, protected
                                  protected, inputs, sources, checkpoints, environments)
 
         summary = publish()
-        if len(progress) < len(jobs):
-            device = torch.device(settings["device"])
-            evaluation = exp03.load_evaluation(settings, device)
-            victim_accuracy = exp03.evaluate(victim.to(device), *evaluation, training["batch_size"])
-            victim.cpu()
-            if not math.isclose(victim_accuracy, settings["victim"]["test_accuracy"], abs_tol=1e-9):
-                raise ValueError("当前评测未复现 Victim 的准确率。")
-            for index, group in enumerate(jobs[len(progress):], start=len(progress) + 1):
-                label = group_name(group)
-                print(f"[{index}/{len(jobs)}] {label}", flush=True)
-                names = protected[group[0]] if group[0] is not None else set()
-                record, history = train_group(group, public, victim, names, cached, evaluation, b_config, run_config, weights)
-                check_completed(label, record, history, training)
-                if record["failure"]:
-                    print(f"  {label} 数值发散：{record['failure']}，继续下一组。", flush=True)
-                progress[label] = {"record": record, "history": history}
-                base.save_checkpoint(progress_path, state)
-                summary = publish()
+        device = torch.device(settings["device"])
+        evaluation = exp03.load_evaluation(settings, device)
+        victim_accuracy = exp03.evaluate(victim.to(device), *evaluation, training["batch_size"])
+        victim.cpu()
+        if not math.isclose(victim_accuracy, settings["victim"]["test_accuracy"], abs_tol=1e-9):
+            raise ValueError("当前评测未复现 Victim 的准确率。")
+        for index, group in enumerate(jobs[len(progress):], start=len(progress) + 1):
+            label = group_name(group)
+            print(f"[{index}/{len(jobs)}] {label}", flush=True)
+            names = protected[group[0]] if group[0] is not None else set()
+            record, history = train_group(group, public, victim, names, cached, evaluation, b_config, run_config, weights)
+            check_completed(label, record, history, training)
+            if record["failure"]:
+                print(f"  {label} 数值发散：{record['failure']}，继续下一组。", flush=True)
+            progress[label] = {"record": record, "history": history}
+            state["configuration"] = run_config
+            base.save_checkpoint(progress_path, state)
+            summary = publish()
         for source in (*inputs.values(), *sources.values()):
             if base.digest(ROOT / source["path"]) != source["sha256"]:
                 raise RuntimeError(f"运行期间输入发生变化：{source['path']}")
-        plot = importlib.import_module("lab.02_buffer.plot")
+        plot = importlib.import_module("lab.02_buffer.parameter_buffer.plot")
         paths = plot.plot_results(results)
         print(f"已完成 {summary['completed_cells']} 个矩阵单元，{summary['diverged_cells']} 个发散，"
               f"绘制 {len(paths)} 张图。", flush=True)
@@ -525,8 +531,6 @@ def main():
           f"需训练 {len(groups) - len(baseline[0])} 组，每组 {training['epochs']} 轮。", flush=True)
     if args.dry_run:
         return
-    if torch.device(settings["device"]).type == "cuda" and not torch.cuda.is_available():
-        raise RuntimeError("没有可用 CUDA 设备。")
     run_experiment(args, settings, training, b_config, public, victim, protected, cached, inputs, cells, groups, baseline)
 
 

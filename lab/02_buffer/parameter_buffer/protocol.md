@@ -1,6 +1,6 @@
-# Lab02 已知与未知私有参数条件下的 BN 缓冲区实验
+# Lab02：Parameters / Buffers
 
-**实验标识：** `lab02_buffer`。本实验在固定的 ResNet18、CIFAR-100 和玩家 B 查询数据上，独立改变未受保护参数与 BN 缓冲区的初始化、冻结和更新方式，用 B 的分类准确率衡量其恢复 A 任务能力的程度，比较不同已知状态使用方式在当前测量条件下的表现。实验一对应当前正式实验 [Exp03](../../exp/03_topk/protocol.md)，不采用 Lab01 中改变分类头、学习率或权重衰减的配置。
+**实验标识：** `lab02_buffer/parameter_buffer`。本实验在固定的 ResNet18、CIFAR-100 和玩家 B 查询数据上，独立改变未受保护参数与 BN 缓冲区的初始化、冻结和更新方式，用 B 的分类准确率衡量其恢复 A 任务能力的程度，比较不同已知状态使用方式在当前测量条件下的表现。实验一对应当前正式实验 [Exp03](../../../exp/03_topk/protocol.md)，不采用 Lab01 中改变分类头、学习率或权重衰减的配置。
 
 ## 1. 实验目的
 
@@ -113,13 +113,15 @@ A 为第 69 轮的 Best checkpoint，测试准确率 61.72%。A、B、查询种�
 
 临时验证代码和产物集中在 `tests/`，验证后删除。正式运行每组计划训练 100 轮；完成组保存 Best/Last。组级进度记录实际配置、输入标识和已完成历史；使用 `--resume` 跳过已处理组，中断组从同一初值重新训练，不把不完整历史计为完成结果。
 
+目录迁移前的记录和权重保留原始字节，包括生成时的来源标识、源码路径及校验值。恢复时只接受 `compat.py` 中明确列出的旧、新路径与源码校验值对应关系，其余配置、输入、环境和源码仍严格核对；新运行使用当前目录与完整源码指纹。全部组已处理时，`--resume` 只读核验后退出，不修改旧进度或结果，也不需要 GPU。独立重新生成图表使用 `report.py`。
+
 运行前的真实 batch 检查发现，部分冻结微调 BN 统计量的组合在原协议下出现非有限损失。正式运行不改变学习率、精度、损失或梯度处理来修正该现象：遇到非有限损失或评测输出时，将该组记为 `diverged`，记录阶段、轮次、批次与原因，保留此前完整轮次的历史，继续其余组合。其他运行异常仍报错，不归为数值发散。
 
 发散组的 Best、Best Epoch、Final 留空，汇总热力图标为 `Diverged`，失败位置保留在单元明细中，不以零值代替；失败前若存在有限评测结果，只以 `observed_best_accuracy` 单独记录，不作为完成 100 轮的模型准确率。`--resume` 不自动重跑已记录的发散组。`all_attempted` 表示全部计划组已完成或明确失败，不等于全部训练成功。
 
 ## 7. 结果与图表
 
-实现保存在 `lab/02_buffer/`。结果目录为 `results/lab/02_buffer/resnet18/c100/a_seed_42/b_seed_42/`，权重目录为 `weights/lab/02_buffer/resnet18/c100/a_seed_42/b_seed_42/`，沿用已有 Lab 的组织方式。
+实现保存在 `lab/02_buffer/parameter_buffer/`。结果目录为 `results/lab/02_buffer/parameter_buffer/resnet18/c100/a_seed_42/b_seed_42/`，权重目录为 `weights/lab/02_buffer/parameter_buffer/resnet18/c100/a_seed_42/b_seed_42/`，与 [nonbn_bn](../nonbn_bn/protocol.md) 并列组织。
 
 | 产物 | 内容 |
 |---|---|

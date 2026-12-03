@@ -28,7 +28,8 @@ from models.weights import WEIGHTS, WEIGHTS_ROOT
 from randomness import preserve_rng_state, seed_everything
 
 # 仅借用不读旧结果的训练工具和原始输入加载器。
-shared = importlib.import_module("lab.02_buffer.train")
+shared = importlib.import_module("lab.02_buffer.parameter_buffer.train")
+compat = shared.compat
 exp03, lab01, base = shared.exp03, shared.lab01, shared.base
 LAB = Path("lab/02_buffer/nonbn_bn")
 POLICIES = ("public_frozen", "public_train", "finetuned_frozen", "finetuned_train")
@@ -297,7 +298,7 @@ def run_experiment(args, settings, training, b_config, public, finetuned, protec
             raise FileExistsError("已有补充实验产物，请使用 --resume。")
         code = ("config.toml", "config.py", "randomness.py", "models/build.py", "models/weights.py",
                 "exp/01_train_base/train.py", "exp/03_topk/train.py", "lab/01_basecheck/train.py",
-                "lab/02_buffer/train.py", str(LAB / "train.py"), str(LAB / "config.toml"))
+                str(shared.LAB / "train.py"), compat.PATH, str(LAB / "train.py"), str(LAB / "config.toml"))
         run_config = {"settings": settings, "training": training, "inputs": inputs,
                       "deterministic": b_config.deterministic, "head_seed": exp03.head_seed(settings, b_config),
                       "evaluation": lab01.EVALUATION, "b_ratio": b_config.ratio_name,
@@ -307,8 +308,7 @@ def run_experiment(args, settings, training, b_config, public, finetuned, protec
         progress_path = weights / "progress.pth"
         state = (torch.load(progress_path, map_location="cpu", weights_only=True) if progress_path.exists() else
                  {"configuration": run_config, "completed": {}})
-        if state["configuration"] != run_config:
-            raise ValueError("配置、实现或输入与已有进度不一致。")
+        compat.check_configuration(state["configuration"], run_config)
         progress = state["completed"]
         if list(progress) != [shared.group_name(group) for group in jobs[:len(progress)]]:
             raise ValueError("已终止的组与训练顺序不一致。")
@@ -318,26 +318,32 @@ def run_experiment(args, settings, training, b_config, public, finetuned, protec
             for kind in kinds:
                 if not (weights / f"{label}.{kind}.pth").is_file():
                     raise FileNotFoundError(f"已终止的组缺少 {kind} 权重：{label}")
-        base.save_checkpoint(progress_path, state)
+        if len(progress) == len(jobs):
+            print(f"已核验全部 {len(jobs)} 个训练组的进度与权重。", flush=True)
+            return
+        if torch.device(settings["device"]).type == "cuda" and not torch.cuda.is_available():
+            raise RuntimeError("没有可用 CUDA 设备。")
+        if not progress_path.exists():
+            base.save_checkpoint(progress_path, state)
         summary = write_results(results, cells, jobs, progress, public, protected, inputs)
-        if len(progress) < len(jobs):
-            device = torch.device(settings["device"])
-            evaluation = exp03.load_evaluation(settings, device)
-            score = exp03.evaluate(finetuned.to(device), *evaluation, training["batch_size"])
-            finetuned.cpu()
-            if not math.isclose(score, settings["finetuned"]["test_accuracy"], abs_tol=1e-9):
-                raise ValueError("微调模型准确率与协议不符。")
-            for index, group in enumerate(jobs[len(progress):], start=len(progress) + 1):
-                label = shared.group_name(group)
-                print(f"[{index}/{len(jobs)}] {label}", flush=True)
-                names = protected[group[0]] if group[0] is not None else set()
-                record, history = train_group(group, public, finetuned, names, cached, evaluation, b_config, run_config, weights)
-                check_completed(label, record, history, training)
-                if record["failure"]:
-                    print(f"  {label} 数值发散：{record['failure']}，继续下一组。", flush=True)
-                progress[label] = {"record": record, "history": history}
-                base.save_checkpoint(progress_path, state)
-                summary = write_results(results, cells, jobs, progress, public, protected, inputs)
+        device = torch.device(settings["device"])
+        evaluation = exp03.load_evaluation(settings, device)
+        score = exp03.evaluate(finetuned.to(device), *evaluation, training["batch_size"])
+        finetuned.cpu()
+        if not math.isclose(score, settings["finetuned"]["test_accuracy"], abs_tol=1e-9):
+            raise ValueError("微调模型准确率与协议不符。")
+        for index, group in enumerate(jobs[len(progress):], start=len(progress) + 1):
+            label = shared.group_name(group)
+            print(f"[{index}/{len(jobs)}] {label}", flush=True)
+            names = protected[group[0]] if group[0] is not None else set()
+            record, history = train_group(group, public, finetuned, names, cached, evaluation, b_config, run_config, weights)
+            check_completed(label, record, history, training)
+            if record["failure"]:
+                print(f"  {label} 数值发散：{record['failure']}，继续下一组。", flush=True)
+            progress[label] = {"record": record, "history": history}
+            state["configuration"] = run_config
+            base.save_checkpoint(progress_path, state)
+            summary = write_results(results, cells, jobs, progress, public, protected, inputs)
         for source in inputs.values():
             if base.digest(ROOT / source["path"]) != source["sha256"]:
                 raise RuntimeError(f"运行期间输入发生变化：{source['path']}")
@@ -380,8 +386,6 @@ def main():
     print(f"已核验 {len(cells)} 个矩阵单元，需重新训练 {len(jobs)} 组，每组 {training['epochs']} 轮。", flush=True)
     if args.dry_run:
         return
-    if not torch.cuda.is_available():
-        raise RuntimeError("没有可用 CUDA 设备。")
     run_experiment(args, settings, training, b_config, public, finetuned, protected, cached, inputs, cells, jobs)
 
 
