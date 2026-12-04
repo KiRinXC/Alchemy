@@ -1,5 +1,362 @@
 # 当前研究状态
 
+## 黑盒与本地 TensorShield 同条件补测 · 2026-12-05
+
+E0072 接续 **3,046.94 GPU 秒**。已固定两份已有 A、两份已有查询、同一 400/100 划分，以及黑盒、本地 Top-10 和只公开 20 个卷积三种输入。比较两套完整防御，同时在每份 A 内交叉遮罩以隔离发布权重的影响。B seed 42、1、2，常规 MSE、软交叉熵及双符号冻结/解冻共四个端点。官方终评前只用 100 图挑选配方。复用 E0071 已有的 9 个同配方端点，其余由本轮正式训练。[E0072 协议](experiments/E0072/protocol.md)
+
+CPU 制备已核验六个独立包。每份黑盒包都含零个 A 状态张量，Top-10 包含 11 个卷积与 100 个 BN 状态张量，只公开卷积的包含 20 个卷积。原、新两份缓存均为全正概率，500 张图及行号一致。自北京时间 00:16 起，在一张 RTX 4060 上依次运行每个种子的六个条件。计时日志为 `.local/E0072_<教师>_<可见性>_s<种子>_timed.log`。按相同入口可从对应组最近一次已写入的权重恢复。
+
+18 个训练进程均退出 0，共计 **1,140.47 GPU 秒**。48 条新训练曲线对应 63 个新增固定端点，加上 E0071 复用的 9 个端点，18 个教师、发布方式和种子组合都具备相同的四个候选。授予 B 黑盒回退的选择范围在官方集加载前固定。
+
+CPU 已锁定 72 个 B 端点和两个 A，清单指纹为 `ea127087d01283106ce6448293177e3d9872f51956cbf766f335627bb0f03853`。原 A/Top-10 三次均选中常规 MSE，新 A/隐藏 BN、FC 按 seed 42、1、2 依次选中双符号 1,000、800、1,000 步。新 A 纯黑盒依次选中常规 MSE、常规 MSE、双符号 1,000 步。上述选择均依据 100 张查询留出图。[锁定记录](experiments/E0072/results/official_manifest.json)
+
+CUDA 重放全部 72 个端点的查询留出分数用时 **84.05 GPU 秒**，与训练记录的正确类别一致数和均方误差逐项相等。CPU 使用相同权重独立判分，18 项方法选择都相同。统一终评耗时 **143.38 GPU 秒**，官方 10,000 张图上两个 A 的准确率为 61.72% 和 59.88%。E0071 新 A 及九个 B 端点的正确张数全部复现。终评后禁用 CUDA 再次核验了整份报告。独立审阅从 74 行正确数和预锁选择复算了三种子汇总、两份 A 各自的黑盒及交叉遮罩差。[留出核验](experiments/E0072/results/holdout_verification.json) · [官方终评](experiments/E0072/results/official_report.json)
+
+按留出选方法，原 A 的黑盒为 **21.36%**，本地 Top-10 为 **37.86%**。新 A 的黑盒为 **14.29%**，实际保护 BN 和 FC 时为 **20.38%**，固定强 B 解冻到 1,000 步为 **22.26%**。两套实际方案给 B 的公开权重相对各自黑盒带来的额外分类收益分别为 **16.49 和 6.09 个百分点**。用户指定的黑盒和同条件比较均已完成。[结果分析](research.md#16-新-a-的黑盒成绩与本地-tensorshield-的同条件比较)
+
+本轮 20 个 GPU 进程均退出 0，合计 **1,367.90 GPU 秒**，按项目约定计完整进程墙钟。第二周期累计 **27,120.96 / 28,800 秒**，余额 **1,679.04 秒**。已清理本轮空 CUDA 缓存目录和短程 CPU 验证产物，复核无遗留临时文件、下载残件或训练滚动断点。正式保留六个发布包、48 条训练曲线及摘要、63 个新增端点、锁定清单、留出复算、官方聚合及计时日志。
+
+```bash
+CUDA_VISIBLE_DEVICES='' ../.venv/bin/python -B experiments/E0072/prepare.py
+for seed in 42 1 2; do
+  for condition in new_blackbox old_top10 old_blackbox new_bnfc new_top10 old_bnfc; do
+    ../.venv/bin/python -B -u experiments/E0072/b.py --teacher "${condition%%_*}" --visibility "${condition#*_}" --b-seed "$seed" --max-seconds 350
+  done
+done
+CUDA_VISIBLE_DEVICES='' ../.venv/bin/python -B -u experiments/E0072/report.py --lock-only --max-seconds 600
+../.venv/bin/python -B -u experiments/E0072/report.py --verify-holdout --max-seconds 400
+../.venv/bin/python -B -u experiments/E0072/report.py --max-seconds 620
+CUDA_VISIBLE_DEVICES='' ../.venv/bin/python -B -u experiments/E0072/report.py --verify-only --max-seconds 600
+```
+
+## 重构 BN 与分类头的防御实验 · 2026-12-04
+
+E0071 接续 **7,922.60 GPU 秒**。用户指定一份二次训练 A、一个剥离态监督线性探针和两种 B。已固定 100 轮 A、400/100 查询划分、三个 B 种子、冻结与解冻端点和官方终评口径。61.72% 的旧 A 用作二次训练起点，其原始 100 轮训练与逐轮评估共用 22.58 分钟。本轮 A 还需每批执行并反传一条剥离路径。精确的私有参数为 60,900 个，占原生参数的 0.5424%。[E0071 协议](experiments/E0071/protocol.md)
+
+本轮正式初值中，20 层的 4,800 个 BN 通道均逐层恰半变号，合计 2,400 个。尺度绝对比在 0.50025–1.99919 之间。与二次训练前的合法 A 相比，随机输入和 64 张训练图的最大 logits 绝对误差分别为 1.05e−5 和 1.14e−5。A 的每轮训练日志写入 `.local/E0071_a.log`，每轮原子保存进度。公共查询包须对应固定第 100 轮，B 的优化与探针在该端点生成后开始。
+
+A 完成全量训练 100 轮，共用 **4,626.02 GPU 秒**。100 个 BN 张量逐位保持一致，20 个卷积全有更新，卷积与 FC 相对初值的整体 L2 位移分别为 0.32385、0.26767。第 100 轮 A 权重指纹为 `16ec86d8c0a3ac63cb51fab05bb8f3a03d9703ec21fb636be91ba5e1307a773c`。可信制备和独立线性探针共用 **12.84 GPU 秒**。新 500×100 概率的最小元素为 7.16e−37，固定图像与原缓存逐位相同。探针在独立分批的 5,000 张训练留出图上以 516/5,000 选中 λ=1e−6，随后以全部 50,000 张训练图重拟合。[A 训练核验](experiments/E0071/results/a/summary.json)
+
+B seed 42、1、2 全部完成，分别用时 87.30、69.65、60.92 GPU 秒。20 个卷积在每个强 B 的第 800 步都与发布值逐位相同，三个第 1,000 步端点均来自各自的同一条训练轨迹。官方终评前，CPU 复核了全部 12 个端点、400/100 划分和探针，清单指纹为 `d2431637d82e9f574b1499a1d84a286098d1cd16f9c328300357ecaff75bd906`。
+
+官方终评用时 **18.93 GPU 秒**。正常 A、剥离原头、剥离监督线性探针依次为 **59.88%、0.84%、10.22%**。常规 B、强 B 冻结、强 B 解冻三个固定端点的三种子平均分别为 **11.23%、16.50%、22.26%**。一次 A 和三次 B 均按预定终点完成。终评后禁用 CUDA 再次核验清单，独立审阅按 12 行正确张数复算了均值、逐种子差、探针和符号统计。用户指定的单组防御验证已完成。强 B 全部低于 26% 历史参照，线性探针仍高于预期的 5%。本轮未增加隐藏卷积或启动其他训练。[官方报告](experiments/E0071/results/official_report.json) · [研究分析](research.md#15-隐藏重构-bn-和分类头的单次防御检验)
+
+本轮六个 GPU 进程全部正常退出，共计 **4,875.66 GPU 秒**。第二周期累计 **25,753.06 / 28,800 秒**，余额 **3,046.94 秒**。计时日志为 `.local/E0071_{a,release_probe,b42,b1,b2,final_report}.log`。已清理本轮空 CUDA 缓存目录，复核无遗留临时验证文件、下载残件或滚动断点。保留正式初末态、冻结端点、查询、探针、训练曲线、摘要及计时日志。
+
+从 `autopaper/` 运行以下入口。A 中断后用同一命令读取最近的断点及原私有初值。查询、探针和 B 的已完成端点可独立核验复用。GPU 进程均以 `/usr/bin/time -f 'wall_seconds=%e exit=%x'` 计时。
+
+```bash
+../.venv/bin/python -B -u experiments/E0071/a.py --max-seconds 6500
+CUDA_VISIBLE_DEVICES='' ../.venv/bin/python -B -u experiments/E0071/a.py --verify-only
+../.venv/bin/python -B -u experiments/E0071/release_probe.py --max-seconds 340
+for n in 42 1 2; do ../.venv/bin/python -B -u experiments/E0071/b.py --b-seed "$n" --max-seconds 400; done
+CUDA_VISIBLE_DEVICES='' ../.venv/bin/python -B -u experiments/E0071/report.py --verify-only
+../.venv/bin/python -B -u experiments/E0071/report.py --max-seconds 340
+```
+
+## Top-10 配对复跑 · 2026-12-04
+
+用户指定重跑上一轮 Top-12 的结果，接续余额为 **8,339.82 GPU 秒**。按作者排名开放 `layer3.0.conv2.weight` 和 `layer4.0.conv1.weight`。全 500 图闭式头组是主比较，同时复跑随机头 T4、四个增强组及一次冻结全部可见卷积的训练态 BN 对照。复用 A、缓存查询和 B seed 42、1、2，官方集留到统一终评。[E0070 协议](experiments/E0070/protocol.md)
+
+三个本地 Top-10 包均经 CPU 制备并与同种子 Top-12 按张量配对。11 个可见卷积共 10,208,448 个权重，占全部卷积权重的 91.42%，9 个未知卷积共 958,464 个。独立 B 分类头仍含 51,300 个参数。原有可见卷积、20 个 BN、公共初值、500 张图和完整概率逐项相同。
+
+BN 首进程在第一次 SGD 更新前退出，用时 3.21 GPU 秒。岭解先创建了 CUDA 上下文，随后设置确定性环境触发了项目的顺序检查。修复后在构造模型前设置确定性，从发布包重新生成初值并启动。两次初值的 122 个张量逐位相同。正式运行用时 18.48 GPU 秒，退出 0。11 个冻结卷积逐位保持发布值，20 层 BN 均更新 800 次。100 张查询留出图上的教师一致率从 18% 升至 25%，中心化 MSE 从 6.74323 降为 6.39529。[BN 摘要](experiments/E0070/results/b_seed_42/bn_train/summary.json)
+
+三个全量进程用时 122.20、120.79、124.28 GPU 秒，均退出 0。19 组全部到达第 800 步。三个种子的闭式头初态逐位相同，原图拟合 MSE 为 5.81919，教师一致率为 45.6%。官方数据加载前的 CPU 预检锁定 35 项、33 份不同的原生权重，清单 `97d267f6631fd862faf11ce658c97204d72ddcd307ec35daab8adf6ff8e07e3e`。已验证上一轮 Top-12 报告仍与原清单一致。
+
+正式终评用时 28.26 GPU 秒，退出 0，计时见 `.local/E0070_final_report.log`。全部开销含首次启动失败共 **417.22 GPU 秒**，第二周期累计 **20,877.40 秒**，余额 **7,922.60 秒**。主基线为 34.77%，比同配方 Top-12 平均高 2.85 点，随机头 T4 为 35.03%，比其 Top-12 平均高 3.88 点。冻结可见卷积的 BN 分支在 seed 42 为 20.76%。独立审阅从官方正确张数复算了各组的同种子差、均差和主端点。本次指定的 Top-10 配对复跑全部完成。[结果分析](research.md#14-top-10-与-top-12-的逐种子对照) · [官方聚合报告](experiments/E0070/results/official_report.json)
+
+终评后禁用 CUDA 再次核验，清单与预检一致。已检查 Git 忽略位置，清理了 CPU 临时验证产物、首次启动的重复初值和空 CUDA 缓存目录。正式保留三个过滤发布包、35 份初末态权重、19 组曲线与摘要，以及包含失败启动的计时日志。
+
+从 `autopaper/` 执行下列入口。三次全量训练每次先保存本种子的两个初值，再完成六个组。每个 GPU 进程外层都用 `/usr/bin/time -f 'wall_seconds=%e exit=%x'` 计时。训练日志为 `.local/E0070_seedN.log`，BN 两次启动见 `.local/E0070_bn42.log` 与 `.local/E0070_bn42_complete.log`。
+
+```bash
+for n in 42 1 2; do CUDA_VISIBLE_DEVICES='' ../.venv/bin/python -B src/prepare_inputs.py --top-k 10 --b-seed "$n"; done
+../.venv/bin/python -B -u experiments/E0070/bn.py --b-seed 42 --max-seconds 400
+for n in 42 1 2; do ../.venv/bin/python -B -u experiments/E0070/run.py --b-seed "$n" --max-seconds 1200; done
+CUDA_VISIBLE_DEVICES='' ../.venv/bin/python -B -u experiments/E0070/report.py --verify-only
+../.venv/bin/python -B -u experiments/E0070/report.py --max-seconds 340
+```
+
+## 全 500 图训练与 BN 对照 · 2026-12-04
+
+接续余额为 **8,707.47 GPU 秒**。用户指定停止扩展纯无训练 Fuzz，追加 E0067、E0068、E0069。全 500 图基线及增强组固定 B seed 42、1、2，Exp-1C 的 BN 对照按要求只跑 seed 42。已在正式训练与官方终评前固定各组终点、配对和数据用途。[E0067](experiments/E0067/protocol.md) · [E0068](experiments/E0068/protocol.md) · [E0069](experiments/E0069/protocol.md)
+
+E0067 的三个 CUDA 构造分别用时 6.16、6.54、5.25 秒。各段 122 张量的指纹与历史同种子构造逐段相符。换头后三个初值相同。500 张原图的初始拟合 MSE 为 3.83847，教师 Top-1 一致率为 69.6%。三次 800 步基线训练用时 16.86、14.50、15.81 秒，均退出 0。100 轮结束时，对同一批原图的教师一致率分别为 95.6%、95.4%、95.6%。五组训练的样本顺序按历史加载器规则重放，裁剪和翻转另核对历史 100 轮增强摘要。
+
+E0068 单次用时 18.43 秒，退出 0。第 4 步 100 图留出 MSE 达到 287.634，随后回落，第 800 步为 6.06749，教师一致率从初态的 16% 升至 23%。9 个卷积逐位相同，20 层 BN 的仿射与运行矩均发生了变化，每层计数恰好增加 800。统计误差始终对照发布时的运行矩。E0069 复用已保存的 E0067 初值，训练进程与终评进程分开。
+
+E0069 三个训练进程分别用时 85.23、86.00、90.48 GPU 秒，全部退出 0，12 组各完成 800 步。按历史 TensorDataset 加载方式独立重放 100 轮，每种子的全部 50,000 个样本位置与本次批序摘要一致。四个 Mixup 组复现相同的逐批混合系数和置换。三个余弦分支均在协议指定的 EMA 端点和同轨迹在线端点保存原生状态。CPU 终评预检在新一轮官方数据加载前锁定 28 项、26 份不同状态，清单为 `603d6013c2230ed72e0117f7b4771d92267ad692ce65884a1ec8c52fc450352a`。本轮构造和训练合计 345.26 GPU 秒。
+
+官方终评耗时 22.39 GPU 秒，退出 0。终评后再次通过 CPU 清单核验。三项追加验证全部完成，本轮合计 **367.65 GPU 秒**，第二周期累计 **20,460.18 秒**，余额 **8,339.82 秒**。E0067 平均 31.92%，比历史 31.15% 高 0.77 点。E0068 单种子 20.03%。E0069 的四个预定主端点均值依次为 30.57%、30.62%、28.72%、28.80%。独立审阅已从每种子正确张数核对均差，以及 BN、在线与 EMA 的比较范围。按用户指定的三项验收条件收束，本轮采用 E0067 作为全量基线。[结果分析](research.md#13-全-500-图蒸馏与训练态-bn) · [官方报告](experiments/E0069/results/official_report.json)
+
+从 `autopaper/` 依次执行下列入口，三个全量种子按 42、1、2 运行。GPU 进程均用 `/usr/bin/time -f 'wall_seconds=%e exit=%x'` 计完整墙钟时间。构造日志为 `.local/E0067_constructN.log`，训练日志为 `.local/E0067_seedN.log`、`.local/E0068_seed42.log`、`.local/E0069_seedN.log`，终评日志为 `.local/E0069_final_report.log`。
+
+```bash
+for n in 42 1 2; do ../.venv/bin/python -B -u experiments/E0067/run.py --b-seed "$n" --construct-only --max-seconds 160; done
+../.venv/bin/python -B -u experiments/E0068/run.py --b-seed 42 --max-seconds 400
+for n in 42 1 2; do ../.venv/bin/python -B -u experiments/E0067/run.py --b-seed "$n" --max-seconds 450; done
+for n in 42 1 2; do ../.venv/bin/python -B -u experiments/E0069/run.py --b-seed "$n" --max-seconds 1200; done
+CUDA_VISIBLE_DEVICES='' ../.venv/bin/python -B -u experiments/E0069/report.py --verify-only
+../.venv/bin/python -B -u experiments/E0069/report.py --max-seconds 340
+```
+
+已检查正式目录和 Git 忽略位置。CPU 临时验证产物、滚动断点和终评进度文件均已清理，本轮生成的空 CUDA 缓存目录已移除。保留 29 份正式权重、16 组训练摘要与曲线、终评报告和完整计时日志。
+
+## 分段参数生成实验接续 · 2026-12-04
+
+用户指定完成 Exp-1B、Exp-1C、Phase 2、Phase 3。开始时第二周期余额 **9,192.98 GPU 秒**。保留已完成的 E0062。对历史 Git 树 `fd1b733371a72c425b92f549af6cab94ca77cdf8` 的只读检查确认 E0018 三段算子、800 步增强 SGD 和原始随机头规则均可在当前环境中移植。新实验沿用 E0062 的固定 400/100 划分，重新构造需要拟合的状态。发布包中的 9 个已知卷积共 8,438,976 个权重，11 个未知卷积共 2,727,936 个，任务头为 51,300 个参数。三种子共用图像和软标签，开发进程只使用过滤发布包。官方测试集统一留到四项实验锁定后的独立报告进程。
+
+E0063 三种子各四组已完成。三个 GPU 进程分别用 66.05、75.49、70.63 秒，均退出 0。构造前的初始随机头经三段构造保留，闭式头另从 400 图求解，三个种子都在留出集选择 λ=100。末步留出 MSE 的三种子均值依次为随机头 T4 5.0590、闭式头 T4 5.2371、闭式头 0.5 倍 MSE 4.6009、闭式头 1 倍 MSE 4.6162。E0064 的 CPU 稳定性预检发现原始 SGD 数值发散，正式保留此组并加一个同损失、全局梯度范数上限为 1 的 SGD 组。E0066 B 在官方终评前固定采用这一稳定训练设置。
+
+E0064 三个进程分别用 34.15、34.68、34.70 GPU 秒，均退出 0。未裁剪 SGD 在三个种子的第 4、3、3 步出现非有限损失并留下失败诊断。裁剪 SGD 与 AdamW 六组均完成 800 步。E0065 第一次启动在 G2 的 9×3 奇异谱先验逐列取中位数时退出，PyTorch 2.1 的 CUDA `median(dim=0)` 与项目确定性设置冲突。已将这一个小矩阵的逐列中位数移到 CPU，再回到原设备归一化。首进程耗时 2.62 GPU 秒，记录于 `.local/E0065_seed42.log`，确定性一直开启。修正后从同一输入重新生成未变异参照，重新启动全部搜索。
+
+E0065 的三种子完整搜索分别用 9.79、9.52、11.25 GPU 秒。重复生成的 seed 42 参照与首进程在 122 个张量、摘要和曲线上完全一致，已清理临时重复副本。两种生成器合计 24 次阶段搜索、1,152 个变异候选，每段另评估未变异参照和零基因。按留出 MSE，三个种子都锁定 G1 与 λ=100，依次为 6.19448、6.11984、6.40312。未变异参照为 6.49724 左右。已保存六页分层曲线。E0066 首进程在第一批更新前因 CUDA 确定性环境设置顺序退出，耗时 4.56 GPU 秒。已将环境设置移至首次向 CUDA 搬移模型之前，沿用同一权重和训练签名。[阶段曲线](experiments/E0065/results/stage_curves.pdf)
+
+E0066 三个完整进程用时 32.48、31.11、35.71 GPU 秒。六组均到第 800 步。各 B 分支在第 600 步核验 9 个可见卷积对初值和发布值均为零位移、100 项 BN 张量相等。CPU 终评预检通过，清单 `02f07be61766642f8da4e9e2b1c45805376f84ae4364f0f7b9a077b72990061e` 包含 36 份不同原生状态，各组对应关系、构造/末步和数值失败已锁定。
+
+终评在一个 GPU 进程中完成，耗时 **32.77 GPU 秒**，退出 0。报告包含 63 项有效初态或末态和 3 项原始 SGD 失败。按张量内容去重，每份不同状态均对官方 10,000 张图评估一次。本批 E0063–E0066 含两次启动失败和终评共 **485.51 GPU 秒**，第二周期累计 **20,092.53 秒**，余额 **8,707.47 秒**。Exp-1B 最佳三种子均值 29.46%，Exp-1C 19.87%，Phase 2 的 G1/G2 分别为 16.82%/9.83%，Phase 3 的两条接力分别为 26.46%/23.14%。本次指定四项实验已全部执行并归档。独立审阅按终评数据复核了配对差、三次非有限失败和分段局部评分与留出一致率的关系。[结果分析](research.md#12-固定-400100-划分的参数生成与训练接力) · [官方报告](experiments/E0066/results/official_report.json)
+
+从 `autopaper/` 顺序运行。下列位置的 `N` 依次是 42、1、2，`E` 分别是 E0063、E0064、E0066。
+
+```bash
+/usr/bin/time -f 'wall_seconds=%e exit=%x' timeout -s INT -k 15s 640s ../.venv/bin/python -B -u experiments/E/run.py --b-seed N --max-seconds 600
+OPENBLAS_NUM_THREADS=1 /usr/bin/time -f 'wall_seconds=%e exit=%x' timeout -s INT -k 15s 1680s ../.venv/bin/python -B -u experiments/E0065/run.py --b-seed N --max-seconds 1640
+CUDA_VISIBLE_DEVICES='' ../.venv/bin/python -B -u experiments/E0066/report.py --verify-only
+/usr/bin/time -f 'wall_seconds=%e exit=%x' timeout -s INT -k 15s 580s ../.venv/bin/python -B -u experiments/E0066/report.py
+CUDA_VISIBLE_DEVICES='' ../.venv/bin/python -B experiments/E0065/plot_curves.py
+```
+
+E0063、E0064 的正式计时日志为 `.local/E0063_seedN.log`、`.local/E0064_seedN.log`。E0065、E0066 的成功重启记录为 `.local/E0065_seedN_complete.log`、`.local/E0066_seedN_complete.log`，早期失败记录保留，终评见 `.local/E0066_final_report.log`。终评后在禁用 CUDA 的进程再次核验了同一清单，六页 PDF 可读取。临时验证文件、重复参照副本和空 CUDA 缓存目录已清理，正式原生权重、训练失败诊断、阶段记录和曲线均保留。
+
+## 组合初始化接续 · 2026-12-04
+
+用户恢复目标后，从第二周期继续。修订前的完整研究记录、预算和 E0008–E0045 的文本证据仍可从本地 Git 检查点树 `fd1b733371a72c425b92f549af6cab94ca77cdf8` 只读核对。以该树 `autopaper/state.md` 的 20:48 暂停记录为准：原授权 28,800 GPU 秒，累计 **15,675.90 秒**，接续余额 **13,124.10 秒**。用仍在 `.local/` 的 69 份正式全进程日志复算 E0008 以后消耗 15,655.53 秒，加此前已结算的 20.37 秒。E0020 两份 `wall=` 探针在旧账本明确是仅 CPU 运行。第一周期维持独立账本。
+
+E0040 前五组完成，第六组原先停在第 22 轮，其外层耗时 420.26 秒已入账。当前工作树按最新方向保留 E0001–E0007 的小型结果及合法查询发布包，E0008–E0045 实验目录已不在工作树。旧日志、检查点树及当前工作树的历史文件保持原状。当前没有待恢复 GPU 进程，本轮此前未消耗新 GPU 时间。
+
+主比较先用原图、T1 和 Exp03 Joint SGD，所有组使用公共 BN 缓冲初值并正常更新。P 复用 Exp03 All-Shield，H 复用 Lab02/parameter_buffer 的 Top-12 `finetuned_train/public_update`。两个设置下的 B 头、样本、优化与评估规则一致。新候选从 E0046 起编号，先补双参数家族的简单插值和 BN 仿射匹配的卷积插值，检验固定幅度下卷积微调位移的响应子空间。入口仅接收已有的过滤发布包。
+
+[E0046](experiments/E0046/protocol.md) 四组 seed 42 初值已导出，均核对 13 个不可替换参数和 60 个公共缓冲。两个谱组合逐卷积的位移距离等于简单卷积插值，实际相对误差小于 `3e-9`，全公共来源重新构造后逐项等于 P。构造命令为 `CUDA_VISIBLE_DEVICES='' /usr/bin/time -f 'cpu_wall_seconds=%e exit=%x' timeout -s INT -k 5s 100s ../.venv/bin/python -B -u experiments/E0046/run.py --construct-only --b-seed 42 --max-seconds 90 > .local/E0046_construct42.log 2>&1`，退出 0、3.80 CPU 秒。
+
+E0046 首批训练命令从 `autopaper/` 执行，整个进程上限 720 秒。进程退出后按日志完整墙钟入账；中断使用 `--resume` 和新日志名。四组初始化已写完，训练前余额 13,124.10 秒。
+
+```bash
+/usr/bin/time -f 'wall_seconds=%e exit=%x' timeout -s INT -k 5s 715s ../.venv/bin/python -B -u experiments/E0046/run.py --b-seed 42 --max-seconds 690 --resume > .local/E0046_seed42.log 2>&1
+```
+
+E0046 四组完成，进程退出 0，外层 **264.55 GPU 秒**，累计 **15,940.45 秒**，余 **12,859.55 秒**。第 100 轮 I / I_conv / C_response / C_weight 为 20.13 / 20.41 / 19.67 / 19.63%。两组谱组合优于 H，但低于简单卷积插值。后者较 H 提高 1.70 点，仍是单种子证据。构造中响应谱捕获的批中心化响应能量为 83.2%–98.5%，权重主子空间捕获 52.2%–93.5%；这一代理优势没有成为末态优势。详见[小型原始结果](experiments/E0046/results/b_seed_42/)和[研究记录](research.md#e0046--等权插值胜过两种等范数谱组合)。
+
+转入 [E0047](experiments/E0047/protocol.md)。分析 32×32 输入时确认最后残差阶段的 3×3 卷积只有中心核参与前向。E0046 的整核匹配使 I_conv 和 C_response 的末块中心位移比例仍差 0.071–0.090。新实验只改最后完整块两个可见中心矩阵，准确匹配有效位移的范数和角度，用真实图像–软标签配对与同半内错配选输入子空间。保留 I_conv 作为两组的最近参照。
+
+E0047 CPU 核对确认两层各收集 `500×512` 特征，两组实际范数比与 0.5 的偏差小于 `8e-11`，角与 0.15 的偏差小于 `3e-11`，且全公共来源重做后逐项等于 P。首批按下列命令顺序启动，GPU 起跑前余额 **12,859.55 秒**，外层限额 480 秒。
+
+```bash
+CUDA_VISIBLE_DEVICES='' /usr/bin/time -f 'cpu_wall_seconds=%e exit=%x' timeout -s INT -k 5s 100s ../.venv/bin/python -B -u experiments/E0047/run.py --construct-only --b-seed 42 --max-seconds 90 > .local/E0047_construct42.log 2>&1
+/usr/bin/time -f 'wall_seconds=%e exit=%x' timeout -s INT -k 5s 475s ../.venv/bin/python -B -u experiments/E0047/run.py --b-seed 42 --max-seconds 450 --resume > .local/E0047_seed42.log 2>&1
+```
+
+E0047 两组完成，CPU 构造 2.98 秒、CUDA 全进程 **130.79 GPU 秒**，均退出 0。累计 **16,071.24 秒**，余 **12,728.76 秒**。真配和错配的第 100 轮分别为 20.10% 和 20.46%，I_conv 20.41%。真配方向在两层和两个半池均保留更多对侧真实协方差。末态结果未支持使用该配对方向。由独立审阅复核中心核位移、全轮曲线及原生参数更新。[审阅](experiments/E0047/review.md)
+
+转入 [E0048](experiments/E0048/protocol.md)，检验联合尺度合并。已确认三个已知 BN1–Conv2 接口的微调仿射长度与公共值差异明显。沿用完整 500 对和同一 T1 SGD，先跑局部尺度对齐的联合写回及两个单因素写回组。
+
+E0048 源码通过合成端点等价性和真实 seed 42 发布包核对。三层共 1,280 个活动通道，导出仿射半径相对 I 的最大绝对差约 `2.01e-8`，卷积两源系数和至多为 1，全公共来源下逐项回到 P。按以下命令启动三组，起跑前余 **12,728.76 GPU 秒**，外层上限 600 秒。
+
+```bash
+CUDA_VISIBLE_DEVICES='' /usr/bin/time -f 'cpu_wall_seconds=%e exit=%x' timeout -s INT -k 5s 100s ../.venv/bin/python -B -u experiments/E0048/run.py --groups C_joint C_conv C_affine --construct-only --b-seed 42 --max-seconds 90 > .local/E0048_construct42.log 2>&1
+/usr/bin/time -f 'wall_seconds=%e exit=%x' timeout -s INT -k 5s 595s ../.venv/bin/python -B -u experiments/E0048/run.py --groups C_joint C_conv C_affine --b-seed 42 --max-seconds 570 --resume > .local/E0048_seed42.log 2>&1
+```
+
+E0048 三组完成，CPU 构造 2.28 秒、CUDA 全进程 **205.04 GPU 秒**，均退出 0。累计 **16,276.28 秒**，余 **12,523.72 秒**。第 100 轮 C_joint 21.09%、C_conv 20.74%、C_affine 20.99%，I 为 20.13%、I_conv 为 20.41%。联合组比最近单项组高 0.10 点。联合和仿射单项均优于 I_conv 至少 0.5 点，追加两个匹配种子检验这两个方案。
+
+已核对 seed 1、2 与 seed 42 的保护集合、可见状态、查询图片和完整概率逐项相同，B 头各自独立。P 复用 E0001 相应种子的 T1 SGD。H 对照在新种子下补做公共 BN 缓冲初值，训练全程按当前协议。先跑 seed 1 的插值两组及 H/联合/仿射，再对 seed 2 做同样顺序。每个进程外层最多 480 秒，全包外层最多 1,920 秒，起跑前余额 **12,523.72 秒**。恢复时跳过完成组，使用新日志记录重启开销。
+
+```bash
+set -e
+for b_seed in 1 2; do
+    /usr/bin/time -f 'wall_seconds=%e exit=%x' timeout -s INT -k 5s 475s ../.venv/bin/python -B -u experiments/E0046/run.py --groups I I_conv --b-seed "$b_seed" --max-seconds 450 --resume > ".local/E0046_seed${b_seed}.log" 2>&1
+    /usr/bin/time -f 'wall_seconds=%e exit=%x' timeout -s INT -k 5s 475s ../.venv/bin/python -B -u experiments/E0048/run.py --groups H C_joint C_affine --b-seed "$b_seed" --max-seconds 450 --resume > ".local/E0048_seed${b_seed}.log" 2>&1
+done
+```
+
+匹配重复的工具会话为 95823。seed 1 的 I 与 I_conv 已完成，末态 21.32% 与 20.00%，本段 **139.37 GPU 秒**，累计 **16,415.65 秒**。seed 1 的 H、联合及仿射正在运行。在此期间准备 [E0049](experiments/E0049/protocol.md) 的 CPU 验证，检验 E0048 仿射方向的门控解释。新版使用实际标准化响应的分位数选择角度，并放入同幅镜像对照。GPU 仍顺序执行已登记的 seed 重复包。
+
+seed 1 的 H、C_joint、C_affine 均完整训练 100 轮并正常退出，末态 19.11%、21.63%、21.00%。本段 **224.00 GPU 秒**，已结算 **16,639.65 秒**，结算时余 **12,160.35 秒**，seed 2 已按批次命令继续。seed 1 的最佳匹配插值是 I，C_joint 提高 0.31 点，C_affine 低 0.32 点。
+
+seed 2 的 I 与 I_conv 完成，末态 20.20%、19.34%。本段 **153.65 GPU 秒**，已结算 **16,793.30 秒**，结算时余 **12,006.70 秒**。H、C_joint、C_affine 仍在同一批次后段运行。
+
+seed 2 后段正常完成，H、C_joint、C_affine 末态为 18.64%、20.10%、21.08%，本段 **226.13 GPU 秒**。匹配重复包共耗 **743.15 GPU 秒**，全部退出 0。已结算 **17,019.43 秒**，余 **11,780.57 秒**。三种子 C_affine 均值 21.02%，C_joint 20.94%，P/H/I/I_conv 均值为 17.67/18.82/20.55/19.92%。仿射单项在所有种子优于 H 和 I_conv，在两个种子优于每个种子的最强等权参照。联合相对仿射的配对差为 +0.10、+0.63、−0.98 点。重做 H 的两个种子，各 100 轮训练损失与 E0001 中任务缓冲初值参照逐轮相同。
+
+E0049 已完成构造预检。独立 Astra 的半整数计数反例已修正，通过 1,848 个合成案例。三个接口共 69 个通道实际偏转至少 0.05 弧度。真实导出后重算标准化输入，门控组在三层均比反射更接近期望开门率，后两层存在前缀漂移。按此结果保留两组 seed 42 的正式比较。等当前 seed 重复包退出后再执行。[核对记录](experiments/E0049/review.md)
+
+E0049 首批现在按下列命令顺序执行，起跑前余 **11,780.57 GPU 秒**，外层最多 480 GPU 秒。该比较复用 E0048 的 C_affine 作为近邻起点。
+
+```bash
+CUDA_VISIBLE_DEVICES='' /usr/bin/time -f 'cpu_wall_seconds=%e exit=%x' timeout -s INT -k 5s 100s ../.venv/bin/python -B -u experiments/E0049/run.py --construct-only --b-seed 42 --max-seconds 90 > .local/E0049_construct42.log 2>&1
+/usr/bin/time -f 'wall_seconds=%e exit=%x' timeout -s INT -k 5s 475s ../.venv/bin/python -B -u experiments/E0049/run.py --b-seed 42 --max-seconds 450 --resume > .local/E0049_seed42.log 2>&1
+```
+
+E0049 两组完成，CPU 构造 3.26 秒、CUDA **138.79 GPU 秒**，均退出 0。累计 **17,158.22 秒**，余 **11,641.78 秒**。门控组末态 21.38%，反射组 20.43%，仿射起点 20.99%。门控组相对起点提高 0.39 点，低于本实验 0.5 点的优先复验门槛。保留有利于经验门控方向的单种子对照结果，转入更强配方及 H 锚点的同条件比较。[原始结果](experiments/E0049/results/b_seed_42/)
+
+[E0050](experiments/E0050/protocol.md) 的 H 半径仿射方向构造已实现和经 CPU 核对，保持所有非目标位置等于 H、全公共来源回到 P。真实任务仿射半径最大相对误差 `5.36e-8`。在同一配方中分别比较两种起点。初始化处针对这三层仿射的 T1/T4 查询梯度余弦，在 I 与 H 分别为 0.851、0.860。仿射方向相对初始负梯度几乎正交，在 H 上略逆向，故以配方内的末态验证。
+
+E0050 首批按以下顺序执行，四个进程外层合计最多 1,080 GPU 秒，起跑前余 **11,641.78 秒**。T4 输出单独保存在对应实验 `results/t4/`。T4 的 P 直接复用 E0002 的全公共组。
+
+```bash
+set -e
+/usr/bin/time -f 'wall_seconds=%e exit=%x' timeout -s INT -k 5s 235s ../.venv/bin/python -B -u experiments/E0050/run.py --b-seed 42 --max-seconds 215 --resume > .local/E0050_T1seed42.log 2>&1
+/usr/bin/time -f 'wall_seconds=%e exit=%x' timeout -s INT -k 5s 295s ../.venv/bin/python -B -u experiments/E0048/run.py --groups H C_affine --b-seed 42 --temperature 4 --max-seconds 275 --resume > .local/E0048_T4seed42.log 2>&1
+/usr/bin/time -f 'wall_seconds=%e exit=%x' timeout -s INT -k 5s 295s ../.venv/bin/python -B -u experiments/E0046/run.py --groups I I_conv --b-seed 42 --temperature 4 --max-seconds 275 --resume > .local/E0046_T4seed42.log 2>&1
+/usr/bin/time -f 'wall_seconds=%e exit=%x' timeout -s INT -k 5s 235s ../.venv/bin/python -B -u experiments/E0050/run.py --b-seed 42 --temperature 4 --max-seconds 215 --resume > .local/E0050_T4seed42.log 2>&1
+```
+
+E0050 T1 单组正常完成，末态 18.36%，比 H 低 0.35 点，完整墙钟 **69.04 GPU 秒**。目前已结算 **17,227.26 秒**，账面余 **11,572.74 秒**。同一会话 62928 已顺序进入 T4，对照全程保留公共 BN 缓冲初值。
+
+E0050 所需 E0048 的 T4 H 与 C_affine 两组正常完成，耗费 **153.88 GPU 秒**。累计已结算 **17,381.14 秒**，账面余 **11,418.86 秒**。C_affine 末态 27.00%；该批次后续 T4 插值及 H 角组仍在顺序运行。
+
+E0046 的 T4 I 与 I_conv 组已正常完成，末态 27.40%、28.18%，完整墙钟 **168.64 GPU 秒**。累计 **17,549.78 秒**，账面余 **11,250.22 秒**。新 H 同配方末态 27.71%。C_H_angle 的 T4 组仍在会话 62928 运行。
+
+E0050 的 T4 C_H_angle 已结束，末态 27.45%，比 H 低 0.26 点。最后一段 **80.96 GPU 秒**。E0050 四段均退出 0，合计 **472.52 GPU 秒**；累计 **17,630.74 秒**，余 **11,169.26 秒**。T4 下最高的同条件结果是保持任务 BN 仿射、卷积等权插值的 28.18%。仿射方向在 I/T1 的改善没有推广到 T4 或两个配方的 H 锚点。[跨配方研究记录](research.md)
+
+并行准备 CPU 路径 [E0051](experiments/E0051/protocol.md)，检验可见末块的两个局部端点能否由按真实图像配对的联合响应回归保真，把拟合后的初值修正限制在一个可见中心矩阵。初探以 I 为起点的两个折外相对误差为 0.771、0.759，错配为 1.340、1.361。以 H 为起点时，拟合与等权中心插值的折外误差均约 0.53。优先在具有实际 T1 收益、卷积仍为等权的 C_affine 起点核对，再按预定条件决定正式训练。
+
+E0051 在 C_affine 上的 CPU 核对已通过门槛。配对两侧的预 BN2 折外相对平方误差为 0.76322、0.76242，错配为 1.33415、1.36978。两份导出修正约为对应可见源位移范数的 37.1%，全量特征 Gram 有效秩为 83.20。已核对只改一个中心矩阵和全公共来源的严格等价。等 T4 的当前单 GPU 批次结算后，正式比较该局部改动和相同幅度的错配。[审阅](experiments/E0051/review.md)
+
+E0051 首批现按以下命令运行，沿用 E0048 T1 C_affine 起点及其参照，起跑前余 **11,169.26 GPU 秒**，外层限额 480 秒。
+
+```bash
+CUDA_VISIBLE_DEVICES='' /usr/bin/time -f 'cpu_wall_seconds=%e exit=%x' timeout -s INT -k 5s 100s ../.venv/bin/python -B -u experiments/E0051/run.py --construct-only --b-seed 42 --max-seconds 90 > .local/E0051_construct42.log 2>&1
+/usr/bin/time -f 'wall_seconds=%e exit=%x' timeout -s INT -k 5s 475s ../.venv/bin/python -B -u experiments/E0051/run.py --b-seed 42 --max-seconds 450 --resume > .local/E0051_seed42.log 2>&1
+```
+
+E0051 两组完成，CPU 构造 3.43 秒、CUDA **140.27 GPU 秒**，均退出 0。累计 **17,771.01 秒**，余 **11,028.99 秒**。同图响应拟合末态 21.38%，等幅错配 20.43%，相对共同的 C_affine 起点分别为 +0.39、−0.56 点。真实组高于错配 0.95 点，但对已有起点的增量低于优先复验门槛。和 E0049 的真实组同为 21.38%，两组逐轮及权重各自独立。[正式结果](experiments/E0051/results/b_seed_42/)
+
+转入 [E0052](experiments/E0052/protocol.md) 的 T4 同幅卷积组合。保留任务 BN 仿射，用两份同种子合法端点上的 T4 软概率加权梯度平方分配输出通道位移。独立半池的通道偏好秩相关为 0.808–0.969；两组实际有效范数比相对 0.5 的最大差约 `6.63e-10`。stage 4 的三个 3×3 卷积严格只改中心核。真实权重及通道置换的配平系数最大为 1.223、1.100，允许按协议外推。全公共来源严格回到 P。按下列命令启动两组，起跑余额 **11,028.99 GPU 秒**，外层最多 480 秒。
+
+```bash
+CUDA_VISIBLE_DEVICES='' /usr/bin/time -f 'cpu_wall_seconds=%e exit=%x' timeout -s INT -k 5s 140s ../.venv/bin/python -B -u experiments/E0052/run.py --construct-only --b-seed 42 --temperature 4 --max-seconds 125 > .local/E0052_construct42.log 2>&1
+/usr/bin/time -f 'wall_seconds=%e exit=%x' timeout -s INT -k 5s 475s ../.venv/bin/python -B -u experiments/E0052/run.py --b-seed 42 --temperature 4 --max-seconds 450 --resume > .local/E0052_seed42.log 2>&1
+```
+
+E0052 两组完成，CPU 构造 18.19 秒、CUDA **143.07 GPU 秒**，均退出 0。累计 **17,914.08 秒**，余 **10,885.92 秒**。第 100 轮 C_sensitivity 28.35%，C_permuted 28.25%，I_conv 28.18%。比匹配插值高 0.17 点，比错配高 0.10 点。实际收益低于优先复验门槛。[结果](experiments/E0052/results/t4/b_seed_42/)
+
+转到 [E0053](experiments/E0053/protocol.md)，合并 E0049 的门控角与 E0051 的中心写回。两个单项同为 21.38%，在 CPU 复评中分别有 624、623 张图只由各自判对。将原中心修正直接叠加与在门控前缀重新拟合相比，两个折外局部误差只差 0.00078、0.00150，故先执行单个叠加组。种子 42 只写一个新中心切片，其他等于 C_gate，全公共构造回到 P。按以下顺序启动，GPU 起跑前余 **10,885.92 秒**，外层上限 300 秒。
+
+```bash
+CUDA_VISIBLE_DEVICES='' /usr/bin/time -f 'cpu_wall_seconds=%e exit=%x' timeout -s INT -k 5s 100s ../.venv/bin/python -B -u experiments/E0053/run.py --construct-only --b-seed 42 --max-seconds 90 > .local/E0053_construct42.log 2>&1
+/usr/bin/time -f 'wall_seconds=%e exit=%x' timeout -s INT -k 5s 295s ../.venv/bin/python -B -u experiments/E0053/run.py --b-seed 42 --max-seconds 270 --resume > .local/E0053_seed42.log 2>&1
+```
+
+E0053 单组完成，CPU 构造 4.90 秒、CUDA **65.98 GPU 秒**，均退出 0。累计 **17,980.06 秒**，余 **10,819.94 秒**。联合末态 20.80%、Best 20.85%（第 93 轮），两单项各为 21.38%，共同起点 20.99%，四格末态交互 −0.97 点。本例不支持叠加带来任务净收益。[结果](experiments/E0053/results/b_seed_42/)
+
+补齐 T4 下 H 与 I_conv 的 B seed 1、2 匹配参照，给后续构造研究提供同配方的稳定性标尺。两个 P 参照可从 Git 树 `fd1b733` 的 E0008 `P/sgd_reference` 读取，末态分别为 22.51%、22.77%，均为 500 对和原图 T4 800 步。已存任务缓冲的 H 历史仍保留，本批补公共缓冲初值的 H，各进程外层最多 240 秒，全部上限 960 秒。起跑余 **10,819.94 GPU 秒**。
+
+```bash
+set -e
+for b_seed in 1 2; do
+    /usr/bin/time -f 'wall_seconds=%e exit=%x' timeout -s INT -k 5s 235s ../.venv/bin/python -B -u experiments/E0048/run.py --groups H --b-seed "$b_seed" --temperature 4 --max-seconds 215 --resume > ".local/E0048_T4seed${b_seed}.log" 2>&1
+    /usr/bin/time -f 'wall_seconds=%e exit=%x' timeout -s INT -k 5s 235s ../.venv/bin/python -B -u experiments/E0046/run.py --groups I_conv --b-seed "$b_seed" --temperature 4 --max-seconds 215 --resume > ".local/E0046_T4seed${b_seed}.log" 2>&1
+done
+```
+
+下一候选 E0054 在 CPU 验证初始 I_conv 上的一次真实 T4 SGD 更新链式导数，考虑所有参数的临时适配，利用留出损失对已知卷积源位移选方向。真实 64/64 批次的 HVP 均有限，HVP 缩放后的范数相对留出梯度为 0.128–0.204。初步不把近似一阶与完整链式项的差作为唯一假设，保留无临时更新的梯度和同计算通道错配对照。
+
+T4 参照重复会话为 98334。seed 1 的 H 正常完成，末态 27.77%，本段 **73.33 GPU 秒**，累计已结算 **18,053.39 秒**，账面余 **10,746.61 秒**。其余 T4 参照在同一队列中继续。E0054 的 CPU 正式构造预检已通过，Meta/Start 的九层秩相关为 0.614–0.952，三组有效位移匹配 I_conv，原生范围与全公共复原已验证。构造等价的二参数检查和重复构造摘要均通过。[独立核查](experiments/E0054/review.md)
+
+seed 1 的 T4 I_conv 正常完成，末态 28.89%，比 H 高 1.12 点。本段 **73.72 GPU 秒**，累计已结算 **18,127.11 秒**，账面余 **10,672.89 秒**。seed 2 的同条件参照正按批次命令执行。
+
+seed 2 的 T4 H 正常完成，末态 27.52%，本段 **81.99 GPU 秒**，累计已结算 **18,209.10 秒**，账面余 **10,590.90 秒**。I_conv 正在运行。已逐项核对本阶段此前 34 个新完成组的初末权重和曲线，73 项公共初值均匹配、13 个保护张量均实际更新、BN 计数均增加 800，且 100 轮与同分取晚 Best 一致。
+
+seed 2 的 T4 I_conv 正常完成，末态 28.39%，本段 **76.94 GPU 秒**。T4 参照重复四段共 **305.98 GPU 秒**，全部正常退出。累计已结算 **18,286.04 秒**，余 **10,513.96 秒**。三个种子 I_conv 相对 H 提高 0.47、1.12、0.87 点，配对均值 +0.82 点。
+
+对已完成的 seed 42、1 T4 H 和 I_conv，按正式 SGD 的动量与权重衰减日程单独计算零损失梯度时的权重缩放 `ρ=0.9501768`，再将实际 `W_last−ρW_init` 投影到可见 `A−P` 方向。末块最后两个矩阵中，`layer4.1.conv2` 的有效中心比例在 H 为 −0.0255、−0.0250，在 I_conv 为 −0.0222、−0.0218，两锚点均朝公共方向，而前部多数投影量级小于 0.006。该动力学观测可用于下一轮选跨层组，再等当前同条件参照和 E0054 的真实末态决定。
+
+E0054 首批 seed 42 的 CPU 构造及正式 T4 三组顺序开始，起跑前余 **10,513.96 GPU 秒**，外层最多 600 秒。后续仍为共同 T4 训练。[实验协议](experiments/E0054/protocol.md)
+
+```bash
+CUDA_VISIBLE_DEVICES='' /usr/bin/time -f 'cpu_wall_seconds=%e exit=%x' timeout -s INT -k 5s 175s ../.venv/bin/python -B -u experiments/E0054/run.py --construct-only --b-seed 42 --temperature 4 --max-seconds 155 > .local/E0054_construct42.log 2>&1
+/usr/bin/time -f 'wall_seconds=%e exit=%x' timeout -s INT -k 5s 595s ../.venv/bin/python -B -u experiments/E0054/run.py --b-seed 42 --temperature 4 --max-seconds 570 --resume > .local/E0054_seed42.log 2>&1
+```
+
+E0054 三组完成，CPU 构造 27.70 秒、CUDA **220.76 GPU 秒**，均退出 0。累计 **18,506.80 秒**，余 **10,293.20 秒**。C_meta/C_start/C_permuted 的第 100 轮准确率为 28.39/28.18/27.88%，同配方 I_conv 为 28.18%。C_meta 比无内步高 0.21 点、比置换高 0.51 点、比插值高 0.21 点，低于同时胜过两组和插值的复验门槛。[结果](experiments/E0054/results/t4/b_seed_42/)
+
+转入 [E0055](experiments/E0055/protocol.md) 的跨层位移分配。seed 2 的训练方向核对与前两个种子同向。选取 stage 4 三个有中心核的可见卷积作为一组，匹配相对全局可见源位移的 0.5 倍范数和相对等权的 ±0.15 弧度。两种候选的 `α_E/α_L` 为 0.55303/0.39919 与 0.43574/0.58958，实际初值经 CPU 核对。GPU 起跑前余 **10,293.20 秒**，外层上限 480 秒。
+
+```bash
+CUDA_VISIBLE_DEVICES='' /usr/bin/time -f 'cpu_wall_seconds=%e exit=%x' timeout -s INT -k 5s 100s ../.venv/bin/python -B -u experiments/E0055/run.py --construct-only --b-seed 42 --temperature 4 --max-seconds 90 > .local/E0055_construct42.log 2>&1
+/usr/bin/time -f 'wall_seconds=%e exit=%x' timeout -s INT -k 5s 475s ../.venv/bin/python -B -u experiments/E0055/run.py --b-seed 42 --temperature 4 --max-seconds 450 --resume > .local/E0055_seed42.log 2>&1
+```
+
+E0055 两组完成，CPU 构造 2.24 秒、CUDA **141.24 GPU 秒**，均退出 0。累计 **18,648.04 秒**，余 **10,151.96 秒**。C_earlier/C_later 的末态分别为 28.17/28.47%，Best 为 28.47/28.65%。C_later 分别比 C_earlier 和 I_conv 高 0.30、0.29 点，低于 0.5 点的优先复验标准。[结果](experiments/E0055/results/t4/b_seed_42/)
+
+转入 [E0056](experiments/E0056/protocol.md)。原图 T4 下，在完整可见的 `layer3.1` 用两折共有的双向相关收益选择 22 对不重叠通道交换，再和相同移动支持的错配作对照。CPU 预检通过可见范围、两卷积半范数、全公共回退和训练态重排的局部等函数检验。最后 100 图的留出相关增益真配 0.16445、错配 0.03636。按下列命令运行 seed 42，两组训练前余额 **10,151.96 秒**，外层上限 480 GPU 秒。
+
+```bash
+CUDA_VISIBLE_DEVICES='' /usr/bin/time -f 'cpu_wall_seconds=%e exit=%x' timeout -s INT -k 5s 100s ../.venv/bin/python -B -u experiments/E0056/run.py --construct-only --b-seed 42 --temperature 4 --max-seconds 90 > .local/E0056_construct42.log 2>&1
+/usr/bin/time -f 'wall_seconds=%e exit=%x' timeout -s INT -k 5s 475s ../.venv/bin/python -B -u experiments/E0056/run.py --b-seed 42 --temperature 4 --max-seconds 450 --resume > .local/E0056_seed42.log 2>&1
+```
+
+E0056 两组完成，CPU 构造 4.37 秒、CUDA **141.25 GPU 秒**，均退出 0。累计 **18,789.29 秒**，余 **10,010.71 秒**。C_matched/C_shuffled 的第 100 轮为 28.51/28.75%，Best 为 28.74/28.81%。真实匹配相对 I_conv 为 +0.33 点、相对错配为 −0.24 点。独立核对四个导出参数、实际半范数、44 个错配位置、100 轮曲线及最佳权重一致。两种重排都使用原任务块的局部训练态等价关系，错配结果引出对该关系与源轴收缩的分离检查。[结果](experiments/E0056/results/t4/b_seed_42/)
+
+启动 [E0057](experiments/E0057/protocol.md)。在未知初值保持公共值时，用可微岭读出来选 29 个两源模块系数。用卷积、BN 两族相对 I_conv 的真实位移范数配对。真实 seed 42 的配平后留出 T4 KL×16 为 8.01127，错配 8.35329，I_conv 8.32491，满足预设构造检验。首批原图 T4 两组训练前余 **10,010.71 秒**，外层上限 480 GPU 秒。
+
+```bash
+CUDA_VISIBLE_DEVICES='' /usr/bin/time -f 'cpu_wall_seconds=%e exit=%x' timeout -s INT -k 5s 175s ../.venv/bin/python -B -u experiments/E0057/run.py --construct-only --b-seed 42 --temperature 4 --max-seconds 155 > .local/E0057_construct42.log 2>&1
+/usr/bin/time -f 'wall_seconds=%e exit=%x' timeout -s INT -k 5s 475s ../.venv/bin/python -B -u experiments/E0057/run.py --b-seed 42 --temperature 4 --max-seconds 450 --resume > .local/E0057_seed42.log 2>&1
+```
+
+E0057 seed 42 两组完成，CPU 构造 29.96 秒、CUDA **143.30 GPU 秒**，均退出 0。累计 **18,932.59 秒**，余 **9,867.41 秒**。真配、错配末态为 29.38% 和 28.30%，Best 为 29.46%（79）和 28.54%（96）。真配相对 I_conv 提高 1.20 点、相对错配提高 1.08 点，通过预设重复条件。seed 1、2 均补真配和错配，复用相应已完成的 P/H/I_conv。以同一匹配规则重新 CPU 构造，再顺序训练，整个重复包外层至多 960 GPU 秒。
+
+```bash
+set -e
+for b_seed in 1 2; do
+    CUDA_VISIBLE_DEVICES='' /usr/bin/time -f 'cpu_wall_seconds=%e exit=%x' timeout -s INT -k 5s 175s ../.venv/bin/python -B -u experiments/E0057/run.py --construct-only --b-seed "$b_seed" --temperature 4 --max-seconds 155 > ".local/E0057_construct${b_seed}.log" 2>&1
+    /usr/bin/time -f 'wall_seconds=%e exit=%x' timeout -s INT -k 5s 475s ../.venv/bin/python -B -u experiments/E0057/run.py --b-seed "$b_seed" --temperature 4 --max-seconds 450 --resume > ".local/E0057_seed${b_seed}.log" 2>&1
+done
+```
+
+重复期间准备两个有具体对照的试验。[E0058](experiments/E0058/protocol.md) 补公共 BN 仿射的卷积等权点，用历史 E0012 的 22.48% 任务卷积端点作配对参照。[E0059](experiments/E0059/protocol.md) 将 E0056 的错配与另一套同支持置换做交叉，固定两层的四格边际。E0058 的 CPU 核对确认 9 卷积沿 I_conv、40 仿射为公共。E0059 的 CPU 核对确认旧对角逐项复用、两个置换在同一 44 通道上全部不同；原任务对角的局部输出误差小于 4.2e−7，两个交叉的平均逐图相对平方误差为 0.002267 和 0.002186。两组全公共退化验证通过，GPU 尚未为这两个实验启动。
+
+### 用户暂停 · 2026-12-04 19:41
+
+客户端目标状态为 `paused`，E0057 匹配重复已停止。seed 1 的 CPU 构造 **30.53 秒**，退出 0。真配完成 100 轮，末态 **29.83%**，第 69 轮 Best 29.99%，同种子 I_conv 末态 28.89%，差 **+0.94 点**。同 seed 错配收到 SIGINT 后从完整第 **89/100 轮**检查点退出，最近保存准确率 28.58%，当前 Best 28.61%（87）。这是中间成绩。seed 2 未启动。同一构造跨 seed 42、1 的 120 个非头状态逐项相同，B 头取各自独立公共初值。两组的保护参数都在后续训练中更新，BN 批计数分别增加 800、712。
+
+seed 1 的整个 GPU 进程耗时 **142.09 秒**，训练入口退出 2，停止顺序批次的外层工具会话退出 143。包含中断开销后，第二周期共用 **19,074.68 GPU 秒**，余 **9,725.32 秒**，未重置预算。日志 `.local/E0057_seed1.log` 已落盘。检查点 `experiments/E0057/results/t4/b_seed_1/C_rolled/weights/progress.pth` 包含完整训练历史、模型、优化器和随机状态。CSV、Best 权重与第 89 轮检查点一致。无在跑进程。
+
+恢复时先从 `autopaper/` 运行下列命令续训 seed 1 错配，保留原日志和已完成真配组，再按重复段的两条命令构造及运行 seed 2。完成复验后优先比较 [E0060](experiments/E0060/protocol.md) 的卷积与 BN 仿射单项。两组 CPU 已重做并逐项核对 E0057 导出，无正式 GPU 结果。E0058、E0059 的 CPU 验证通过，亦未正式起跑。
+
+```bash
+/usr/bin/time -f 'wall_seconds=%e exit=%x' timeout -s INT -k 5s 235s ../.venv/bin/python -B -u experiments/E0057/run.py --groups C_rolled --b-seed 1 --temperature 4 --max-seconds 215 --resume > .local/E0057_seed1_resume.log 2>&1
+```
+
+已移除两份没有进程占用的历史空锁，保留正式日志、共享锁、查询包、已完成与待恢复权重。暂停后检查未见临时文件、废弃下载、字节码或备份残留，`git diff --check` 通过。所有工作留在 `autopaper/`。
+
+## 用户指定的 Joint 温度扫描 · 2026-12-04
+
+[E0061](experiments/E0061/protocol.md) 单独执行 B seed 42 的 T6、T8、T12、T16 和中心化 log 概率 MSE。沿用已结算的第二周期余额 **9,725.32 GPU 秒**，本次五组整进程预留最多 720 秒。E0057 的第 89 轮检查点及其暂停决定见上节。五组从同一 E0048 T4 H 初值开始，复用 T1、T4 末轮对照 18.71%、27.71%。
+
+CPU 已逐项核对初值 122 个张量；缓存里 50,000 个概率均严格大于零。正式进程从 `autopaper/` 启动，命令为
+
+```bash
+/usr/bin/time -f 'wall_seconds=%e exit=%x' timeout -s INT -k 5s 715s ../.venv/bin/python -B -u experiments/E0061/run.py --resume --max-seconds 690 > .local/E0061_joint42.log 2>&1
+```
+
+五组均正常完成，训练进程 357.28 GPU 秒。随后用同一 CUDA 评估入口复核 T4 和五组末轮权重并计数配对预测，5.86 GPU 秒，两份日志退出码均为 0。本次共用 **363.14 GPU 秒**，第二周期累计 **19,437.82 秒**，余 **9,362.18 秒**。T6 末轮 28.18%，较 T4 高 0.47 点。直接 MSE 末轮 28.66%，较 T4 高 0.95 点。[七项结果与尾部精度核对](research.md#e0061--joint-的有限温度扫描与中心化-mse) · [五组原始结果](experiments/E0061/results/b_seed_42/)
+
+计时依据为 `.local/E0061_joint42.log` 和 `.local/E0061_verify42.log`。一次性 CPU 验证产物已清理，保留五组检查点、曲线及正式日志。当前 E0061 已结束。
+
+## Exp-1A 损失尺度对照 · 2026-12-04
+
+[E0062](experiments/E0062/protocol.md) 使用固定 400/100 划分，B seed 42 运行七组，B seed 1、2 各运行三个主比较组。预先固定比较第 800 步。每组训练只评估查询留出集，全部末步权重齐备后统一报告官方测试准确率。开始前第二周期余额 **9,362.18 GPU 秒**。CPU 已核对三个发布包的图片和软概率逐项相同，拟合与留出行号互斥并覆盖查询池。
+
+13 个训练组已全部正常完成，共 10,400 次 SGD。三个训练进程依次用 81.96、37.05、38.41 GPU 秒，日志为 `.local/E0062_seed{42,1,2}.log`。从 `autopaper/` 对每个种子运行 `/usr/bin/time -f 'wall_seconds=%e exit=%x' timeout -s INT -k 12s 1480s ../.venv/bin/python -B -u experiments/E0062/run.py train --b-seed SEED --max-seconds 1440`。其中 `SEED` 依次取 42、1、2。
+
+在打开官方测试集之前，三种子末步留出 MSE 均值为 0.5 倍 **5.516741**、1.0 倍 **5.515183**、T6 **5.683997**。按留出规则保留原始概率的 1.0 倍作本次尺度参照，领先幅度仅 0.00156，seed 42 单独支持 0.5 倍。已核对全部 13 份末步权重在位、每组 101 个留出记录、同种子各组初始指标一致；两档概率截断均只在 seed 42 观测。
+
+最终报告进程从 `autopaper/` 运行 `/usr/bin/time -f 'wall_seconds=%e exit=%x' timeout -s INT -k 12s 350s ../.venv/bin/python -B -u experiments/E0062/run.py report --max-seconds 320`，用时 **11.78 GPU 秒**，一次完成，退出 0。四个进程共 **169.20 GPU 秒**，第二周期累计 **19,607.02 秒**，余 **9,192.98 秒**。官方 Top-1 三种子均值为 1.0 倍 MSE **26.27%**、0.5 倍 MSE **25.62%**、T6 **25.28%**。留出选择先于官方成绩，所有组都报告预定末步。独立静态审查确认训练行号、留出 BN 模式和官方评估入口的隔离。逐组正确张数与百分比已从汇总交叉核对。[官方结果](experiments/E0062/results/official_report.json) · [配对比较](research.md#e0062--固定-400100-划分下的-mse-尺度与截断)
+
+基础组件的 CPU 检验覆盖 400×512 岭回归与独立增广最小二乘、MSE 逐样本平移和梯度、Pre-BN 跨批总体矩及异常时移除 hook。在公共 ResNet18 上全部 20 层 BN 都有读数，60 项缓冲与诊断前逐项相同，输出也一致。两种训练损失的中断恢复均与连续 CPU 验证一致。另逐份核对了 13 份实际末态，260 个 BN 批计数相对各自初值均恰好增加 800，符合每步一次训练前向。查询、训练末态、曲线和四份计时日志保留，已移除本次空 CUDA 缓存目录，临时验证文件没有残留。
+
 ## 当前方向调整 · 2026-12-04
 
 用户明确将主线收回到**组合初始化**：未知位置使用同种子 B 公共初值，已知位置研究如何组合公共预训练参数与 A 的可见微调参数，再用固定 1% 数据统一训练。B 任务头仍使用原独立随机初值；未知初值固定不表示后续冻结。具体定义和比较见 `program.md` 第 1、4、5 节。

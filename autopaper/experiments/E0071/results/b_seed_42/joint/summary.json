@@ -1,0 +1,50 @@
+{
+  "status": "complete",
+  "steps_completed": 800,
+  "initial": {
+    "step": 0,
+    "lr_joint": 0.1,
+    "lr_conv": null,
+    "lr_bn_fc": null,
+    "lr_gate": null,
+    "train_loss": null,
+    "holdout_centered_logp_mse": 113.37179565429688,
+    "holdout_teacher_top1_agreement": 0.03
+  },
+  "final": {
+    "step": 800,
+    "lr_joint": 0.01,
+    "lr_conv": null,
+    "lr_bn_fc": null,
+    "lr_gate": null,
+    "train_loss": 15.700225830078125,
+    "holdout_centered_logp_mse": 54.1370735168457,
+    "holdout_teacher_top1_agreement": 0.09
+  },
+  "convolution_displacement_from_release": {
+    "bitwise_equal_count": 0,
+    "l2": 41.812909429451594,
+    "layer_l2": {
+      "conv1.weight": 9.569068960233961,
+      "layer1.0.conv1.weight": 5.806174332927324,
+      "layer1.0.conv2.weight": 5.534456991111828,
+      "layer1.1.conv1.weight": 4.584649229732167,
+      "layer1.1.conv2.weight": 4.6305496312937295,
+      "layer2.0.conv1.weight": 7.929873570892417,
+      "layer2.0.conv2.weight": 9.633453517032525,
+      "layer2.0.downsample.0.weight": 8.011371817388591,
+      "layer2.1.conv1.weight": 4.84493391150473,
+      "layer2.1.conv2.weight": 5.080367490386342,
+      "layer3.0.conv1.weight": 15.957798221112904,
+      "layer3.0.conv2.weight": 12.977643248685098,
+      "layer3.0.downsample.0.weight": 5.1499964938016225,
+      "layer3.1.conv1.weight": 3.29855858597721,
+      "layer3.1.conv2.weight": 4.904167220303369,
+      "layer4.0.conv1.weight": 6.673026478353799,
+      "layer4.0.conv2.weight": 7.27052423611073,
+      "layer4.0.downsample.0.weight": 11.082227501785113,
+      "layer4.1.conv1.weight": 13.959607137007401,
+      "layer4.1.conv2.weight": 19.524265999881358
+    }
+  }
+}

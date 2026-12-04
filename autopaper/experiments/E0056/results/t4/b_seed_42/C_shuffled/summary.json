@@ -1,0 +1,77 @@
+{
+  "status": "complete",
+  "epochs_completed": 100,
+  "initial_sha256": "39c9565f083d80d0c0c8c0487fb6ed955b676981c24e75db61cb397fb0e25c43",
+  "temperature": 4.0,
+  "construction_seconds": 0.4115829380007199,
+  "diagnostics": {
+    "group": "shuffled",
+    "block": "layer3.1",
+    "anchor": "I_conv",
+    "split_seed": 5601,
+    "shuffle_seed": 5602,
+    "min_swap_gain": 0.05,
+    "fold_sizes": [
+      200,
+      200,
+      100
+    ],
+    "modified_parameters": [
+      "layer3.1.conv1.weight",
+      "layer3.1.conv2.weight",
+      "layer3.1.bn1.weight",
+      "layer3.1.bn1.bias"
+    ],
+    "initial_buffers": "public",
+    "correlation_bn": "train",
+    "endpoints": [
+      "public",
+      "visible_task"
+    ],
+    "moved_channels": 44,
+    "permutations_differing_channels": 44,
+    "fit_correlation_gains": {
+      "matched": [
+        0.18141543934314294,
+        0.18869658456478378
+      ],
+      "shuffled": [
+        0.02942107666734413,
+        0.04064607572027707
+      ]
+    },
+    "held_correlation_gains": {
+      "matched": 0.16444859794258412,
+      "shuffled": 0.03636151778645685
+    },
+    "convolution_norms": {
+      "matched": {
+        "conv1.weight": {
+          "original_source_norm": 17.328142262055618,
+          "exported_norm": 8.664071130635625
+        },
+        "conv2.weight": {
+          "original_source_norm": 15.960785972074103,
+          "exported_norm": 7.98039298595393
+        }
+      },
+      "shuffled": {
+        "conv1.weight": {
+          "original_source_norm": 17.328142262055618,
+          "exported_norm": 8.664071130585814
+        },
+        "conv2.weight": {
+          "original_source_norm": 15.960785972074103,
+          "exported_norm": 7.980392984862581
+        }
+      }
+    }
+  },
+  "initial_accuracy": 0.94,
+  "best_accuracy": 28.81,
+  "best_epoch": 82,
+  "final_accuracy": 28.75,
+  "steps_completed": 800,
+  "selection": "official_test_accuracy_later_tie",
+  "elapsed_seconds": 69.7062459610006
+}

@@ -1,0 +1,26 @@
+{
+  "status": "complete",
+  "epochs_completed": 100,
+  "optimizer_steps": 800,
+  "query_rows": 500,
+  "initial_sha256": "fa0f3b1b1324733c2df0f7347ee058a47c7b87a3436106d207cd06602b072c3a",
+  "final_sha256": "26cee4b71f9410a9816676f18d644d3780a9949696e3dd7bc3fd15459a0a83f1",
+  "online_sha256": "26cee4b71f9410a9816676f18d644d3780a9949696e3dd7bc3fd15459a0a83f1",
+  "query_sha256": "e150e5d87a46e6269e54d2dcc2175ee9e17dd5041fcf39e5541cfc823c918797",
+  "batch_order_sha256": "09cf89b33f655d2bc376ee42eaf3c05a33d50a992ca6616b9dd66f433d5922f5",
+  "historical_augmentation_draws_sha256": "8cbce44ea6ebf3c8669454f61b489a3f5b61cce003b97faa5e60599463fb793b",
+  "mixup_draws_sha256": null,
+  "primary_endpoint": "weights/last.pth",
+  "initial": {
+    "mse": 3.8384674025337664,
+    "agreement_pct": 69.6
+  },
+  "final": {
+    "mse": 0.34126875210795765,
+    "agreement_pct": 95.6
+  },
+  "online_final": {
+    "mse": 0.34126875210795765,
+    "agreement_pct": 95.6
+  }
+}

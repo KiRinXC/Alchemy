@@ -1,0 +1,90 @@
+{
+  "status": "complete",
+  "steps_completed": 800,
+  "initial": {
+    "step": 0,
+    "lr": 0.1,
+    "visible_lr": 0.0,
+    "train_loss": null,
+    "distillation_loss": null,
+    "bn_loss": null,
+    "l2sp_loss": null,
+    "global_grad_norm_before_clip": null,
+    "mse": 6.497243404388428,
+    "agreement_pct": 16.0
+  },
+  "final": {
+    "step": 800,
+    "lr": 0.01,
+    "visible_lr": 0.0,
+    "train_loss": 2.451413154602051,
+    "distillation_loss": 1.2851617336273193,
+    "bn_loss": 1.1662514209747314,
+    "l2sp_loss": 0.0,
+    "global_grad_norm_before_clip": 4.079046726226807,
+    "mse": 6.297476291656494,
+    "agreement_pct": 21.0
+  },
+  "initialization": {
+    "source": "visible_a_bn_a_unknown_public_ridge_fc",
+    "ridge": {
+      "lambda": 10.0,
+      "mse": 6.4972429275512695,
+      "agreement_pct": 16.0,
+      "grid": [
+        {
+          "lambda": 0.1,
+          "mse": 14.27694320678711,
+          "agreement_pct": 13.0
+        },
+        {
+          "lambda": 1.0,
+          "mse": 8.01817512512207,
+          "agreement_pct": 18.0
+        },
+        {
+          "lambda": 10.0,
+          "mse": 6.4972429275512695,
+          "agreement_pct": 16.0
+        },
+        {
+          "lambda": 100.0,
+          "mse": 6.6914496421813965,
+          "agreement_pct": 11.0
+        }
+      ]
+    }
+  },
+  "freeze": {
+    "initial_trainable_tensors": 13,
+    "initial_frozen_visible_convolutions": 9,
+    "frozen_bn_layers": 20,
+    "frozen_bn_affine_tensors": 40,
+    "frozen_bn_buffer_tensors": 60,
+    "final_trainable_tensors": 13,
+    "final_frozen_visible_convolutions": 9
+  },
+  "visible_l2_to_initial": {
+    "conv1.weight": 0.0,
+    "layer2.0.downsample.0.weight": 0.0,
+    "layer3.0.downsample.0.weight": 0.0,
+    "layer3.1.conv1.weight": 0.0,
+    "layer3.1.conv2.weight": 0.0,
+    "layer4.0.conv2.weight": 0.0,
+    "layer4.0.downsample.0.weight": 0.0,
+    "layer4.1.conv1.weight": 0.0,
+    "layer4.1.conv2.weight": 0.0
+  },
+  "visible_l2_to_a": {
+    "conv1.weight": 0.0,
+    "layer2.0.downsample.0.weight": 0.0,
+    "layer3.0.downsample.0.weight": 0.0,
+    "layer3.1.conv1.weight": 0.0,
+    "layer3.1.conv2.weight": 0.0,
+    "layer4.0.conv2.weight": 0.0,
+    "layer4.0.downsample.0.weight": 0.0,
+    "layer4.1.conv1.weight": 0.0,
+    "layer4.1.conv2.weight": 0.0
+  },
+  "recovered_from_steps": []
+}

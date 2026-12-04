@@ -1,0 +1,60 @@
+{
+  "status": "complete",
+  "epochs_completed": 100,
+  "initial_sha256": "2ce43bb1fc4ca7e911e23c955db32787686493abd4d0b8e297bce3521f9f2505",
+  "temperature": 1.0,
+  "construction_seconds": 0.7440157920009369,
+  "diagnostics": {
+    "group": "fit",
+    "anchor": "E0048/C_affine",
+    "block": "layer4.1",
+    "ridge": 0.1,
+    "split_seed": 5101,
+    "endpoint_sources": {
+      "prefix_parameters": "C_affine",
+      "local_parameters": [
+        "public",
+        "visible_task"
+      ],
+      "initial_buffers": "public",
+      "batch_normalization": "train",
+      "inputs": "published_images",
+      "modified_state": "layer4.1.conv2.weight[:,:,1,1]"
+    },
+    "folds": [
+      {
+        "fit_relative_squared_error": 0.7632202310064186,
+        "shifted_relative_squared_error": 1.334153144504595,
+        "fit_norm": 2.965237399296964,
+        "shifted_norm": 2.9652373992969596,
+        "gram_effective_rank": 69.04610751665281,
+        "skip_reason": null
+      },
+      {
+        "fit_relative_squared_error": 0.7624216871158488,
+        "shifted_relative_squared_error": 1.3697774836681795,
+        "fit_norm": 3.0125059650058152,
+        "shifted_norm": 3.0125059650058055,
+        "gram_effective_rank": 72.4064006374033,
+        "skip_reason": null
+      }
+    ],
+    "skip_reason": null,
+    "gram_effective_rank": 83.2002146836926,
+    "exported_update_norm": {
+      "fit": 3.9781382478557883,
+      "shifted": 3.978138248443746
+    },
+    "exported_update_to_task_delta": {
+      "fit": 0.3709346388637846,
+      "shifted": 0.3709346389186077
+    }
+  },
+  "initial_accuracy": 1.01,
+  "best_accuracy": 21.54,
+  "best_epoch": 73,
+  "final_accuracy": 21.38,
+  "steps_completed": 800,
+  "selection": "official_test_accuracy_later_tie",
+  "elapsed_seconds": 60.63700783099921
+}

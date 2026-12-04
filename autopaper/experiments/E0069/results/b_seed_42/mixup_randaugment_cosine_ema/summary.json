@@ -1,0 +1,26 @@
+{
+  "status": "complete",
+  "epochs_completed": 100,
+  "optimizer_steps": 800,
+  "query_rows": 500,
+  "initial_sha256": "fa0f3b1b1324733c2df0f7347ee058a47c7b87a3436106d207cd06602b072c3a",
+  "final_sha256": "07f9b23d90d45a3dde0236c509fc200a73f327029c7342506cb9824cbdcdf352",
+  "online_sha256": "a97775bf8c8455e8171e69e82ee1db0d1ebe2612d029bc61e6896311f76c7b55",
+  "query_sha256": "e150e5d87a46e6269e54d2dcc2175ee9e17dd5041fcf39e5541cfc823c918797",
+  "batch_order_sha256": "09cf89b33f655d2bc376ee42eaf3c05a33d50a992ca6616b9dd66f433d5922f5",
+  "historical_augmentation_draws_sha256": "8cbce44ea6ebf3c8669454f61b489a3f5b61cce003b97faa5e60599463fb793b",
+  "mixup_draws_sha256": "64b931646880efb9d3d9202ec312a364c163cb6fa38ddfd304f5a2ccfeb1b58f",
+  "primary_endpoint": "weights/ema.pth",
+  "initial": {
+    "mse": 3.8384674025337664,
+    "agreement_pct": 69.6
+  },
+  "final": {
+    "mse": 1.3926339592006292,
+    "agreement_pct": 78.8
+  },
+  "online_final": {
+    "mse": 1.3961485764143873,
+    "agreement_pct": 79.6
+  }
+}

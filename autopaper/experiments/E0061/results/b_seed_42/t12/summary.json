@@ -1,0 +1,14 @@
+{
+  "status": "complete",
+  "epochs_completed": 100,
+  "initial_sha256": "362adcdad15bd00bdbade6d0f4adb1024020e3e909ea945f2dc9d31f24fd8123",
+  "temperature": 12.0,
+  "loss": "scaled_soft_ce",
+  "initial_accuracy": 1.01,
+  "best_accuracy": 27.88,
+  "best_epoch": 51,
+  "final_accuracy": 27.69,
+  "steps_completed": 800,
+  "selection": "official_test_accuracy_later_tie",
+  "elapsed_seconds": 66.25111907799874
+}

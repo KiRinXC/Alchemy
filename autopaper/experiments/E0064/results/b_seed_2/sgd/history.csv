@@ -1,0 +1,2 @@
+step,lr,visible_lr,train_loss,distillation_loss,bn_loss,l2sp_loss,global_grad_norm_before_clip,mse,agreement_pct
+0,0.1,0.0,,,,,,6.497243404388428,16.0

@@ -1,0 +1,82 @@
+{
+  "status": "complete",
+  "epochs_completed": 100,
+  "initial_sha256": "15acd2292658dc08b95cae3e329bdae79d87216f691dc23a6f5b977b15ee76ae",
+  "temperature": 1.0,
+  "construction_seconds": 0.6609800759997597,
+  "diagnostics": {
+    "group": "gate",
+    "bn1": {
+      "layer3.1.bn1": {
+        "channels": 256,
+        "comparable_channels": 252,
+        "distinct_count_channels": 251,
+        "changed_channels": {
+          "gate": 251,
+          "reflected": 251
+        },
+        "gate_fraction_mean_abs_error": {
+          "affine_start": 0.006900793650793651,
+          "gate": 0.0001190476190476338,
+          "reflected": 0.01163095238095238
+        },
+        "max_radius_error": 1.2827242545920825e-08,
+        "max_angle_match_error_radians": 7.304850435565363e-08,
+        "median_angle_radians": 0.00465084461043947,
+        "p90_angle_radians": 0.05874953392501668,
+        "max_angle_radians": 0.21041752430538715,
+        "channels_at_least_0_05_radians": 27,
+        "channels_at_least_0_1_radians": 19
+      },
+      "layer4.0.bn1": {
+        "channels": 512,
+        "comparable_channels": 508,
+        "distinct_count_channels": 497,
+        "changed_channels": {
+          "gate": 497,
+          "reflected": 497
+        },
+        "gate_fraction_mean_abs_error": {
+          "affine_start": 0.007744094488188979,
+          "gate": 0.00047637795275591946,
+          "reflected": 0.012527559055118112
+        },
+        "max_radius_error": 1.9477333856876555e-08,
+        "max_angle_match_error_radians": 8.577908350293484e-08,
+        "median_angle_radians": 0.007527718474153271,
+        "p90_angle_radians": 0.031826624344877666,
+        "max_angle_radians": 0.22757856365163612,
+        "channels_at_least_0_05_radians": 38,
+        "channels_at_least_0_1_radians": 35
+      },
+      "layer4.1.bn1": {
+        "channels": 512,
+        "comparable_channels": 512,
+        "distinct_count_channels": 496,
+        "changed_channels": {
+          "gate": 496,
+          "reflected": 496
+        },
+        "gate_fraction_mean_abs_error": {
+          "affine_start": 0.003978515625000004,
+          "gate": 0.00048242187500001913,
+          "reflected": 0.006869140625000002
+        },
+        "max_radius_error": 1.9123507388751904e-08,
+        "max_angle_match_error_radians": 6.790665481315461e-08,
+        "median_angle_radians": 0.005955496740211733,
+        "p90_angle_radians": 0.017907908862292786,
+        "max_angle_radians": 0.06626873365014849,
+        "channels_at_least_0_05_radians": 4,
+        "channels_at_least_0_1_radians": 0
+      }
+    }
+  },
+  "initial_accuracy": 0.99,
+  "best_accuracy": 21.48,
+  "best_epoch": 99,
+  "final_accuracy": 21.38,
+  "steps_completed": 800,
+  "selection": "official_test_accuracy_later_tie",
+  "elapsed_seconds": 62.57898201300122
+}

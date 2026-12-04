@@ -1,0 +1,58 @@
+{
+  "status": "complete",
+  "epochs_completed": 100,
+  "initial_sha256": "e1030f27e0a91595be50fd47da5decb41093b56af091004af2460fc62f8f537c",
+  "temperature": 1.0,
+  "construction_seconds": 0.1537045400000352,
+  "diagnostics": {
+    "component": "affine",
+    "convolutions": {
+      "layer3.1.conv2.weight": {
+        "channels": 256,
+        "active_channels": 256,
+        "same_affine_channels": 0,
+        "degenerate_distinct_channels": 0,
+        "task_to_public_radius_p05_p50_p95": [
+          0.0108811532807935,
+          0.18132794701542504,
+          0.46593152827761564
+        ],
+        "affine_radius_max_abs_deviation": 1.2254681880374818e-08,
+        "max_effective_coefficient_sum": 0.9999999843683497
+      },
+      "layer4.0.conv2.weight": {
+        "channels": 512,
+        "active_channels": 512,
+        "same_affine_channels": 0,
+        "degenerate_distinct_channels": 0,
+        "task_to_public_radius_p05_p50_p95": [
+          0.016659634393135198,
+          0.8992347126809161,
+          1.34732943213966
+        ],
+        "affine_radius_max_abs_deviation": 1.9977713205943104e-08,
+        "max_effective_coefficient_sum": 0.9999999999997513
+      },
+      "layer4.1.conv2.weight": {
+        "channels": 512,
+        "active_channels": 512,
+        "same_affine_channels": 0,
+        "degenerate_distinct_channels": 0,
+        "task_to_public_radius_p05_p50_p95": [
+          0.27230858043118317,
+          0.538041857245589,
+          0.803683818926299
+        ],
+        "affine_radius_max_abs_deviation": 2.00804908256913e-08,
+        "max_effective_coefficient_sum": 0.9999999976633664
+      }
+    }
+  },
+  "initial_accuracy": 1.02,
+  "best_accuracy": 21.34,
+  "best_epoch": 87,
+  "final_accuracy": 20.99,
+  "steps_completed": 800,
+  "selection": "official_test_accuracy_later_tie",
+  "elapsed_seconds": 65.71070833700105
+}

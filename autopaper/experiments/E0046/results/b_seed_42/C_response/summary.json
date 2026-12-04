@@ -1,0 +1,109 @@
+{
+  "status": "complete",
+  "epochs_completed": 100,
+  "initial_sha256": "7cd2930e12cf57e7f8e2a103372d1d37af5dce0ec8cbddda753a75e3bd557a6d",
+  "temperature": 1.0,
+  "construction_seconds": 1.1837406680006097,
+  "diagnostics": {
+    "metric": "response",
+    "convolutions": {
+      "conv1.weight": {
+        "rank": 16,
+        "output_channels": 64,
+        "base_coefficient": 0.29201143764949083,
+        "projected_weight_fraction": 0.6439467072246473,
+        "subspace_overlap": 0.6536012835123299,
+        "projected_response_fraction": 0.9454237044010022,
+        "weight_basis_response_fraction": 0.5219943459051932,
+        "response_effective_rank": 5.162541680605663
+      },
+      "layer2.0.downsample.0.weight": {
+        "rank": 32,
+        "output_channels": 128,
+        "base_coefficient": 0.2689033127212168,
+        "projected_weight_fraction": 0.8191282277824058,
+        "subspace_overlap": 0.8351230072666351,
+        "projected_response_fraction": 0.9642266708401196,
+        "weight_basis_response_fraction": 0.9058932028222673,
+        "response_effective_rank": 12.452413362486892
+      },
+      "layer3.0.downsample.0.weight": {
+        "rank": 64,
+        "output_channels": 256,
+        "base_coefficient": 0.2703823598319962,
+        "projected_weight_fraction": 0.8065543095902079,
+        "subspace_overlap": 0.8569113272989236,
+        "projected_response_fraction": 0.961911349107535,
+        "weight_basis_response_fraction": 0.9201572032987245,
+        "response_effective_rank": 18.08800015006121
+      },
+      "layer3.1.conv1.weight": {
+        "rank": 64,
+        "output_channels": 256,
+        "base_coefficient": 0.32618418197863924,
+        "projected_weight_fraction": 0.4499032441328508,
+        "subspace_overlap": 0.6416952261643019,
+        "projected_response_fraction": 0.8439284785633099,
+        "weight_basis_response_fraction": 0.6207400225455024,
+        "response_effective_rank": 31.2224869887524
+      },
+      "layer3.1.conv2.weight": {
+        "rank": 64,
+        "output_channels": 256,
+        "base_coefficient": 0.3201332431910333,
+        "projected_weight_fraction": 0.47979146313214505,
+        "subspace_overlap": 0.6142233520281456,
+        "projected_response_fraction": 0.8320741211221973,
+        "weight_basis_response_fraction": 0.6371437063402038,
+        "response_effective_rank": 25.617337585849015
+      },
+      "layer4.0.conv2.weight": {
+        "rank": 128,
+        "output_channels": 512,
+        "base_coefficient": 0.3307356324469575,
+        "projected_weight_fraction": 0.42849440251053117,
+        "subspace_overlap": 0.6210705415637194,
+        "projected_response_fraction": 0.9324106496084844,
+        "weight_basis_response_fraction": 0.6906272254924284,
+        "response_effective_rank": 54.94862569826295
+      },
+      "layer4.0.downsample.0.weight": {
+        "rank": 128,
+        "output_channels": 512,
+        "base_coefficient": 0.2707440739566081,
+        "projected_weight_fraction": 0.8035105640376686,
+        "subspace_overlap": 0.8318660944385099,
+        "projected_response_fraction": 0.984719609723287,
+        "weight_basis_response_fraction": 0.9348185288027336,
+        "response_effective_rank": 25.990383267784747
+      },
+      "layer4.1.conv1.weight": {
+        "rank": 128,
+        "output_channels": 512,
+        "base_coefficient": 0.333304823908606,
+        "projected_weight_fraction": 0.41679497553876027,
+        "subspace_overlap": 0.5488889520071576,
+        "projected_response_fraction": 0.9706874088629637,
+        "weight_basis_response_fraction": 0.657695471347685,
+        "response_effective_rank": 31.350408474917565
+      },
+      "layer4.1.conv2.weight": {
+        "rank": 128,
+        "output_channels": 512,
+        "base_coefficient": 0.3352769697772971,
+        "projected_weight_fraction": 0.4079962111127007,
+        "subspace_overlap": 0.4817618676371872,
+        "projected_response_fraction": 0.9515836936567054,
+        "weight_basis_response_fraction": 0.5731806317550125,
+        "response_effective_rank": 45.976759309459204
+      }
+    }
+  },
+  "initial_accuracy": 0.8,
+  "best_accuracy": 19.76,
+  "best_epoch": 93,
+  "final_accuracy": 19.67,
+  "steps_completed": 800,
+  "selection": "official_test_accuracy_later_tie",
+  "elapsed_seconds": 62.89321224500054
+}

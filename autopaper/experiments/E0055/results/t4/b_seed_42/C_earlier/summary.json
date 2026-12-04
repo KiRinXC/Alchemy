@@ -1,0 +1,45 @@
+{
+  "status": "complete",
+  "epochs_completed": 100,
+  "initial_sha256": "73b3be5d1b2044f3603803f869cf048f882cef7c158970a1179fee719a35ff12",
+  "temperature": 4.0,
+  "construction_seconds": 0.13740308200067375,
+  "diagnostics": {
+    "direction": "earlier",
+    "target_angle_radians": 0.15,
+    "source_energy": {
+      "earlier": 1104.1268085195777,
+      "later": 680.1812648585537
+    },
+    "later_source_energy_fraction": 0.3812016966166635,
+    "layers": {
+      "earlier": [
+        "conv1.weight",
+        "layer2.0.downsample.0.weight",
+        "layer3.0.downsample.0.weight",
+        "layer3.1.conv1.weight",
+        "layer3.1.conv2.weight",
+        "layer4.0.downsample.0.weight"
+      ],
+      "later": [
+        "layer4.0.conv2.weight",
+        "layer4.1.conv1.weight",
+        "layer4.1.conv2.weight"
+      ]
+    },
+    "skip_reason": null,
+    "coefficients": {
+      "earlier": 0.553030984661813,
+      "later": 0.39918737322383524
+    },
+    "exported_relative_norm": 0.5000000000104363,
+    "exported_angle_radians": 0.15000000001545996
+  },
+  "initial_accuracy": 0.99,
+  "best_accuracy": 28.47,
+  "best_epoch": 70,
+  "final_accuracy": 28.17,
+  "steps_completed": 800,
+  "selection": "official_test_accuracy_later_tie",
+  "elapsed_seconds": 62.57485429100052
+}

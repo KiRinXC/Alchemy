@@ -1,0 +1,73 @@
+{
+  "status": "complete",
+  "epochs_completed": 100,
+  "initial_sha256": "9c34c1ac8fa38a7fa1c03e10a9d21d4bbacc26c21360b0eca736c70a577cba4e",
+  "temperature": 1.0,
+  "construction_seconds": 0.4045032939993689,
+  "diagnostics": {
+    "metric": "weight",
+    "convolutions": {
+      "conv1.weight": {
+        "rank": 16,
+        "output_channels": 64,
+        "base_coefficient": 0.2675531892414935,
+        "projected_weight_fraction": 0.8307886476334364
+      },
+      "layer2.0.downsample.0.weight": {
+        "rank": 32,
+        "output_channels": 128,
+        "base_coefficient": 0.2626393160389495,
+        "projected_weight_fraction": 0.8747566305469021
+      },
+      "layer3.0.downsample.0.weight": {
+        "rank": 64,
+        "output_channels": 256,
+        "base_coefficient": 0.2654230549629881,
+        "projected_weight_fraction": 0.8495487859444467
+      },
+      "layer3.1.conv1.weight": {
+        "rank": 64,
+        "output_channels": 256,
+        "base_coefficient": 0.30872485618284273,
+        "projected_weight_fraction": 0.5409970287026967
+      },
+      "layer3.1.conv2.weight": {
+        "rank": 64,
+        "output_channels": 256,
+        "base_coefficient": 0.3004090924167005,
+        "projected_weight_fraction": 0.5900724867128914
+      },
+      "layer4.0.conv2.weight": {
+        "rank": 128,
+        "output_channels": 512,
+        "base_coefficient": 0.309793806304574,
+        "projected_weight_fraction": 0.5349736475212374
+      },
+      "layer4.0.downsample.0.weight": {
+        "rank": 128,
+        "output_channels": 512,
+        "base_coefficient": 0.2636545380207622,
+        "projected_weight_fraction": 0.8654708570498898
+      },
+      "layer4.1.conv1.weight": {
+        "rank": 128,
+        "output_channels": 512,
+        "base_coefficient": 0.30983465562052903,
+        "projected_weight_fraction": 0.534744703422463
+      },
+      "layer4.1.conv2.weight": {
+        "rank": 128,
+        "output_channels": 512,
+        "base_coefficient": 0.29846713232298716,
+        "projected_weight_fraction": 0.6021277570797501
+      }
+    }
+  },
+  "initial_accuracy": 0.92,
+  "best_accuracy": 19.76,
+  "best_epoch": 60,
+  "final_accuracy": 19.63,
+  "steps_completed": 800,
+  "selection": "official_test_accuracy_later_tie",
+  "elapsed_seconds": 63.529053385000225
+}

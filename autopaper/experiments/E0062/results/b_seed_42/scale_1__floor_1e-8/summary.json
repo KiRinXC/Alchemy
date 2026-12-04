@@ -1,0 +1,22 @@
+{
+  "status": "complete",
+  "steps_completed": 800,
+  "scale": 1.0,
+  "loss": "centered_logp_mse",
+  "temperature": null,
+  "eps": 1e-08,
+  "initial": {
+    "step": 0,
+    "lr": 0.1,
+    "train_loss": null,
+    "holdout_centered_logp_mse": 12.377093315124512,
+    "holdout_teacher_top1_agreement": 0.0
+  },
+  "final": {
+    "step": 800,
+    "lr": 0.010000000000000002,
+    "train_loss": 0.26354271173477173,
+    "holdout_centered_logp_mse": 5.780355930328369,
+    "holdout_teacher_top1_agreement": 0.29
+  }
+}

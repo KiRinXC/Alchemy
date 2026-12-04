@@ -1,0 +1,78 @@
+{
+  "status": "complete",
+  "epochs_completed": 100,
+  "initial_sha256": "a6dc538f25be8267f8993ff4a523ddf40c7ce149871b40d93b21bed889c0ac1d",
+  "temperature": 1.0,
+  "construction_seconds": 0.5566466319996834,
+  "diagnostics": {
+    "group": "mismatched",
+    "split_seed": 4701,
+    "rank": 16,
+    "target_angle_radians": 0.15,
+    "convolutions": {
+      "layer4.1.conv1.weight": {
+        "paired": {
+          "positive_directions": 99,
+          "half_basis_overlap": 0.5465511412060811,
+          "opposite_true_covariance_retained_fraction": [
+            0.4963289657887317,
+            0.5149121833571987
+          ]
+        },
+        "mismatched": {
+          "positive_directions": 99,
+          "half_basis_overlap": 0.46442599499060117,
+          "opposite_true_covariance_retained_fraction": [
+            0.456059654499724,
+            0.47279777074649704
+          ]
+        },
+        "paired_mismatched_overlap": 0.3170750932098892,
+        "skip_reason": null,
+        "feature_shape": [
+          500,
+          512
+        ],
+        "exported_center": {
+          "relative_norm": 0.5000000000163072,
+          "angle_radians": 0.14999999999858651
+        }
+      },
+      "layer4.1.conv2.weight": {
+        "paired": {
+          "positive_directions": 99,
+          "half_basis_overlap": 0.42274722096511264,
+          "opposite_true_covariance_retained_fraction": [
+            0.34042852198575474,
+            0.3615237806625975
+          ]
+        },
+        "mismatched": {
+          "positive_directions": 99,
+          "half_basis_overlap": 0.31723620090592686,
+          "opposite_true_covariance_retained_fraction": [
+            0.29114902640501517,
+            0.3121100725894908
+          ]
+        },
+        "paired_mismatched_overlap": 0.2661251149700442,
+        "skip_reason": null,
+        "feature_shape": [
+          500,
+          512
+        ],
+        "exported_center": {
+          "relative_norm": 0.5000000000231214,
+          "angle_radians": 0.14999999997732455
+        }
+      }
+    }
+  },
+  "initial_accuracy": 0.96,
+  "best_accuracy": 20.52,
+  "best_epoch": 99,
+  "final_accuracy": 20.46,
+  "steps_completed": 800,
+  "selection": "official_test_accuracy_later_tie",
+  "elapsed_seconds": 63.447518110999226
+}

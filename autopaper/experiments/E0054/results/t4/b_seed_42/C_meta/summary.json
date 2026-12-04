@@ -1,0 +1,148 @@
+{
+  "status": "complete",
+  "epochs_completed": 100,
+  "initial_sha256": "665e1c11425bbcf0c696b66be5e540716440a74af0e167632eb12a3df0105e04",
+  "temperature": 4.0,
+  "construction_seconds": 8.276914407000731,
+  "diagnostics": {
+    "group": "meta",
+    "split_seed": 5401,
+    "permutation_seed": 5402,
+    "temperature": 4.0,
+    "inner_lr": 0.1,
+    "inner_weight_decay": 0.0005,
+    "inner_initial_momentum": 0.0,
+    "anchor": "I_conv",
+    "support_held_pairs": 8,
+    "exact_hessian_correction_to_updated_gradient_range": [
+      0.10303027927875519,
+      0.2867058515548706
+    ],
+    "convolutions": {
+      "conv1.weight": {
+        "effective_positions": "full",
+        "meta_start_rank_correlation": 0.6139558464303819,
+        "exported_relative_norm": {
+          "meta": 0.499999999263865,
+          "start": 0.4999999996675933,
+          "permuted": 0.4999999996726441
+        },
+        "exported_meta_difference_to_task_delta": {
+          "start": 0.12934293754786022,
+          "permuted": 0.21742209486878197
+        }
+      },
+      "layer2.0.downsample.0.weight": {
+        "effective_positions": "full",
+        "meta_start_rank_correlation": 0.8114302391457364,
+        "exported_relative_norm": {
+          "meta": 0.5000000003779903,
+          "start": 0.5000000009384032,
+          "permuted": 0.5000000001445132
+        },
+        "exported_meta_difference_to_task_delta": {
+          "start": 0.09958759885766669,
+          "permuted": 0.2114645982031549
+        }
+      },
+      "layer3.0.downsample.0.weight": {
+        "effective_positions": "full",
+        "meta_start_rank_correlation": 0.8473236414355452,
+        "exported_relative_norm": {
+          "meta": 0.4999999998961862,
+          "start": 0.49999999995645744,
+          "permuted": 0.4999999998907223
+        },
+        "exported_meta_difference_to_task_delta": {
+          "start": 0.0834075097247339,
+          "permuted": 0.18822304811841437
+        }
+      },
+      "layer3.1.conv1.weight": {
+        "effective_positions": "full",
+        "meta_start_rank_correlation": 0.777049180327869,
+        "exported_relative_norm": {
+          "meta": 0.5000000000089961,
+          "start": 0.5000000000045988,
+          "permuted": 0.499999999962165
+        },
+        "exported_meta_difference_to_task_delta": {
+          "start": 0.09343921701095786,
+          "permuted": 0.2008812915417061
+        }
+      },
+      "layer3.1.conv2.weight": {
+        "effective_positions": "full",
+        "meta_start_rank_correlation": 0.7796563859006638,
+        "exported_relative_norm": {
+          "meta": 0.4999999999434089,
+          "start": 0.49999999998969447,
+          "permuted": 0.5000000000482836
+        },
+        "exported_meta_difference_to_task_delta": {
+          "start": 0.0911145014300196,
+          "permuted": 0.20097188167350302
+        }
+      },
+      "layer4.0.conv2.weight": {
+        "effective_positions": "center",
+        "meta_start_rank_correlation": 0.9422436835524886,
+        "exported_relative_norm": {
+          "meta": 0.4999999999971145,
+          "start": 0.5000000000132117,
+          "permuted": 0.5000000000106795
+        },
+        "exported_meta_difference_to_task_delta": {
+          "start": 0.04750188450011526,
+          "permuted": 0.2009024831225372
+        }
+      },
+      "layer4.0.downsample.0.weight": {
+        "effective_positions": "full",
+        "meta_start_rank_correlation": 0.9522363807635528,
+        "exported_relative_norm": {
+          "meta": 0.4999999999425594,
+          "start": 0.500000000019902,
+          "permuted": 0.49999999995235256
+        },
+        "exported_meta_difference_to_task_delta": {
+          "start": 0.04237999013341473,
+          "permuted": 0.1872266073347128
+        }
+      },
+      "layer4.1.conv1.weight": {
+        "effective_positions": "center",
+        "meta_start_rank_correlation": 0.8650174058147653,
+        "exported_relative_norm": {
+          "meta": 0.5000000000573278,
+          "start": 0.5000000000612967,
+          "permuted": 0.5000000000095628
+        },
+        "exported_meta_difference_to_task_delta": {
+          "start": 0.07303859660123062,
+          "permuted": 0.19483798535420613
+        }
+      },
+      "layer4.1.conv2.weight": {
+        "effective_positions": "center",
+        "meta_start_rank_correlation": 0.9253199529932137,
+        "exported_relative_norm": {
+          "meta": 0.5000000001061441,
+          "start": 0.5000000000222696,
+          "permuted": 0.499999999976529
+        },
+        "exported_meta_difference_to_task_delta": {
+          "start": 0.05280740840014783,
+          "permuted": 0.1997477420340394
+        }
+      }
+    }
+  },
+  "initial_accuracy": 0.99,
+  "best_accuracy": 28.57,
+  "best_epoch": 84,
+  "final_accuracy": 28.39,
+  "steps_completed": 800,
+  "selection": "official_test_accuracy_later_tie",
+  "elapsed_seconds": 63.91971982200084
+}

@@ -1,0 +1,64 @@
+{
+  "status": "complete",
+  "steps_completed": 800,
+  "initial": {
+    "step": 0,
+    "lr": 0.1,
+    "visible_lr": 0.1,
+    "train_loss": null,
+    "distillation_loss": null,
+    "bn_loss": null,
+    "l2sp_loss": null,
+    "global_grad_norm_before_clip": null,
+    "mse": 6.402874946594238,
+    "agreement_pct": 14.0
+  },
+  "final": {
+    "step": 800,
+    "lr": 0.01,
+    "visible_lr": 0.01,
+    "train_loss": 0.6800406575202942,
+    "distillation_loss": 0.6800406575202942,
+    "bn_loss": 0.0,
+    "l2sp_loss": 0.0,
+    "global_grad_norm_before_clip": null,
+    "mse": 5.084403991699219,
+    "agreement_pct": 27.0
+  },
+  "initialization": {
+    "source": "E0065/results/b_seed_2/winner/weights/initial.pth",
+    "sha256": "13197d9f5472af84eaaa85d42886bfa4c486f8e3aa6c203d1f36a7801f76bae3"
+  },
+  "freeze": {
+    "initial_trainable_tensors": 62,
+    "initial_frozen_visible_convolutions": 0,
+    "frozen_bn_layers": 0,
+    "frozen_bn_affine_tensors": 0,
+    "frozen_bn_buffer_tensors": 0,
+    "final_trainable_tensors": 62,
+    "final_frozen_visible_convolutions": 0
+  },
+  "visible_l2_to_initial": {
+    "conv1.weight": 1.4763194263037223,
+    "layer2.0.downsample.0.weight": 2.183343551874816,
+    "layer3.0.downsample.0.weight": 2.3490147364325087,
+    "layer3.1.conv1.weight": 1.7709643693526864,
+    "layer3.1.conv2.weight": 1.3311996356972753,
+    "layer4.0.conv2.weight": 6.032416803005108,
+    "layer4.0.downsample.0.weight": 3.9758759198068603,
+    "layer4.1.conv1.weight": 4.755440384266081,
+    "layer4.1.conv2.weight": 5.050928472766995
+  },
+  "visible_l2_to_a": {
+    "conv1.weight": 1.4763194263037223,
+    "layer2.0.downsample.0.weight": 2.183343551874816,
+    "layer3.0.downsample.0.weight": 2.3490147364325087,
+    "layer3.1.conv1.weight": 1.7709643693526864,
+    "layer3.1.conv2.weight": 1.3311996356972753,
+    "layer4.0.conv2.weight": 6.032416803005108,
+    "layer4.0.downsample.0.weight": 3.9758759198068603,
+    "layer4.1.conv1.weight": 4.755440384266081,
+    "layer4.1.conv2.weight": 5.050928472766995
+  },
+  "recovered_from_steps": []
+}

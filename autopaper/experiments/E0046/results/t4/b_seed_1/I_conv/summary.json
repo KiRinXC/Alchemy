@@ -1,0 +1,18 @@
+{
+  "status": "complete",
+  "epochs_completed": 100,
+  "initial_sha256": "702bc25026efae902703e80b6ac369c1ebf2cbce1a0dc87edefb569893dc0b2c",
+  "temperature": 4.0,
+  "construction_seconds": 0.11711895299958996,
+  "diagnostics": {
+    "interpolation": 0.5,
+    "interpolate_bn_affine": false
+  },
+  "initial_accuracy": 1.58,
+  "best_accuracy": 29.12,
+  "best_epoch": 99,
+  "final_accuracy": 28.89,
+  "steps_completed": 800,
+  "selection": "official_test_accuracy_later_tie",
+  "elapsed_seconds": 65.26572802099872
+}

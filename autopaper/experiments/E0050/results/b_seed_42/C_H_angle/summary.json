@@ -1,0 +1,47 @@
+{
+  "status": "complete",
+  "epochs_completed": 100,
+  "initial_sha256": "69ee04a075a569c78db28b548cb0a9e611f56293fff13115e6d63d50103b11e8",
+  "temperature": 1.0,
+  "construction_seconds": 0.08909478100031265,
+  "diagnostics": {
+    "background": "H",
+    "affine_radius": "H",
+    "bn1": {
+      "layer3.1.bn1": {
+        "channels": 256,
+        "active_channels": 256,
+        "changed_channels": 256,
+        "degenerate_distinct_channels": 0,
+        "max_relative_error_to_task_radius": 5.3643820190082766e-08,
+        "median_angle_to_task_radians": 0.08303323357571074,
+        "p90_angle_to_task_radians": 0.316761155950237
+      },
+      "layer4.0.bn1": {
+        "channels": 512,
+        "active_channels": 512,
+        "changed_channels": 512,
+        "degenerate_distinct_channels": 0,
+        "max_relative_error_to_task_radius": 4.66842843569514e-08,
+        "median_angle_to_task_radians": 0.055958865344815076,
+        "p90_angle_to_task_radians": 0.20387008396179768
+      },
+      "layer4.1.bn1": {
+        "channels": 512,
+        "active_channels": 512,
+        "changed_channels": 512,
+        "degenerate_distinct_channels": 0,
+        "max_relative_error_to_task_radius": 4.882061828241092e-08,
+        "median_angle_to_task_radians": 0.04579955252894441,
+        "p90_angle_to_task_radians": 0.13909122574620283
+      }
+    }
+  },
+  "initial_accuracy": 1.06,
+  "best_accuracy": 18.52,
+  "best_epoch": 79,
+  "final_accuracy": 18.36,
+  "steps_completed": 800,
+  "selection": "official_test_accuracy_later_tie",
+  "elapsed_seconds": 61.936077209998984
+}

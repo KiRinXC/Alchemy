@@ -1,0 +1,39 @@
+{
+  "status": "complete",
+  "state_sha256": "b9d9643ce7f88161d1069d0ea5fbc61dd70d75c1e57d15dd7dc1bdfe1f812f2a",
+  "head": {
+    "lambda": 10.0,
+    "mse": 6.49716329574585,
+    "agreement_pct": 16.0,
+    "fit_mse": 3.734457015991211,
+    "grid": [
+      {
+        "lambda": 0.1,
+        "mse": 14.273365020751953,
+        "agreement_pct": 13.0,
+        "fit_mse": 0.6539540886878967
+      },
+      {
+        "lambda": 1.0,
+        "mse": 8.017436981201172,
+        "agreement_pct": 18.0,
+        "fit_mse": 1.9045032262802124
+      },
+      {
+        "lambda": 10.0,
+        "mse": 6.49716329574585,
+        "agreement_pct": 16.0,
+        "fit_mse": 3.734457015991211
+      },
+      {
+        "lambda": 100.0,
+        "mse": 6.6914496421813965,
+        "agreement_pct": 11.0,
+        "fit_mse": 5.438638687133789
+      }
+    ]
+  },
+  "stages": [],
+  "prior": {},
+  "source": null
+}

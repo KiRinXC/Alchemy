@@ -1,0 +1,9 @@
+{
+  "steps_completed": 0,
+  "initialization": {
+    "source": "E0065/results/b_seed_2/winner/weights/initial.pth",
+    "sha256": "13197d9f5472af84eaaa85d42886bfa4c486f8e3aa6c203d1f36a7801f76bae3"
+  },
+  "mse": 6.402874946594238,
+  "agreement_pct": 14.0
+}

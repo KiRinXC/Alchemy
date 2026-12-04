@@ -1,0 +1,20 @@
+{
+  "status": "complete",
+  "epochs_completed": 100,
+  "initial_sha256": "08e94652674280d155f0e8cd50781847074ab0135bd1b5f5d2681fb1ee92fd7d",
+  "temperature": 1.0,
+  "construction_seconds": 1.2113466350001545,
+  "diagnostics": {
+    "background": "E0049.combine_gate",
+    "center_source": "E0051.combine_fit",
+    "modified_state": "layer4.1.conv2.weight[:,:,1,1]",
+    "center_correction_norm": 3.9781382478557883
+  },
+  "initial_accuracy": 0.98,
+  "best_accuracy": 20.85,
+  "best_epoch": 93,
+  "final_accuracy": 20.8,
+  "steps_completed": 800,
+  "selection": "official_test_accuracy_later_tie",
+  "elapsed_seconds": 60.62259281600018
+}

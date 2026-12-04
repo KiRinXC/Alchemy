@@ -1,0 +1,25 @@
+{
+  "epochs": 100,
+  "initial_max_abs_logit_difference": 1.1444091796875e-05,
+  "hidden": {
+    "bn_layers": 20,
+    "fc_layers": 1,
+    "state_tensors": 102,
+    "state_elements": 70520
+  },
+  "frozen_bn_tensors_unchanged": 100,
+  "weight_displacement": {
+    "changed_convolution_tensors": 20,
+    "convolution_relative_l2": 0.32384530174896536,
+    "changed_fc_tensors": 2,
+    "fc_relative_l2": 0.2676746630947056
+  },
+  "final_train_metrics": {
+    "ce": 0.011031353416629136,
+    "entropy": 4.599111260070801,
+    "kl": 0.006058989868164063,
+    "relation": 0.020944874362945558,
+    "clean_top1": 99.804
+  },
+  "train_seconds": 4480.217333733013
+}

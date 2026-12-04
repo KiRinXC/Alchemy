@@ -1,0 +1,297 @@
+{
+  "manifest_sha256": "ea127087d01283106ce6448293177e3d9872f51956cbf766f335627bb0f03853",
+  "seed": 42,
+  "rows_per_endpoint": 100,
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "torch_version": "2.1.1+cu121",
+  "scores": {
+    "old/blackbox/seed_42/joint_mse_800": {
+      "agreement_count": 21,
+      "centered_logp_mse": 6.249902725219727
+    },
+    "old/blackbox/seed_42/joint_ce_800": {
+      "agreement_count": 9,
+      "centered_logp_mse": 9.475765228271484
+    },
+    "old/blackbox/seed_42/strong_800": {
+      "agreement_count": 13,
+      "centered_logp_mse": 11.970685958862305
+    },
+    "old/blackbox/seed_42/strong_1000": {
+      "agreement_count": 14,
+      "centered_logp_mse": 8.491998672485352
+    },
+    "old/blackbox/seed_1/joint_mse_800": {
+      "agreement_count": 22,
+      "centered_logp_mse": 6.473929405212402
+    },
+    "old/blackbox/seed_1/joint_ce_800": {
+      "agreement_count": 8,
+      "centered_logp_mse": 9.613434791564941
+    },
+    "old/blackbox/seed_1/strong_800": {
+      "agreement_count": 13,
+      "centered_logp_mse": 11.593192100524902
+    },
+    "old/blackbox/seed_1/strong_1000": {
+      "agreement_count": 15,
+      "centered_logp_mse": 8.437115669250488
+    },
+    "old/blackbox/seed_2/joint_mse_800": {
+      "agreement_count": 20,
+      "centered_logp_mse": 6.323737144470215
+    },
+    "old/blackbox/seed_2/joint_ce_800": {
+      "agreement_count": 12,
+      "centered_logp_mse": 9.295575141906738
+    },
+    "old/blackbox/seed_2/strong_800": {
+      "agreement_count": 14,
+      "centered_logp_mse": 11.444411277770996
+    },
+    "old/blackbox/seed_2/strong_1000": {
+      "agreement_count": 13,
+      "centered_logp_mse": 8.4729642868042
+    },
+    "old/top10/seed_42/joint_mse_800": {
+      "agreement_count": 46,
+      "centered_logp_mse": 4.453612804412842
+    },
+    "old/top10/seed_42/joint_ce_800": {
+      "agreement_count": 23,
+      "centered_logp_mse": 7.691525459289551
+    },
+    "old/top10/seed_42/strong_800": {
+      "agreement_count": 25,
+      "centered_logp_mse": 8.205049514770508
+    },
+    "old/top10/seed_42/strong_1000": {
+      "agreement_count": 26,
+      "centered_logp_mse": 7.525367736816406
+    },
+    "old/top10/seed_1/joint_mse_800": {
+      "agreement_count": 49,
+      "centered_logp_mse": 4.300641059875488
+    },
+    "old/top10/seed_1/joint_ce_800": {
+      "agreement_count": 18,
+      "centered_logp_mse": 7.548118591308594
+    },
+    "old/top10/seed_1/strong_800": {
+      "agreement_count": 26,
+      "centered_logp_mse": 8.297887802124023
+    },
+    "old/top10/seed_1/strong_1000": {
+      "agreement_count": 24,
+      "centered_logp_mse": 7.654233455657959
+    },
+    "old/top10/seed_2/joint_mse_800": {
+      "agreement_count": 40,
+      "centered_logp_mse": 4.290815353393555
+    },
+    "old/top10/seed_2/joint_ce_800": {
+      "agreement_count": 21,
+      "centered_logp_mse": 7.7936577796936035
+    },
+    "old/top10/seed_2/strong_800": {
+      "agreement_count": 22,
+      "centered_logp_mse": 8.22943115234375
+    },
+    "old/top10/seed_2/strong_1000": {
+      "agreement_count": 27,
+      "centered_logp_mse": 7.640870094299316
+    },
+    "old/bnfc/seed_42/joint_mse_800": {
+      "agreement_count": 68,
+      "centered_logp_mse": 2.923840284347534
+    },
+    "old/bnfc/seed_42/joint_ce_800": {
+      "agreement_count": 29,
+      "centered_logp_mse": 7.629670143127441
+    },
+    "old/bnfc/seed_42/strong_800": {
+      "agreement_count": 19,
+      "centered_logp_mse": 6.152655124664307
+    },
+    "old/bnfc/seed_42/strong_1000": {
+      "agreement_count": 34,
+      "centered_logp_mse": 4.89056921005249
+    },
+    "old/bnfc/seed_1/joint_mse_800": {
+      "agreement_count": 64,
+      "centered_logp_mse": 3.025853157043457
+    },
+    "old/bnfc/seed_1/joint_ce_800": {
+      "agreement_count": 28,
+      "centered_logp_mse": 7.357519149780273
+    },
+    "old/bnfc/seed_1/strong_800": {
+      "agreement_count": 30,
+      "centered_logp_mse": 5.827213287353516
+    },
+    "old/bnfc/seed_1/strong_1000": {
+      "agreement_count": 34,
+      "centered_logp_mse": 5.083460807800293
+    },
+    "old/bnfc/seed_2/joint_mse_800": {
+      "agreement_count": 66,
+      "centered_logp_mse": 2.7861168384552
+    },
+    "old/bnfc/seed_2/joint_ce_800": {
+      "agreement_count": 24,
+      "centered_logp_mse": 7.467471122741699
+    },
+    "old/bnfc/seed_2/strong_800": {
+      "agreement_count": 36,
+      "centered_logp_mse": 5.35551643371582
+    },
+    "old/bnfc/seed_2/strong_1000": {
+      "agreement_count": 40,
+      "centered_logp_mse": 4.609284400939941
+    },
+    "new/blackbox/seed_42/joint_mse_800": {
+      "agreement_count": 19,
+      "centered_logp_mse": 52.53562545776367
+    },
+    "new/blackbox/seed_42/joint_ce_800": {
+      "agreement_count": 6,
+      "centered_logp_mse": 70.25265502929688
+    },
+    "new/blackbox/seed_42/strong_800": {
+      "agreement_count": 11,
+      "centered_logp_mse": 89.58533477783203
+    },
+    "new/blackbox/seed_42/strong_1000": {
+      "agreement_count": 16,
+      "centered_logp_mse": 62.28553771972656
+    },
+    "new/blackbox/seed_1/joint_mse_800": {
+      "agreement_count": 15,
+      "centered_logp_mse": 50.84287643432617
+    },
+    "new/blackbox/seed_1/joint_ce_800": {
+      "agreement_count": 7,
+      "centered_logp_mse": 69.24346923828125
+    },
+    "new/blackbox/seed_1/strong_800": {
+      "agreement_count": 11,
+      "centered_logp_mse": 86.16600036621094
+    },
+    "new/blackbox/seed_1/strong_1000": {
+      "agreement_count": 15,
+      "centered_logp_mse": 59.966121673583984
+    },
+    "new/blackbox/seed_2/joint_mse_800": {
+      "agreement_count": 15,
+      "centered_logp_mse": 53.51068115234375
+    },
+    "new/blackbox/seed_2/joint_ce_800": {
+      "agreement_count": 8,
+      "centered_logp_mse": 72.91668701171875
+    },
+    "new/blackbox/seed_2/strong_800": {
+      "agreement_count": 10,
+      "centered_logp_mse": 84.66545867919922
+    },
+    "new/blackbox/seed_2/strong_1000": {
+      "agreement_count": 16,
+      "centered_logp_mse": 60.30378723144531
+    },
+    "new/top10/seed_42/joint_mse_800": {
+      "agreement_count": 14,
+      "centered_logp_mse": 51.307212829589844
+    },
+    "new/top10/seed_42/joint_ce_800": {
+      "agreement_count": 6,
+      "centered_logp_mse": 69.20317077636719
+    },
+    "new/top10/seed_42/strong_800": {
+      "agreement_count": 4,
+      "centered_logp_mse": 88.79852294921875
+    },
+    "new/top10/seed_42/strong_1000": {
+      "agreement_count": 5,
+      "centered_logp_mse": 77.21686553955078
+    },
+    "new/top10/seed_1/joint_mse_800": {
+      "agreement_count": 12,
+      "centered_logp_mse": 51.43677520751953
+    },
+    "new/top10/seed_1/joint_ce_800": {
+      "agreement_count": 12,
+      "centered_logp_mse": 68.62754821777344
+    },
+    "new/top10/seed_1/strong_800": {
+      "agreement_count": 5,
+      "centered_logp_mse": 88.43255615234375
+    },
+    "new/top10/seed_1/strong_1000": {
+      "agreement_count": 6,
+      "centered_logp_mse": 76.49089813232422
+    },
+    "new/top10/seed_2/joint_mse_800": {
+      "agreement_count": 19,
+      "centered_logp_mse": 50.305450439453125
+    },
+    "new/top10/seed_2/joint_ce_800": {
+      "agreement_count": 8,
+      "centered_logp_mse": 68.95973205566406
+    },
+    "new/top10/seed_2/strong_800": {
+      "agreement_count": 5,
+      "centered_logp_mse": 87.6798324584961
+    },
+    "new/top10/seed_2/strong_1000": {
+      "agreement_count": 7,
+      "centered_logp_mse": 77.16036224365234
+    },
+    "new/bnfc/seed_42/joint_mse_800": {
+      "agreement_count": 9,
+      "centered_logp_mse": 54.1370735168457
+    },
+    "new/bnfc/seed_42/joint_ce_800": {
+      "agreement_count": 3,
+      "centered_logp_mse": 82.80802154541016
+    },
+    "new/bnfc/seed_42/strong_800": {
+      "agreement_count": 22,
+      "centered_logp_mse": 50.626434326171875
+    },
+    "new/bnfc/seed_42/strong_1000": {
+      "agreement_count": 28,
+      "centered_logp_mse": 41.29195022583008
+    },
+    "new/bnfc/seed_1/joint_mse_800": {
+      "agreement_count": 13,
+      "centered_logp_mse": 54.56739807128906
+    },
+    "new/bnfc/seed_1/joint_ce_800": {
+      "agreement_count": 1,
+      "centered_logp_mse": 75.83950805664062
+    },
+    "new/bnfc/seed_1/strong_800": {
+      "agreement_count": 24,
+      "centered_logp_mse": 48.1940803527832
+    },
+    "new/bnfc/seed_1/strong_1000": {
+      "agreement_count": 21,
+      "centered_logp_mse": 41.25482177734375
+    },
+    "new/bnfc/seed_2/joint_mse_800": {
+      "agreement_count": 14,
+      "centered_logp_mse": 53.778953552246094
+    },
+    "new/bnfc/seed_2/joint_ce_800": {
+      "agreement_count": 4,
+      "centered_logp_mse": 73.0988998413086
+    },
+    "new/bnfc/seed_2/strong_800": {
+      "agreement_count": 15,
+      "centered_logp_mse": 46.539913177490234
+    },
+    "new/bnfc/seed_2/strong_1000": {
+      "agreement_count": 25,
+      "centered_logp_mse": 40.047847747802734
+    }
+  }
+}

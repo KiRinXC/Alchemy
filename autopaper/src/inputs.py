@@ -1,4 +1,4 @@
-"""加载经可信制备发布的 Top-12 候选输入。"""
+"""加载经可信制备发布的 Top-k 候选输入。"""
 
 from __future__ import annotations
 
@@ -11,6 +11,7 @@ from torch import Tensor, nn
 MODEL = "resnet18"
 DATASET = "c100"
 TOP_K = 12
+SUPPORTED_TOP_K = (10, TOP_K)
 QUERY_COUNT = 500
 CLASS_COUNT = 100
 HEAD = {"last_linear.weight", "last_linear.bias"}
@@ -65,8 +66,10 @@ def _validate_query(images: Tensor, probabilities: Tensor) -> None:
         raise ValueError("查询概率每行必须是完整的类别分布。")
 
 
-def validate_inputs(payload: dict, public_model: nn.Module, *, b_seed: int) -> CandidateInputs:
+def validate_inputs(payload: dict, public_model: nn.Module, *, b_seed: int, top_k: int = TOP_K) -> CandidateInputs:
     """核对发布包的字段、参数和 BN 缓冲区分区及查询配对尺寸。"""
+    if type(top_k) is not int or top_k not in SUPPORTED_TOP_K:
+        raise ValueError("仅支持 Top-10 与 Top-12 发布包。")
     if not isinstance(payload, dict) or payload.keys() != CandidateInputs.__dataclass_fields__.keys():
         raise ValueError("候选输入包的字段与协议不符。")
     inputs = CandidateInputs(**payload)
@@ -86,9 +89,9 @@ def validate_inputs(payload: dict, public_model: nn.Module, *, b_seed: int) -> C
     if not isinstance(inputs.protected, tuple) or not all(isinstance(name, str) for name in inputs.protected):
         raise ValueError("保护集合必须是按作者排序的参数名元组。")
     protected = set(inputs.protected)
-    if (len(inputs.protected) != TOP_K + 1 or len(protected) != TOP_K + 1
+    if (len(inputs.protected) != top_k + 1 or len(protected) != top_k + 1
             or not HEAD <= protected <= parameters.keys() or inputs.protected[-1] != "last_linear.bias"):
-        raise ValueError("保护集合必须覆盖作者 Top-12 及固定分类头 bias。")
+        raise ValueError(f"保护集合必须覆盖作者 Top-{top_k} 及固定分类头 bias。")
 
     _validate_state("公共状态", inputs.public_state, public_model.state_dict())
     known = {name: value for name, value in parameters.items() if name not in protected}
@@ -98,7 +101,7 @@ def validate_inputs(payload: dict, public_model: nn.Module, *, b_seed: int) -> C
     return inputs
 
 
-def load_inputs(path: Path, public_model: nn.Module, *, b_seed: int = 42) -> CandidateInputs:
+def load_inputs(path: Path, public_model: nn.Module, *, b_seed: int = 42, top_k: int = TOP_K) -> CandidateInputs:
     """从发布文件加载候选输入，仅用公共模型核对状态结构。"""
     payload = torch.load(path, map_location="cpu", weights_only=True)
-    return validate_inputs(payload, public_model, b_seed=b_seed)
+    return validate_inputs(payload, public_model, b_seed=b_seed, top_k=top_k)

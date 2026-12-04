@@ -1,0 +1,90 @@
+{
+  "status": "complete",
+  "steps_completed": 800,
+  "initial": {
+    "step": 0,
+    "lr": 0.1,
+    "visible_lr": 0.0,
+    "train_loss": null,
+    "distillation_loss": null,
+    "bn_loss": null,
+    "l2sp_loss": null,
+    "global_grad_norm_before_clip": null,
+    "mse": 6.402874946594238,
+    "agreement_pct": 14.0
+  },
+  "final": {
+    "step": 800,
+    "lr": 0.01,
+    "visible_lr": 0.00025,
+    "train_loss": 1.6614795923233032,
+    "distillation_loss": 0.7726963758468628,
+    "bn_loss": 0.8887292742729187,
+    "l2sp_loss": 5.394806794356555e-05,
+    "global_grad_norm_before_clip": 1.9375344514846802,
+    "mse": 6.2600812911987305,
+    "agreement_pct": 19.0
+  },
+  "initialization": {
+    "source": "E0065/results/b_seed_2/winner/weights/initial.pth",
+    "sha256": "13197d9f5472af84eaaa85d42886bfa4c486f8e3aa6c203d1f36a7801f76bae3"
+  },
+  "freeze": {
+    "initial_trainable_tensors": 13,
+    "initial_frozen_visible_convolutions": 9,
+    "frozen_bn_layers": 20,
+    "frozen_bn_affine_tensors": 40,
+    "frozen_bn_buffer_tensors": 60,
+    "final_trainable_tensors": 22,
+    "final_frozen_visible_convolutions": 0
+  },
+  "visible_l2_to_initial": {
+    "conv1.weight": 0.0721207854147509,
+    "layer2.0.downsample.0.weight": 0.000936059721583626,
+    "layer3.0.downsample.0.weight": 0.0012196257323512348,
+    "layer3.1.conv1.weight": 0.006037767092272247,
+    "layer3.1.conv2.weight": 0.002700052876940883,
+    "layer4.0.conv2.weight": 0.010854359869682036,
+    "layer4.0.downsample.0.weight": 0.005768741885141984,
+    "layer4.1.conv1.weight": 0.00549152841984603,
+    "layer4.1.conv2.weight": 0.004774039796479461
+  },
+  "visible_l2_to_a": {
+    "conv1.weight": 0.0721207854147509,
+    "layer2.0.downsample.0.weight": 0.000936059721583626,
+    "layer3.0.downsample.0.weight": 0.0012196257323512348,
+    "layer3.1.conv1.weight": 0.006037767092272247,
+    "layer3.1.conv2.weight": 0.002700052876940883,
+    "layer4.0.conv2.weight": 0.010854359869682036,
+    "layer4.0.downsample.0.weight": 0.005768741885141984,
+    "layer4.1.conv1.weight": 0.00549152841984603,
+    "layer4.1.conv2.weight": 0.004774039796479461
+  },
+  "recovered_from_steps": [],
+  "unfreeze_checkpoint": {
+    "step": 600,
+    "visible_l2_to_initial": {
+      "conv1.weight": 0.0,
+      "layer2.0.downsample.0.weight": 0.0,
+      "layer3.0.downsample.0.weight": 0.0,
+      "layer3.1.conv1.weight": 0.0,
+      "layer3.1.conv2.weight": 0.0,
+      "layer4.0.conv2.weight": 0.0,
+      "layer4.0.downsample.0.weight": 0.0,
+      "layer4.1.conv1.weight": 0.0,
+      "layer4.1.conv2.weight": 0.0
+    },
+    "visible_l2_to_a": {
+      "conv1.weight": 0.0,
+      "layer2.0.downsample.0.weight": 0.0,
+      "layer3.0.downsample.0.weight": 0.0,
+      "layer3.1.conv1.weight": 0.0,
+      "layer3.1.conv2.weight": 0.0,
+      "layer4.0.conv2.weight": 0.0,
+      "layer4.0.downsample.0.weight": 0.0,
+      "layer4.1.conv1.weight": 0.0,
+      "layer4.1.conv2.weight": 0.0
+    },
+    "bn_tensors_verified": 100
+  }
+}

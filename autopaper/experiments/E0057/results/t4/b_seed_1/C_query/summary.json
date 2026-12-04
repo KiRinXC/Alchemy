@@ -1,0 +1,72 @@
+{
+  "status": "complete",
+  "epochs_completed": 100,
+  "initial_sha256": "bafb995c918f8e957d670d13bb494b69ec0e7be554b0aba87ab96b158c265ccb",
+  "temperature": 4.0,
+  "construction_seconds": 13.82436893799968,
+  "diagnostics": {
+    "group": "query",
+    "anchor": "I_conv",
+    "split_seed": 5701,
+    "rolled_rows": 137,
+    "construction_images": 400,
+    "held_images": 100,
+    "steps": 20,
+    "inner_batch_size": 48,
+    "coefficient_groups": 29,
+    "temperature": 4.0,
+    "readout_source": "E0018",
+    "offsets_by_family_norm": {
+      "conv": {
+        "unmatched": {
+          "query": 8.331429688451111,
+          "rolled": 7.972190729286164
+        },
+        "matched_target": 7.972190729286164,
+        "exported": {
+          "query": 7.972190573847143,
+          "rolled": 7.972190731480306
+        }
+      },
+      "bn": {
+        "unmatched": {
+          "query": 3.3779297053086133,
+          "rolled": 7.3008199630561945
+        },
+        "matched_target": 3.3779297053086133,
+        "exported": {
+          "query": 3.377929707697553,
+          "rolled": 3.377929868317821
+        }
+      }
+    },
+    "optimization_loss_first_and_last": {
+      "query": [
+        10.923613548278809,
+        10.612916946411133
+      ],
+      "rolled": [
+        15.076824188232422,
+        13.04037094116211
+      ]
+    },
+    "held_kl_scaled": {
+      "I_conv": 8.324914932250977,
+      "unmatched": {
+        "query": 8.002740859985352,
+        "rolled": 8.492881774902344
+      },
+      "matched": {
+        "query": 8.011274337768555,
+        "rolled": 8.353288650512695
+      }
+    }
+  },
+  "initial_accuracy": 1.46,
+  "best_accuracy": 29.99,
+  "best_epoch": 69,
+  "final_accuracy": 29.83,
+  "steps_completed": 800,
+  "selection": "official_test_accuracy_later_tie",
+  "elapsed_seconds": 63.04547635999916
+}

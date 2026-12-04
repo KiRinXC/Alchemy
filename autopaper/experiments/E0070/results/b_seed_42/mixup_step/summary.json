@@ -1,0 +1,27 @@
+{
+  "status": "complete",
+  "epochs_completed": 100,
+  "optimizer_steps": 800,
+  "query_rows": 500,
+  "initial_sha256": "5441fc7bc4c4458436629bef1f2b47264d112a1800d90c4bbe37461dcbcfdd42",
+  "final_sha256": "587bd7613598bbd72ea3f9294a27aaf8af022779d01500d3246950fbf30d2bda",
+  "online_sha256": "587bd7613598bbd72ea3f9294a27aaf8af022779d01500d3246950fbf30d2bda",
+  "query_sha256": "e150e5d87a46e6269e54d2dcc2175ee9e17dd5041fcf39e5541cfc823c918797",
+  "batch_order_sha256": "09cf89b33f655d2bc376ee42eaf3c05a33d50a992ca6616b9dd66f433d5922f5",
+  "historical_augmentation_draws_sha256": "8cbce44ea6ebf3c8669454f61b489a3f5b61cce003b97faa5e60599463fb793b",
+  "mixup_draws_sha256": "64b931646880efb9d3d9202ec312a364c163cb6fa38ddfd304f5a2ccfeb1b58f",
+  "primary_endpoint": "weights/last.pth",
+  "initial": {
+    "mse": 5.819186110014011,
+    "agreement_pct": 45.6
+  },
+  "final": {
+    "mse": 0.6273143839204317,
+    "agreement_pct": 92.2
+  },
+  "online_final": {
+    "mse": 0.6273143839204317,
+    "agreement_pct": 92.2
+  },
+  "top_k": 10
+}
