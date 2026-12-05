@@ -1,0 +1,3 @@
+scheme,teacher,publication,hidden_parameters,total_parameters,hidden_parameters_pct,teacher_correct,teacher_accuracy_pct,step,series,BB_pct_n,BB_pct_observed_mean,BB_pct_mean,BB_pct_sample_sd,PUB_pct_n,PUB_pct_observed_mean,PUB_pct_mean,PUB_pct_sample_sd,G_pp_n,G_pp_observed_mean,G_pp_mean,G_pp_sample_sd
+T,old,top10,1009764,11227812,8.993417417391742,6172,61.72,4000,within_visibility,3,14.666666666666666,14.666666666666666,0.5064911976859355,3,17.37333333333333,17.37333333333333,0.7159841711471934,3,2.7066666666666666,2.7066666666666666,1.2014297038667445
+O,E6,bnfc,60900,11227812,0.5424030968812089,5971,59.71,4000,within_visibility,3,15.02,15.02,0.20808652046684778,3,17.61,17.61,0.3260368077380215,3,2.59,2.59,0.17320508075688762

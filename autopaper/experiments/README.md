@@ -43,6 +43,7 @@
 | [E0075](E0075/protocol.md) | 两个 A 上交叉比较黑盒、仅隐藏 FC、隐藏 BN 与 FC、本地 TensorShield Top-10 |
 | [E0076](E0076/protocol.md) | 原 A 冻结 BN、仅 CE 再训练的 E7 与 E2/E5/E6 补齐 2×2 对照 |
 | [E0077](E0077/protocol.md) | 公开卷积和全部 BN 固定为原生映射，仅用 400 张图闭式拟合 FC |
+| [E0078](E0078/protocol.md) | 教师只返回 Top-1 类别时，比较原 A 的本地 Top-10 和 E6 的 BN＋FC，以及各自的黑盒基线。[正式结果](E0078/report.md) |
 | [ideas.md](ideas.md) | 原始文献与比较口径核查 |
 | `plot_results.py` | 从完整原始曲线生成每个实验的学习曲线图，打印末轮均值和样本标准差 |
 

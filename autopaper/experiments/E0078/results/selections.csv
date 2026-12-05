@@ -1,0 +1,13 @@
+condition,b_seed,step,within_visibility,with_blackbox_option,within_candidate_count,with_blackbox_candidate_count
+T-BB,42,4000,T-BB/seed_42/strong_ce_1x_4000,T-BB/seed_42/strong_ce_1x_4000,3,3
+T-BB,1,4000,T-BB/seed_1/strong_ce_1x_4000,T-BB/seed_1/strong_ce_1x_4000,3,3
+T-BB,2,4000,T-BB/seed_2/strong_ce_1x_4000,T-BB/seed_2/strong_ce_1x_4000,3,3
+T-PUB,42,4000,T-PUB/seed_42/joint_ce_4000,T-PUB/seed_42/joint_ce_4000,3,6
+T-PUB,1,4000,T-PUB/seed_1/joint_ce_4000,T-PUB/seed_1/joint_ce_4000,3,6
+T-PUB,2,4000,T-PUB/seed_2/strong_ce_1x_4000,T-PUB/seed_2/strong_ce_1x_4000,3,6
+O-BB,42,4000,O-BB/seed_42/strong_ce_1x_4000,O-BB/seed_42/strong_ce_1x_4000,3,3
+O-BB,1,4000,O-BB/seed_1/strong_ce_1x_4000,O-BB/seed_1/strong_ce_1x_4000,3,3
+O-BB,2,4000,O-BB/seed_2/strong_ce_1x_4000,O-BB/seed_2/strong_ce_1x_4000,3,3
+O-PUB,42,4000,O-PUB/seed_42/strong_ce_1x_4000,O-PUB/seed_42/strong_ce_1x_4000,3,6
+O-PUB,1,4000,O-PUB/seed_1/strong_ce_1x_4000,O-PUB/seed_1/strong_ce_1x_4000,3,6
+O-PUB,2,4000,O-PUB/seed_2/strong_ce_1x_4000,O-PUB/seed_2/strong_ce_1x_4000,3,6

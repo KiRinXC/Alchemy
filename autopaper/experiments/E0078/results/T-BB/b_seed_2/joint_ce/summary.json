@@ -1,0 +1,15 @@
+{
+  "status": "complete",
+  "target_step": 4000,
+  "steps_completed": 4000,
+  "final": {
+    "step": 4000,
+    "batch_ce": 0.0009434621315449476,
+    "fit_ce": 0.00029578336398117244,
+    "fit_agreement_count": 400,
+    "holdout_ce": 8.010069847106934,
+    "holdout_agreement_count": 10,
+    "lr_all": 0.002
+  },
+  "state_sha256": "872a46da50b8ed1f9e9cb263d001c3176a3987365c3db5ff6229389802a51c6e"
+}

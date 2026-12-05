@@ -1,0 +1,43 @@
+# 硬接口正式矩阵。两位教师各用自己的回答，三个种子共用原查询划分。
+conditions = ["T-BB", "T-PUB", "O-BB", "O-PUB"]
+methods = ["joint_ce", "strong_ce_1x", "strong_ce_10x"]
+seeds = [42, 1, 2]
+steps = 4000
+endpoints = [1000, 2000, 4000]
+batch_size = 64
+fit_count = 400
+holdout_count = 100
+split_seed = 42
+augmentation = false
+answer = "teacher_argmax_int64"
+
+[teachers.E0]
+state_sha256 = "2f2098111980967b65bfbac3dfe7a0b1418687665dce70121da1bc9c5018790e"
+existing_official_correct = 6172
+hidden_parameters = 1009764
+source = "E0072/release/old_top10.pth"
+
+[teachers.E6]
+state_sha256 = "02e6f7fc3a3d1ff8d56012f60e54b5f27279c1ec2b3ca540cf141fe7557dd48b"
+existing_official_correct = 5971
+hidden_parameters = 60900
+source = "E0074/release/E6_bnfc.pth"
+
+[recipe]
+source = "E0073/train.py"
+loss = "cross_entropy_class_index_mean"
+joint_restart_step = 801
+strong_unfreeze_step = 801
+strong_restart_step = 1001
+strong_ridge_target = "centered_unit_one_hot"
+strong_ridge_weight_penalty = 10.0
+strong_ridge_bias_penalty = 1e-6
+strong_lr_multipliers = [1.0, 10.0]
+
+[selection]
+step = 4000
+hard = ["higher_holdout_agreement_count", "lower_holdout_mean_ce", "method_order"]
+soft_expanded = ["higher_holdout_agreement_count", "lower_holdout_centered_logp_mse", "method_order"]
+soft_method_order = ["joint_mse", "strong", "kd_t6", "joint_ce", "strong_ce_1x", "strong_ce_10x"]
+fallback_tie = "prefer_blackbox_before_method_order"
+standard_deviation = "paired_across_three_b_seeds_ddof_1"
