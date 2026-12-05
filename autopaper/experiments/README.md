@@ -41,6 +41,8 @@
 | [E0073](E0073/protocol.md) | 两个 A、各自黑盒与部分保护，在三种 B、三种子、1,000–4,000 步下的恢复曲线 |
 | [E0074](E0074/protocol.md) | 七个 A 分离 BN 重参数化、剥离熵和关系损失的作用 |
 | [E0075](E0075/protocol.md) | 两个 A 上交叉比较黑盒、仅隐藏 FC、隐藏 BN 与 FC、本地 TensorShield Top-10 |
+| [E0076](E0076/protocol.md) | 原 A 冻结 BN、仅 CE 再训练的 E7 与 E2/E5/E6 补齐 2×2 对照 |
+| [E0077](E0077/protocol.md) | 公开卷积和全部 BN 固定为原生映射，仅用 400 张图闭式拟合 FC |
 | [ideas.md](ideas.md) | 原始文献与比较口径核查 |
 | `plot_results.py` | 从完整原始曲线生成每个实验的学习曲线图，打印末轮均值和样本标准差 |
 

@@ -1,0 +1,11 @@
+teachers = ["old", "new"]
+lambdas = [0.0, 1e-6, 1e-4, 1e-2, 1.0, 100.0]
+fit_count = 400
+holdout_count = 100
+batch_size = 64
+rcond = 1e-12
+inference_dtype = "float32"
+solve_dtype = "float64"
+combo_tie_priority = ["joint_mse", "strong", "kd_t6", "ridge"]
+# 仅用于同已有三种子候选的组合选择。每个教师只拟合一次岭头。
+seeds = [42, 1, 2]

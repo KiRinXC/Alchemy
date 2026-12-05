@@ -1,0 +1,183 @@
+{
+  "experiment": "E0077",
+  "sources": {
+    "e0075_manifest": "autopaper/experiments/E0075/results/official_manifest.json",
+    "e0075_manifest_sha256": "150df04c6389e3bbc1d10c54054df3223e764c02947ea0a77bed0f1f22862f3f",
+    "partition_sha256": "835155dcfa3716f87d08171fbd31df26fb3420edee87fd158ef4c5d27e208228",
+    "training_indices": "dataset/splits/c100/seed_42/ratio_0.01/b_indices.txt",
+    "training_indices_sha256": "9af7bebda1f827d4844c29ead5a0e2b581c5108bc359d9c53dacb4893cbc7f49",
+    "format": "E0075_cifar100_fc_only_v1",
+    "teacher": "old",
+    "visibility": "fc_only",
+    "teacher_sha256": "2f2098111980967b65bfbac3dfe7a0b1418687665dce70121da1bc9c5018790e",
+    "images_sha256": "23d6be87b5463790701e5954b45a287e663f59e42b0465548b7ab761c6a12255",
+    "probabilities_sha256": "0c0ff058d372956ecf94f4bc221213a0c601ce4dc19f501fc7ed03519201f549",
+    "visible_sha256": "2eae48864afe779d00d487b63e1d83c9156cb95a9a7662d22ff00493ea9ca08e",
+    "bundle": "autopaper/experiments/E0075/release/old_fc_only.pth",
+    "bundle_file_sha256": "337efcd70a386c6364f7369421aec3fa9d1e265937b43cf06eb93816275eb6af",
+    "query_sha256": "e150e5d87a46e6269e54d2dcc2175ee9e17dd5041fcf39e5541cfc823c918797"
+  },
+  "settings": {
+    "teachers": [
+      "old",
+      "new"
+    ],
+    "lambdas": [
+      0.0,
+      1e-06,
+      0.0001,
+      0.01,
+      1.0,
+      100.0
+    ],
+    "fit_count": 400,
+    "holdout_count": 100,
+    "batch_size": 64,
+    "rcond": 1e-12,
+    "inference_dtype": "float32",
+    "solve_dtype": "float64",
+    "seeds": [
+      42,
+      1,
+      2
+    ],
+    "combo_tie_priority": [
+      "joint_mse",
+      "strong",
+      "kd_t6",
+      "ridge"
+    ]
+  },
+  "config_sha256": "6bcbc06a578a194b424815aab7d7acf584abd60a71f95391c74d4f33798b040a",
+  "solver_sha256": "cc4156154f7c62a74974c87a180c4e14a744b00207b82f76d5b23cf7c380e8f4",
+  "runtime": {
+    "global_seed": 42,
+    "deterministic_algorithms": true,
+    "cudnn_benchmark": false,
+    "cudnn_deterministic": true,
+    "matmul_tf32": false,
+    "cudnn_tf32": false,
+    "cublas_workspace_config": ":4096:8",
+    "torch_version": "2.1.1+cu121",
+    "cuda_version": "12.1",
+    "cudnn_version": 8902,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "cuda_capability": [
+      8,
+      9
+    ]
+  },
+  "candidates": [
+    {
+      "lambda": 0.0,
+      "head_state_sha256": "bb06debb294ab7bc9a6d9db7f76ca8c70cc8d9b74538338800a3693a0e005be2",
+      "fit": {
+        "agreement_count": 400,
+        "centered_logp_mse": 4.623764265755901e-14
+      },
+      "fit_objective": {
+        "class_sum_squared_residual_per_image": 4.6688812254211364e-12,
+        "ridge_penalty": 0.0,
+        "total": 4.6688812254211364e-12
+      },
+      "holdout": {
+        "agreement_count": 100,
+        "centered_logp_mse": 0.019796377506200204,
+        "historical_centered_logp_mse": 0.019796378910541534
+      }
+    },
+    {
+      "lambda": 1e-06,
+      "head_state_sha256": "09d828908f55644f2eb12a9d4b17203df72ad5b2967ffbce9d0a0524eca9a253",
+      "fit": {
+        "agreement_count": 400,
+        "centered_logp_mse": 4.1281269059649093e-11
+      },
+      "fit_objective": {
+        "class_sum_squared_residual_per_image": 4.128172137145134e-09,
+        "ridge_penalty": 0.0003983277082653103,
+        "total": 0.00039833183643744744
+      },
+      "holdout": {
+        "agreement_count": 100,
+        "centered_logp_mse": 0.01979775305237691,
+        "historical_centered_logp_mse": 0.019797753542661667
+      }
+    },
+    {
+      "lambda": 0.0001,
+      "head_state_sha256": "9cbb7624cc2cb0b8d169192f15b90350db3caf3e52747ffd94c87a0a56079775",
+      "fit": {
+        "agreement_count": 400,
+        "centered_logp_mse": 3.937855197685778e-07
+      },
+      "fit_objective": {
+        "class_sum_squared_residual_per_image": 3.937855202203927e-05,
+        "ridge_penalty": 0.039753918582383675,
+        "total": 0.039793297134405714
+      },
+      "holdout": {
+        "agreement_count": 100,
+        "centered_logp_mse": 0.019940329994965304,
+        "historical_centered_logp_mse": 0.0199403315782547
+      }
+    },
+    {
+      "lambda": 0.01,
+      "head_state_sha256": "d65a929ca5d18c0f4999e70367d73a08b87fec833b2719af934086c571808e5b",
+      "fit": {
+        "agreement_count": 398,
+        "centered_logp_mse": 0.0012078712423581192
+      },
+      "fit_objective": {
+        "class_sum_squared_residual_per_image": 0.12078712423585784,
+        "ridge_penalty": 3.673080436210767,
+        "total": 3.793867560446625
+      },
+      "holdout": {
+        "agreement_count": 99,
+        "centered_logp_mse": 0.0363983167528303,
+        "historical_centered_logp_mse": 0.03639831766486168
+      }
+    },
+    {
+      "lambda": 1.0,
+      "head_state_sha256": "1f19acc2709ae4e49b1ee8124ce68fa8c4ae18eca9558bfd4c80a3d442a964de",
+      "fit": {
+        "agreement_count": 382,
+        "centered_logp_mse": 0.6605730976740106
+      },
+      "fit_objective": {
+        "class_sum_squared_residual_per_image": 66.05730976740108,
+        "ridge_penalty": 144.90969678359568,
+        "total": 210.96700655099676
+      },
+      "holdout": {
+        "agreement_count": 92,
+        "centered_logp_mse": 1.0069999087685837,
+        "historical_centered_logp_mse": 1.0069998502731323
+      }
+    },
+    {
+      "lambda": 100.0,
+      "head_state_sha256": "b83054b9112b476716f6a015090a468edfabc4ddcd76ae3f6758bc1f42c045c1",
+      "fit": {
+        "agreement_count": 33,
+        "centered_logp_mse": 9.029633689798933
+      },
+      "fit_objective": {
+        "class_sum_squared_residual_per_image": 902.9633689798933,
+        "ridge_penalty": 48.42741410595543,
+        "total": 951.3907830858487
+      },
+      "holdout": {
+        "agreement_count": 12,
+        "centered_logp_mse": 9.11801231217807,
+        "historical_centered_logp_mse": 9.118012428283691
+      }
+    }
+  ],
+  "selected_lambda": 0.0,
+  "native_replay_max_abs_logit_diff": 0.0,
+  "head_file_sha256": "6f51f579be94973ae56167de4881e307e23896b304cab3c9dbda7c994ad1b8c3"
+}

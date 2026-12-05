@@ -1,0 +1,5 @@
+job,device,attempt,wall_seconds,exit_code,log
+ridge,gpu,1,3.52,0,logs/ridge.1.log
+lock,cpu,1,2.07,0,logs/lock.1.log
+official,gpu,1,5.9,0,logs/official.1.log
+verify,cpu,1,2.12,0,logs/verify.1.log
