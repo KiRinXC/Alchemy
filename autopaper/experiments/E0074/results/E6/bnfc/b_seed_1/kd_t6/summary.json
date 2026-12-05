@@ -1,0 +1,17 @@
+{
+  "status": "complete",
+  "method": "kd_t6",
+  "target_step": 4000,
+  "steps_completed": 4000,
+  "final": {
+    "step": 4000,
+    "lr_joint": 0.002,
+    "lr_conv": null,
+    "lr_bn_fc": null,
+    "lr_gate": null,
+    "train_loss": 96.11831665039062,
+    "holdout_centered_logp_mse": 63.51449203491211,
+    "holdout_teacher_top1_agreement": 0.09
+  },
+  "state_sha256": "6a710843f3df711d24ff1f5fea15e6e98e943776a09639d5b61e1dd6907bed27"
+}

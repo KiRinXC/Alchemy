@@ -1,0 +1,7 @@
+seeds = [42, 1, 2]
+teachers = ["E0", "E1", "E2", "E3", "E4", "E5", "E6"]
+train_teachers = ["E2", "E3", "E4", "E6"]
+visibilities = ["blackbox", "bnfc"]
+recovery_decision = "../E0073/results/decision.json"
+epochs = 100
+a_seed = 42

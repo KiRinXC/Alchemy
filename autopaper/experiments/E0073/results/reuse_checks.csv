@@ -1,0 +1,13 @@
+name,origin,correct,source_correct,counts_match
+old/blackbox/seed_42/strong_1000,E0072,1486,1486,True
+old/blackbox/seed_1/strong_1000,E0072,1519,1519,True
+old/blackbox/seed_2/strong_1000,E0072,1510,1510,True
+old/top10/seed_42/strong_1000,E0072,2463,2463,True
+old/top10/seed_1/strong_1000,E0072,2435,2435,True
+old/top10/seed_2/strong_1000,E0072,2461,2461,True
+new/blackbox/seed_42/strong_1000,E0072,1407,1407,True
+new/blackbox/seed_1/strong_1000,E0072,1504,1504,True
+new/blackbox/seed_2/strong_1000,E0072,1409,1409,True
+new/bnfc/seed_42/strong_1000,E0071,2203,2203,True
+new/bnfc/seed_1/strong_1000,E0071,2242,2242,True
+new/bnfc/seed_2/strong_1000,E0071,2232,2232,True

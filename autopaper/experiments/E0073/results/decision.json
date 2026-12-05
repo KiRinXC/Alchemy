@@ -1,0 +1,447 @@
+{
+  "experiment": "E0073",
+  "source_manifest_sha256": "803f39c99ab12bd26932b7cacf1e78195804e62394b217e9459552a9920f6260",
+  "step": 4000,
+  "methods": [
+    "joint_mse",
+    "strong",
+    "kd_t6"
+  ],
+  "budget_holdout_agreement": [
+    {
+      "step": 1000,
+      "covered_cells": 12,
+      "agreement_count_sum": 328,
+      "cells": [
+        {
+          "teacher": "old",
+          "visibility": "blackbox",
+          "b_seed": 42,
+          "method": "joint_mse",
+          "agreement_count": 22,
+          "available_method_count": 3
+        },
+        {
+          "teacher": "old",
+          "visibility": "blackbox",
+          "b_seed": 1,
+          "method": "joint_mse",
+          "agreement_count": 23,
+          "available_method_count": 3
+        },
+        {
+          "teacher": "old",
+          "visibility": "blackbox",
+          "b_seed": 2,
+          "method": "kd_t6",
+          "agreement_count": 27,
+          "available_method_count": 3
+        },
+        {
+          "teacher": "old",
+          "visibility": "top10",
+          "b_seed": 42,
+          "method": "joint_mse",
+          "agreement_count": 43,
+          "available_method_count": 3
+        },
+        {
+          "teacher": "old",
+          "visibility": "top10",
+          "b_seed": 1,
+          "method": "joint_mse",
+          "agreement_count": 48,
+          "available_method_count": 3
+        },
+        {
+          "teacher": "old",
+          "visibility": "top10",
+          "b_seed": 2,
+          "method": "kd_t6",
+          "agreement_count": 43,
+          "available_method_count": 3
+        },
+        {
+          "teacher": "new",
+          "visibility": "blackbox",
+          "b_seed": 42,
+          "method": "joint_mse",
+          "agreement_count": 17,
+          "available_method_count": 3
+        },
+        {
+          "teacher": "new",
+          "visibility": "blackbox",
+          "b_seed": 1,
+          "method": "joint_mse",
+          "agreement_count": 15,
+          "available_method_count": 3
+        },
+        {
+          "teacher": "new",
+          "visibility": "blackbox",
+          "b_seed": 2,
+          "method": "joint_mse",
+          "agreement_count": 16,
+          "available_method_count": 3
+        },
+        {
+          "teacher": "new",
+          "visibility": "bnfc",
+          "b_seed": 42,
+          "method": "strong",
+          "agreement_count": 28,
+          "available_method_count": 3
+        },
+        {
+          "teacher": "new",
+          "visibility": "bnfc",
+          "b_seed": 1,
+          "method": "strong",
+          "agreement_count": 21,
+          "available_method_count": 3
+        },
+        {
+          "teacher": "new",
+          "visibility": "bnfc",
+          "b_seed": 2,
+          "method": "strong",
+          "agreement_count": 25,
+          "available_method_count": 3
+        }
+      ]
+    },
+    {
+      "step": 2000,
+      "covered_cells": 12,
+      "agreement_count_sum": 375,
+      "cells": [
+        {
+          "teacher": "old",
+          "visibility": "blackbox",
+          "b_seed": 42,
+          "method": "joint_mse",
+          "agreement_count": 22,
+          "available_method_count": 3
+        },
+        {
+          "teacher": "old",
+          "visibility": "blackbox",
+          "b_seed": 1,
+          "method": "joint_mse",
+          "agreement_count": 22,
+          "available_method_count": 3
+        },
+        {
+          "teacher": "old",
+          "visibility": "blackbox",
+          "b_seed": 2,
+          "method": "kd_t6",
+          "agreement_count": 28,
+          "available_method_count": 3
+        },
+        {
+          "teacher": "old",
+          "visibility": "top10",
+          "b_seed": 42,
+          "method": "joint_mse",
+          "agreement_count": 43,
+          "available_method_count": 3
+        },
+        {
+          "teacher": "old",
+          "visibility": "top10",
+          "b_seed": 1,
+          "method": "joint_mse",
+          "agreement_count": 49,
+          "available_method_count": 3
+        },
+        {
+          "teacher": "old",
+          "visibility": "top10",
+          "b_seed": 2,
+          "method": "kd_t6",
+          "agreement_count": 43,
+          "available_method_count": 3
+        },
+        {
+          "teacher": "new",
+          "visibility": "blackbox",
+          "b_seed": 42,
+          "method": "joint_mse",
+          "agreement_count": 18,
+          "available_method_count": 3
+        },
+        {
+          "teacher": "new",
+          "visibility": "blackbox",
+          "b_seed": 1,
+          "method": "strong",
+          "agreement_count": 20,
+          "available_method_count": 3
+        },
+        {
+          "teacher": "new",
+          "visibility": "blackbox",
+          "b_seed": 2,
+          "method": "strong",
+          "agreement_count": 17,
+          "available_method_count": 3
+        },
+        {
+          "teacher": "new",
+          "visibility": "bnfc",
+          "b_seed": 42,
+          "method": "strong",
+          "agreement_count": 37,
+          "available_method_count": 3
+        },
+        {
+          "teacher": "new",
+          "visibility": "bnfc",
+          "b_seed": 1,
+          "method": "strong",
+          "agreement_count": 39,
+          "available_method_count": 3
+        },
+        {
+          "teacher": "new",
+          "visibility": "bnfc",
+          "b_seed": 2,
+          "method": "strong",
+          "agreement_count": 37,
+          "available_method_count": 3
+        }
+      ]
+    },
+    {
+      "step": 4000,
+      "covered_cells": 12,
+      "agreement_count_sum": 384,
+      "cells": [
+        {
+          "teacher": "old",
+          "visibility": "blackbox",
+          "b_seed": 42,
+          "method": "strong",
+          "agreement_count": 23,
+          "available_method_count": 3
+        },
+        {
+          "teacher": "old",
+          "visibility": "blackbox",
+          "b_seed": 1,
+          "method": "joint_mse",
+          "agreement_count": 22,
+          "available_method_count": 3
+        },
+        {
+          "teacher": "old",
+          "visibility": "blackbox",
+          "b_seed": 2,
+          "method": "kd_t6",
+          "agreement_count": 25,
+          "available_method_count": 3
+        },
+        {
+          "teacher": "old",
+          "visibility": "top10",
+          "b_seed": 42,
+          "method": "joint_mse",
+          "agreement_count": 43,
+          "available_method_count": 3
+        },
+        {
+          "teacher": "old",
+          "visibility": "top10",
+          "b_seed": 1,
+          "method": "joint_mse",
+          "agreement_count": 45,
+          "available_method_count": 3
+        },
+        {
+          "teacher": "old",
+          "visibility": "top10",
+          "b_seed": 2,
+          "method": "kd_t6",
+          "agreement_count": 41,
+          "available_method_count": 3
+        },
+        {
+          "teacher": "new",
+          "visibility": "blackbox",
+          "b_seed": 42,
+          "method": "strong",
+          "agreement_count": 17,
+          "available_method_count": 3
+        },
+        {
+          "teacher": "new",
+          "visibility": "blackbox",
+          "b_seed": 1,
+          "method": "strong",
+          "agreement_count": 22,
+          "available_method_count": 3
+        },
+        {
+          "teacher": "new",
+          "visibility": "blackbox",
+          "b_seed": 2,
+          "method": "strong",
+          "agreement_count": 21,
+          "available_method_count": 3
+        },
+        {
+          "teacher": "new",
+          "visibility": "bnfc",
+          "b_seed": 42,
+          "method": "strong",
+          "agreement_count": 43,
+          "available_method_count": 3
+        },
+        {
+          "teacher": "new",
+          "visibility": "bnfc",
+          "b_seed": 1,
+          "method": "strong",
+          "agreement_count": 42,
+          "available_method_count": 3
+        },
+        {
+          "teacher": "new",
+          "visibility": "bnfc",
+          "b_seed": 2,
+          "method": "strong",
+          "agreement_count": 40,
+          "available_method_count": 3
+        }
+      ]
+    }
+  ],
+  "chosen_budget_condition_method_means": [
+    {
+      "teacher": "old",
+      "visibility": "blackbox",
+      "methods": {
+        "joint_mse": {
+          "agreement_count_by_seed": {
+            "42": 22,
+            "1": 22,
+            "2": 24
+          },
+          "mean_agreement_count": 22.666666666666668
+        },
+        "strong": {
+          "agreement_count_by_seed": {
+            "42": 23,
+            "1": 20,
+            "2": 14
+          },
+          "mean_agreement_count": 19
+        },
+        "kd_t6": {
+          "agreement_count_by_seed": {
+            "42": 20,
+            "1": 18,
+            "2": 25
+          },
+          "mean_agreement_count": 21
+        }
+      },
+      "kd_qualifies": true
+    },
+    {
+      "teacher": "old",
+      "visibility": "top10",
+      "methods": {
+        "joint_mse": {
+          "agreement_count_by_seed": {
+            "42": 43,
+            "1": 45,
+            "2": 39
+          },
+          "mean_agreement_count": 42.333333333333336
+        },
+        "strong": {
+          "agreement_count_by_seed": {
+            "42": 30,
+            "1": 34,
+            "2": 35
+          },
+          "mean_agreement_count": 33
+        },
+        "kd_t6": {
+          "agreement_count_by_seed": {
+            "42": 34,
+            "1": 43,
+            "2": 41
+          },
+          "mean_agreement_count": 39.333333333333336
+        }
+      },
+      "kd_qualifies": true
+    },
+    {
+      "teacher": "new",
+      "visibility": "blackbox",
+      "methods": {
+        "joint_mse": {
+          "agreement_count_by_seed": {
+            "42": 17,
+            "1": 11,
+            "2": 12
+          },
+          "mean_agreement_count": 13.333333333333334
+        },
+        "strong": {
+          "agreement_count_by_seed": {
+            "42": 17,
+            "1": 22,
+            "2": 21
+          },
+          "mean_agreement_count": 20
+        },
+        "kd_t6": {
+          "agreement_count_by_seed": {
+            "42": 7,
+            "1": 9,
+            "2": 8
+          },
+          "mean_agreement_count": 8
+        }
+      },
+      "kd_qualifies": false
+    },
+    {
+      "teacher": "new",
+      "visibility": "bnfc",
+      "methods": {
+        "joint_mse": {
+          "agreement_count_by_seed": {
+            "42": 13,
+            "1": 9,
+            "2": 18
+          },
+          "mean_agreement_count": 13.333333333333334
+        },
+        "strong": {
+          "agreement_count_by_seed": {
+            "42": 43,
+            "1": 42,
+            "2": 40
+          },
+          "mean_agreement_count": 41.666666666666664
+        },
+        "kd_t6": {
+          "agreement_count_by_seed": {
+            "42": 4,
+            "1": 8,
+            "2": 6
+          },
+          "mean_agreement_count": 6
+        }
+      },
+      "kd_qualifies": false
+    }
+  ]
+}

@@ -38,6 +38,9 @@
 | [E0070](E0070/protocol.md) | 将可见条件改为 Top-10，逐种子复跑上述全量配方、历史 T4 及单次 BN 对照 |
 | [E0071](E0071/protocol.md) | 一份只隐藏 BN 和 FC 的二次训练 A，配对评估剥离态、监督线性探针、原生 Joint 和双符号 B |
 | [E0072](E0072/protocol.md) | 相同 B、图片和训练预算下，比较新旧 A 的黑盒、本地 TensorShield Top-10 及隐藏 BN 和 FC |
+| [E0073](E0073/protocol.md) | 两个 A、各自黑盒与部分保护，在三种 B、三种子、1,000–4,000 步下的恢复曲线 |
+| [E0074](E0074/protocol.md) | 七个 A 分离 BN 重参数化、剥离熵和关系损失的作用 |
+| [E0075](E0075/protocol.md) | 两个 A 上交叉比较黑盒、仅隐藏 FC、隐藏 BN 与 FC、本地 TensorShield Top-10 |
 | [ideas.md](ideas.md) | 原始文献与比较口径核查 |
 | `plot_results.py` | 从完整原始曲线生成每个实验的学习曲线图，打印末轮均值和样本标准差 |
 

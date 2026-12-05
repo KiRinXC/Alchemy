@@ -1,0 +1,17 @@
+{
+  "status": "complete",
+  "method": "strong",
+  "target_step": 4000,
+  "steps_completed": 4000,
+  "final": {
+    "step": 4000,
+    "lr_joint": null,
+    "lr_conv": 1e-05,
+    "lr_bn_fc": 2.9999999999999997e-05,
+    "lr_gate": 0.0001,
+    "train_loss": 3.187600612640381,
+    "holdout_centered_logp_mse": 44.166053771972656,
+    "holdout_teacher_top1_agreement": 0.22
+  },
+  "state_sha256": "f9967b68e29dce6b5c1407b8011e0d1e1e412d8910089b8b418c905eef31c67b"
+}

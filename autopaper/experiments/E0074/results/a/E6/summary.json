@@ -1,0 +1,25 @@
+{
+  "epochs": 100,
+  "source": "E0",
+  "source_sha256": "2f2098111980967b65bfbac3dfe7a0b1418687665dce70121da1bc9c5018790e",
+  "final_sha256": "02e6f7fc3a3d1ff8d56012f60e54b5f27279c1ec2b3ca540cf141fe7557dd48b",
+  "strip_objectives": [
+    "kl",
+    "relation"
+  ],
+  "frozen_bn_tensors_unchanged": 100,
+  "weight_displacement": {
+    "changed_convolution_tensors": 20,
+    "convolution_relative_l2": 0.3203171518893507,
+    "changed_fc_tensors": 2,
+    "fc_relative_l2": 0.27028890975632647
+  },
+  "final_train_metrics": {
+    "ce": 0.012663821958824994,
+    "entropy": 4.600172359924317,
+    "kl": 0.004997890014648438,
+    "relation": 0.0171596124458313,
+    "clean_top1": 99.79400000000001
+  },
+  "train_seconds": 4239.086124287947
+}

@@ -1,0 +1,4 @@
+seeds = [42, 1, 2]
+teachers = ["old", "new"]
+visibilities = ["blackbox", "fc_only", "bnfc", "top10"]
+recovery_decision = "../E0073/results/decision.json"

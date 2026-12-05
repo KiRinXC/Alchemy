@@ -1,0 +1,14 @@
+# 同一张 GPU 依序运行，种子控制 B 的权重和批序。
+seeds = [42, 1, 2]
+conditions = ["new/bnfc", "old/top10", "new/blackbox", "old/blackbox"]
+methods = ["strong", "joint_mse", "kd_t6"]
+endpoints = [1000, 2000, 4000]
+fit = 400
+holdout = 100
+
+[selection]
+# 两项后续消融共用此规则。分数为各条件、种子最优的一致张数之和。
+budget = "max_sum_of_within_cell_best_holdout_agreement_then_longer"
+mandatory_methods = ["joint_mse", "strong"]
+include_kd_if = "at_least_one_mandatory_mean_in_any_group_at_selected_step"
+tie_priority = ["joint_mse", "strong", "kd_t6"]
